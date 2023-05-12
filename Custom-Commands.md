@@ -238,7 +238,7 @@ precompileOperation();  // returns the standard instance of PrecompileOperation
 jarOperation();         // returns the standard compiled instance of JarOperation
 jarSourcesOperation();  // returns the standard sources instance of JarOperation
 jarJavadocOperation();  // returns the standard javadoc instance of JarOperation
-publishOperation;       // returns the standard instance of PublishOperation
+publishOperation();     // returns the standard instance of PublishOperation
 purgeOperation();       // returns the standard instance of PurgeOperation
 runOperation();         // returns the standard instance of RunOperation
 testOperation();        // returns the standard instance of TestOperation
