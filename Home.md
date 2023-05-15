@@ -20,7 +20,7 @@ documentation with  more details.**
 * [Project Options](Project-Options)
 * [Team Setup](Team-Setup)
 * [Sensitive and Common Data](Sensitive-and-Common-Data)
-* [BExtensions](Extensions)
+* [Extensions](Extensions)
 * [Examples](Examples)
 * [Requirements](Requirements)
 * [Javadocs](https://rife2.github.io/bld/)
