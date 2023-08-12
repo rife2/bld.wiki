@@ -10,6 +10,12 @@ Here's a list for your convenience:
   https://github.com/rife2/bld-antlr4/blob/main/src/bld/java/rife/bld/extension/Antlr4Build.java
 * `bld` Archive extension:  
   https://github.com/rife2/bld-archive/blob/main/src/bld/java/rife/bld/extension/ArchiveBuild.java
+* `bld' Generated Version extension:  
+  https://github.com/rife2/bld-generated-version/blob/master/src/bld/java/rife/bld/extension/GeneratedVersionOperationBuild.java
+* `bld` JaCoCo Report extension:  
+  https://github.com/rife2/bld-jacoco-report/blob/master/src/bld/java/rife/bld/extension/JacocoReportOperationBuild.java
+* `bld' PMD extension:  
+  https://github.com/rife2/bld-pmd/blob/master/src/bld/java/rife/bld/extension/PmdOperationBuild.java
 * `bld` Property File extension:  
   https://github.com/rife2/bld-property-file/blob/master/src/bld/java/rife/bld/extension/propertyfile/PropertyFileBuild.java
 * `bld` Tests Badge extension:  
