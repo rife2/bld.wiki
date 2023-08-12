@@ -1,6 +1,4 @@
-# GitHub Workflow
-
-Here's an example of a GitHub workflow action to compile and test a bld project:
+Here's an example of a [GitHub](https://github.com/) workflow action to compile and test a bld project:
 
 ```yaml
 name: bld-ci
