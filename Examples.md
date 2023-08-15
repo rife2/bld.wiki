@@ -18,6 +18,8 @@ Here's a list for your convenience:
   https://github.com/rife2/bld-pmd/blob/master/src/bld/java/rife/bld/extension/PmdOperationBuild.java
 * `bld` Property File extension:  
   https://github.com/rife2/bld-property-file/blob/master/src/bld/java/rife/bld/extension/propertyfile/PropertyFileBuild.java
+* `bld` TestNG Extension:  
+  https://github.com/rife2/bld-testng/blob/master/src/bld/java/rife/bld/extension/TestNgOperationBuild.java
 * `bld` Tests Badge extension:  
   https://github.com/rife2/bld-tests-badge/blob/main/src/bld/java/rife/bld/extension/TestsBadgeBuild.java
 * URL Encoder for Java:  
