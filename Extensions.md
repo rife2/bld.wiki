@@ -92,6 +92,17 @@ Don't forget that extensions are simply Java classes! You can specify any Maven
 dependency as an extension and use it to implement your own custom build
 commands or operations.
 
+Our current `official` extensions are:
+
+* [`bld` ANTLR4 extension](https://github.com/rife2/bld-antlr4)
+* [`bld` Archive extension](https://github.com/rife2/bld-archive)
+* [`bld` Generated Version extension](https://github.com/rife2/bld-generated-version)
+* [`bld` JaCoCo Report extension](https://github.com/rife2/bld-jacoco-report)
+* [`bld` PMD extension](https://github.com/rife2/bld-pmd)
+* [`bld` Property File extension](https://github.com/rife2/bld-property-file)
+* [`bld` TestNG Extension](https://github.com/rife2/bld-testng)
+* [`bld` Tests Badge extension](https://github.com/rife2/bld-tests-badge)
+
 ---
 
 *Next learn more about [Examples](Examples)*
