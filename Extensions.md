@@ -100,7 +100,7 @@ Our current `official` extensions are:
 * [`bld` JaCoCo Report extension](https://github.com/rife2/bld-jacoco-report)
 * [`bld` PMD extension](https://github.com/rife2/bld-pmd)
 * [`bld` Property File extension](https://github.com/rife2/bld-property-file)
-* [`bld` TestNG Extension](https://github.com/rife2/bld-testng)
+* [`bld` TestNG extension](https://github.com/rife2/bld-testng)
 * [`bld` Tests Badge extension](https://github.com/rife2/bld-tests-badge)
 
 ---
