@@ -96,13 +96,15 @@ Our current `official` extensions are:
 
 * [`bld` ANTLR4 extension](https://github.com/rife2/bld-antlr4)
 * [`bld` Archive extension](https://github.com/rife2/bld-archive)
+* [`bld` Checkstyle extension](https://github.com/rife2/bld-checkstyle)
+* [`bld` Command Line Execution extension](https://github.com/rife2/bld-exec)
 * [`bld` Generated Version extension](https://github.com/rife2/bld-generated-version)
 * [`bld` JaCoCo Report extension](https://github.com/rife2/bld-jacoco-report)
+* [`bld` PIT Mutation Testing extension](https://www.github.com/rife2/bld-pitest)
 * [`bld` PMD extension](https://github.com/rife2/bld-pmd)
 * [`bld` Property File extension](https://github.com/rife2/bld-property-file)
 * [`bld` TestNG extension](https://github.com/rife2/bld-testng)
 * [`bld` Tests Badge extension](https://github.com/rife2/bld-tests-badge)
-
 ---
 
 *Next learn more about [Examples](Examples)*
