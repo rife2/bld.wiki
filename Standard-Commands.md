@@ -11,7 +11,7 @@ You'll see a similar output as you saw in the
 that your project supports are listed:
 
 ```
-Welcome to bld 1.7.0.
+Welcome to bld 1.7.3.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks. The help command provides more information about
@@ -34,7 +34,7 @@ The following commands are supported.
   publish          Publishes the artifacts of your web project
   publish-local    Publishes to the local maven repository
   purge            Purges all unused artifacts from the project
-  run              Runs the project
+  run              Runs the project (take option)
   test             Tests the project with JUnit (takes options)
   uberjar          Creates an UberJar archive for the project
   updates          Checks for updates of the project dependencies
@@ -177,7 +177,7 @@ javadocs provide information on how to change your build, and typing
 
 ```
 ./bld help test
-Welcome to bld 1.7.0.
+Welcome to bld 1.7.3.
 
 Tests the project with JUnit.
 

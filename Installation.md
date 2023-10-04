@@ -4,7 +4,7 @@ It's not required to install `bld` because it can be launched by executing the
 bld jar as such:
 
 ```bash
-java -jar bld-1.7.0.jar
+java -jar bld-1.7.3.jar
 ```
 
 ### JBang
@@ -13,7 +13,7 @@ If you're using [JBang](https://www.jbang.dev), this can even be done without
 manually downloading the jar, for instance:
 
 ```java
-jbang com.uwyn.rife2:bld:1.7.0
+jbang com.uwyn.rife2:bld:1.7.3
 ```
 
 ### SDKMAN!
@@ -35,13 +35,13 @@ brew install rife2/tools/bld
 
 ### Zip Archive
 
-You can also download the `bld-1.7.0.zip` archive from the
+You can also download the `bld-1.7.3.zip` archive from the
 [latest release](https://github.com/rife2/bld/releases/latest) and
 change your environment so that the `bin` directory is added to your `PATH`.
 
 ### Running `bld`
 
-Typing `java -jar bld-1.7.0.jar` or `bld` is interchangeable, they
+Typing `java -jar bld-1.7.3.jar` or `bld` is interchangeable, they
 take the same arguments.
 
 These instructions will focus on `bld` for convenience.
@@ -65,7 +65,7 @@ You'll see the welcome message with a list of commands that are supported, for
 instance:
 
 ```
-Welcome to bld 1.7.0.
+Welcome to bld 1.7.3.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks. The help command provides more information about
