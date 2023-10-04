@@ -20,6 +20,7 @@ documentation with  more details.**
 * [Project Options](Project-Options)
 * [Team Setup](Team-Setup)
 * [Sensitive and Common Data](Sensitive-and-Common-Data)
+* [Upgrading](Upgrading)
 * [Extensions](Extensions)
 * [Examples](Examples)
 * [GitHub Workflow](GitHub-Workflow)

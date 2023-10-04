@@ -77,4 +77,4 @@ to externalize data.
 
 ---
 
-*Next learn more about [Extensions](Extensions)*
+*Next learn more about [Upgrading](Upgrading)*
