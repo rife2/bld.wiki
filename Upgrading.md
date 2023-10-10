@@ -15,7 +15,7 @@ You'll see the welcome message with a list of commands that are supported, for
 instance:
 
 ```
-Welcome to bld 1.7.3.
+Welcome to bld 1.7.4.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks. The help command provides more information about
@@ -40,7 +40,7 @@ The following commands are supported.
 
 ```
 
-You'll notice that the version is `1.7.3` and also that `upgrade` is one
+You'll notice that the version is `1.7.4` and also that `upgrade` is one
 of the available commands.
 
 > **NOTE**: you could have used the `bld version` command to directly
@@ -65,7 +65,7 @@ installed version of `bld` to perform the upgrade.
 
 ```bash
 bld upgrade
-The wrapper was successfully upgraded to 1.7.3.
+The wrapper was successfully upgraded to 1.7.4.
 ```
 
 > **NOTE**: it can be confusing to spot the difference between `bld` and `./bld`,
@@ -78,7 +78,7 @@ You can now use the version command again with your project's bld:
 
 ```bash
 ./bld version
-bld 1.7.3
+bld 1.7.4
 ```
 
 By using `git` you can also verify exactly which files were changed:

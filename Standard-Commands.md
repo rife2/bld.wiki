@@ -11,7 +11,7 @@ You'll see a similar output as you saw in the
 that your project supports are listed:
 
 ```
-Welcome to bld 1.7.3.
+Welcome to bld 1.7.4.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks. The help command provides more information about
@@ -177,7 +177,7 @@ javadocs provide information on how to change your build, and typing
 
 ```
 ./bld help test
-Welcome to bld 1.7.3.
+Welcome to bld 1.7.4.
 
 Tests the project with JUnit.
 
