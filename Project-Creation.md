@@ -43,6 +43,7 @@ Let's take a look at the project structure:
 ├── bld.bat                                // the bld wrapper script for Windows
 ├── lib                                    // library files creating classpaths for different scopes 
 │   ├── bld                                // libraries for bld
+│   │   └── bld-wrapper.properties         // declaration of bld extensions
 │   ├── compile                            // libraries for compiling your project
 │   ├── runtime                            // libraries for running your project
 │   ├── standalone                         // libraries for running your project standalone
@@ -97,7 +98,7 @@ IDE, please enable `downloadSources` in your `bld` project options. The
 download sources jars will be automatically picked up by IDEA and vscode, and
 provide a cleaner rendering than the javadoc artifacts that only contain HTML.
 
-When you upgrade your `bld` project with the `upgrade` command of the global
+When you [upgrade](Upgrading) your `bld` project with the `upgrade` command of the global
 execution mode, `bld` will also upgrade the IDE project files it created.
 
 ---

@@ -1,6 +1,6 @@
 bld requires Java JDK and JRE 17.
 
-No other dependencies are necessary except for specific situations:
+No other dependencies are necessary except for specific situations.
 
 Database connectivity requires an appropriate JDBC driver:
 * PostgreSQL : org.postgresql:postgresql:42.x
@@ -13,4 +13,4 @@ Database connectivity requires an appropriate JDBC driver:
 
 ---
 
-*Next learn more about [Example RIFE2 Projects](Example-Projects)*
+*Next learn more about [Javadocs](https://rife2.github.io/bld/)*

@@ -1,10 +1,15 @@
 Your build configuration also happens in Java. `bld` has a `Project` class
-that is used by the blank template, and a `WebProject` that is used for RIFE2.
-The only real difference is that the web project has support for the `webapp`
-directory and war archive creation, the rest is identical.
+that is used by the `blank` and `lib` templates, and a `WebProject` that is used
+for RIFE2. The only real difference is that the web project has support for the
+`webapp` directory and war archive creation, the rest is identical.
+
+> **NOTE**: the `base` template uses the `BaseProject` class that provides a minimal
+> amount of standard commands, the template is really only useful if you want to
+> fully take control over every aspect of your build. The majority of projects don't
+> need this.
 
 The build class that `bld` creates will extend either of these project classes,
-and the blank project is already configured for testing with JUnit. So let's
+and the blank project is already configured for testing with JUnit. Let's
 take an even bigger step back and construct a build file from scratch without
 any dependencies.
 
@@ -21,11 +26,12 @@ it up piece-by-piece:
 rm -rf myapp/lib/test/* myapp/src/test/java/com/example/*
 ```
 
-
 ## Bare-bones `bld` project
 
 When using plain Java and no external libraries, this is what a `bld` file
 located at `src/bld/java/com/example/MyappBuild.java` could look like:
+
+Feel free to replace your `MyappBuild.java` file to follow along step-by-step.
 
 ```java
 package com.example;
@@ -88,7 +94,7 @@ but also:
 
 All very convenient commands even if you don't use any dependencies.
 
-Let's continue and add a test, not using a testing framework.
+Let's continue and add a test, without using a testing framework.
 
 For instance, create `src/test/java/com/example/MyappTest.java`:
 
@@ -109,7 +115,7 @@ public class MyappTest {
 ```
 
 You also need to tell `bld` what the main class is for test execution, in this
-case:
+case you can add this line to `src/bld/java/com/example/MyappBuild.java`:
 
 ```java
 // ...
@@ -133,7 +139,7 @@ Now you can type:
 In order to make that test more informative, we could expand the Java code
 and add progress reporting, but we could also use a testing framework.
 `bld` is by default set up to use the JUnit 5 test tool, so let's go with that,
-which mains we can delete the `testOperation().mainClass()` line we just added.
+which means we can delete the `testOperation().mainClass()` line we just added.
 
 ```java
 // ...
@@ -203,10 +209,10 @@ import static rife.bld.dependencies.Scope.*;
 public class MyappBuild extends Project {
     public MyappBuild() {
         // ...
-        repositories = List.of(MAVEN_CENTRAL);
+        repositories = List.of(MAVEN_CENTRAL, SONATYPE_SNAPSHOTS);
         scope(test)
-            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,9,2)))
-            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,9,2)));
+            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,10,0)))
+            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,10,0)));
     }
     // public static void main ...
 }
@@ -218,15 +224,15 @@ Now type:
 ./bld download
 ```
 ```
-Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter/5.9.2/junit-jupiter-5.9.2.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-api/5.9.2/junit-jupiter-api-5.9.2.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-params/5.9.2/junit-jupiter-params-5.9.2.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-engine/5.9.2/junit-jupiter-engine-5.9.2.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/opentest4j/opentest4j/1.2.0/opentest4j-1.2.0.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-commons/1.9.2/junit-platform-commons-1.9.2.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter/5.10.0/junit-jupiter-5.10.0.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-api/5.10.0/junit-jupiter-api-5.10.0.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-params/5.10.0/junit-jupiter-params-5.10.0.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-engine/5.10.0/junit-jupiter-engine-5.10.0.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-commons/1.10.0/junit-platform-commons-1.10.0.jar ... done
 Downloading: https://repo1.maven.org/maven2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-engine/1.9.2/junit-platform-engine-1.9.2.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.9.2/junit-platform-console-standalone-1.9.2.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-engine/1.10.0/junit-platform-engine-1.10.0.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.10.0/junit-platform-console-standalone-1.10.0.jar ... done
 Downloading finished successfully.
 ```
 
@@ -254,11 +260,11 @@ Test plan execution started. Number of static tests: 1
 │  │  │     source: MethodSource [className = 'com.example.MyappTest', methodName = 'verifyHello', methodParameterTypes = '']
 │  │  │   duration: 9 ms
 │  │  │     status: ✔ SUCCESSFUL
-│  └─ MyappTest finished after 14 ms.
-└─ JUnit Jupiter finished after 21 ms.
+│  └─ MyappTest finished after 15 ms.
+└─ JUnit Jupiter finished after 24 ms.
 Test plan execution finished. Number of all tests: 1
 
-Test run finished after 36 ms
+Test run finished after 39 ms
 [         2 containers found      ]
 [         0 containers skipped    ]
 [         2 containers started    ]

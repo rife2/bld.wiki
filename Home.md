@@ -22,8 +22,8 @@ documentation with  more details.**
 * [Sensitive and Common Data](Sensitive-and-Common-Data)
 * [Upgrading](Upgrading)
 * [Extensions](Extensions)
+* [CI Integration](CI-Integration)
 * [Examples](Examples)
-* [GitHub Workflow](GitHub-Workflow)
 * [Requirements](Requirements)
 * [Javadocs](https://rife2.github.io/bld/)
 

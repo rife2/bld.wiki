@@ -1,5 +1,6 @@
-Your IDE or the [`Project` Javadoc](https://rife2.github.io/bld/rife/bld/Project.html)
-will give you an overview of all the project options that are available to you.
+Your IDE or the [`BaseProject` Javadoc](https://rife2.github.io/bld/rife/bld/BaseProject.html)
+(which `Project` and `WebProject` extend), will give you an overview of all the project options
+that are available to you.
 
 ## Design decisions
 
@@ -77,7 +78,7 @@ File buildTemplatesDirectory;             // The templates build directory.
 File buildTestDirectory;                  // The test build directory.
 ```
 
-Now, if you look at the [`Project` Javadoc](https://rife2.github.io/rife2/rife/bld/Project.html)
+Now, if you look at the [`BaseProject` Javadoc](https://rife2.github.io/bld/rife/bld/BaseProject.html)
 again and scroll down to the methods, you'll see that for each option field
 there's identically named method. Anything from outside your project class will
 be using those methods to access these options, and if any of the optional ones
@@ -132,10 +133,11 @@ public class MyappBuild extends Project {
 ## Java and RIFE2/core powered
 
 Don't forget, your `bld` project files benefit from all the power of Java and
-RIFE2/core. You can for instance extract logic out into classes with custom `bld`
-operations, or you can create specialized project classes that make it easy
-to apply common traits, or you can use the RIFE2 template engine to generate
-files during your build cycle, ... the possibilities are endless.
+[RIFE2/core](https://github.com/rife2/rife2-core). You can for instance extract
+logic out into classes with custom `bld` operations, or you can create specialized
+project classes that make it easy to apply common traits, or you can use the RIFE2
+template engine to generate files during your build cycle, ... the possibilities
+are endless.
 
 ---
 

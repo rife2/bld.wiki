@@ -1,4 +1,36 @@
-Here's an example of a [GitHub](https://github.com/) workflow action to compile and test a bld project:
+`bld` works just as well on the command line as in CI.
+
+## GitLab Pipeline
+
+Here's an example  [GitLab](https://gitlab.org) pipeline to compile and test a `bld` project:
+
+```yaml
+image: openjdk:20
+
+build:
+  stage: build
+  script: ./bld download compile
+  cache:
+    key: "$CI_COMMIT_REF_NAME"
+    policy: push
+    paths:
+      - build
+      - lib
+
+test:
+  stage: test
+  script: ./bld test
+  cache:
+    key: "$CI_COMMIT_REF_NAME"
+    policy: pull
+    paths:
+      - build
+      - lib
+```
+
+## GitHub Workflow
+
+Here's an example of a [GitHub](https://github.com/) workflow action to compile and test a `bld` project:
 
 ```yaml
 name: bld-ci
@@ -34,3 +66,7 @@ jobs:
       - name: Run tests with bld
         run: ./bld compile test
 ```
+
+---
+
+*Next learn more about [Examples](Examples)*

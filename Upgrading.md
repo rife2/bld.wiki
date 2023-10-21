@@ -11,11 +11,14 @@ Do to so, just type:
 bld
 ```
 
+> **NOTE**: you can also use the self-contained `bld` jar instead, you can find
+> more information in the [installation](installation) section.
+
 You'll see the welcome message with a list of commands that are supported, for
 instance:
 
 ```
-Welcome to bld 1.7.4.
+Welcome to bld 1.7.5.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks. The help command provides more information about
@@ -40,7 +43,7 @@ The following commands are supported.
 
 ```
 
-You'll notice that the version is `1.7.4` and also that `upgrade` is one
+You'll notice that the version is `1.7.5` and also that `upgrade` is one
 of the available commands.
 
 > **NOTE**: you could have used the `bld version` command to directly
@@ -65,12 +68,16 @@ installed version of `bld` to perform the upgrade.
 
 ```bash
 bld upgrade
-The wrapper was successfully upgraded to 1.7.4.
+The wrapper was successfully upgraded to 1.7.5.
 ```
 
 > **NOTE**: it can be confusing to spot the difference between `bld` and `./bld`,
 > the first one is installed in your global path, the second one is project specific.
 > Upgrading is only available from the globally installed `bld`.
+
+> **TIP**: since `bld` doesn't need to be installed and can be ran directly from its
+> jar file, you can upgrade any project with [JBang](https://www.jbang.dev) without
+> requiring any installation, for instance: `jbang com.uwyn.rife2:bld:1.7.5 upgrade`
 
 ## Verify that the upgrade succeeded
 
@@ -78,7 +85,7 @@ You can now use the version command again with your project's bld:
 
 ```bash
 ./bld version
-bld 1.7.4
+bld 1.7.5
 ```
 
 By using `git` you can also verify exactly which files were changed:

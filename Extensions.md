@@ -16,8 +16,9 @@ entries that are used to compile your main application, the classpath of your
 build sources is automatically created from the jar files that are present in
 the `lib/bld` directory of your project.
 
-You could manually place libraries in that directory, but it might be
-inconvenient to track down and download all required dependencies.
+You could manually place libraries in that directory, but just like for your 
+project dependencies, it might be inconvenient to track down and download
+everything by hand.
 
 ## The `bld-wrapper.properties` file
 
@@ -31,10 +32,10 @@ For example:
 ```properties
 bld.downloadExtensionSources=true
 bld.downloadExtensionJavadoc=false
-bld.extensions=com.uwyn.rife2:bld-antlr4:1.2.3
+bld.extensions=com.uwyn.rife2:bld-antlr4:1.2.5
 bld.repositories=MAVEN_CENTRAL,RIFE2_RELEASES
 bld.downloadLocation=
-bld.version=1.7.4
+bld.version=1.7.5
 ```
 
 Let's go over the properties:
@@ -59,8 +60,8 @@ The property `bld.repositories` contains a comma separated list of Maven
 repositories. You have three ways to specify a repository:
 
 * Use one of standard repositories are available as shortcuts:
-`APACHE`, `MAVEN_CENTRAL`, `MAVEN_LOCAL`, `RIFE2_RELEASES`, `RIFE2_SNAPSHOT`,
-`SONATYPE_RELEASES`, and `SONATYPE_SNAPSHOTS`.
+`APACHE`, `GOOGLE`, `MAVEN_CENTRAL`, `MAVEN_LOCAL`, `RIFE2_RELEASES`, `RIFE2_SNAPSHOT`,
+`SONATYPE_RELEASES`, `SONATYPE_RELEASES_LEGACY`, `SONATYPE_SNAPSHOTS` and `SONATYPE_SNAPSHOTS_LEGACY`.
 * Type in the complete location, for instance: `https://repo1.maven.org/maven2/`
 * Use a repository name that will be resolved through the
   [hierarchical properties](Sensitive-and-Common-Data.md)
@@ -88,9 +89,9 @@ repository at https://repo.rife2.com. These are specifically designed to
 provide `bld` operations that work in a similar way as the standard `bld`
 operations. Please refer to the extension documentation for usage instructions.
 
-Don't forget that extensions are simply Java classes! You can specify any Maven
-dependency as an extension and use it to implement your own custom build
-commands or operations.
+> **TIP:** don't forget that extensions are simply Java classes! You can specify
+> any Maven dependency as an extension and use it to implement your own
+> [custom commands](Custom-Commands) or operations.
 
 Our current `official` extensions are:
 
@@ -107,4 +108,4 @@ Our current `official` extensions are:
 * [`bld` Tests Badge extension](https://github.com/rife2/bld-tests-badge)
 ---
 
-*Next learn more about [Examples](Examples)*
+*Next learn more about [CI Integration](CI-Integration)*

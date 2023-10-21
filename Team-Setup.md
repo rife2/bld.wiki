@@ -3,11 +3,23 @@ every command, it's possible for the jar files in your lib directories to grow
 stale if you forget to run `bld download purge` when someone else changes the
 build file.
 
-One solution is to use git hooks to automatically run this command upon update.
+## Enable `autoDownloadPurge`
 
-Below is how I've set this up for the projects with my team.
+If you set `autoDownloadPurge` to `true` in your project, `bld` will automatically
+create a fingerprint of your dependency configuration. Whenever a change is detected
+to your dependencies, `bld` will run the `download` and `purge` commands before any
+other commands, then update the fingerprint.
+
+This is a convenient way to automatically keep all your libraries in sync with your
+project dependencies, but any jar files that you put in your lib directories
+will be forcibly removed and each change to your dependencies (even repository
+changes), will trigger a download at the next build.
 
 ## Create a post-merge git hook
+
+Another solution is to use git hooks to automatically run this command upon update.
+
+Below is how I've set this up for the projects with my team.
 
 The post-merge git stage will always be triggered after you pulled in changes,
 even if there's nothing to merge. Usually you'd create the `post-merge` file
@@ -58,18 +70,6 @@ public class MyappBuild extends WebProject {
 That's it! The next time your team members perform the project's build, the
 symbolic  link will be created and from then onwards, the dependency jar files
 will always be kept in sync.
-
-## Enable `autoDownloadPurge`
-
-If you set `autoDownloadPurge` to `true` in your project, `bld` will automatically
-create a fingerprint of your dependency configuration. Whenever a change is detected
-to your dependencies, `bld` will automatically run the `download` and `purge`
-commands before any other commands, then update the fingerprint.
-
-This is a convenient way to automatically keep all your libraries in sync with your
-project dependencies, but any jar files that you put in your lib directories
-will be forcibly removed and each change to your dependencies (even repository
-changes), will trigger a download at the next build.
 
 ---
 

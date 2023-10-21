@@ -31,15 +31,15 @@ public class MyappBuild extends WebProject {
         downloadSources = true;
         repositories = List.of(MAVEN_CENTRAL, RIFE2_RELEASES);
         scope(compile)
-            .include(dependency("com.uwyn.rife2", "rife2", version(1,7,2)));
+            .include(dependency("com.uwyn.rife2", "rife2", version(1,7,3)));
         scope(test)
-            .include(dependency("org.jsoup", "jsoup", version(1,16,1)))
-            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,9,3)))
-            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,9,3)));
+            .include(dependency("org.jsoup", "jsoup", version(1,16,2)))
+            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,10,0)))
+            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,10,0)));
         scope(standalone)
-            .include(dependency("org.eclipse.jetty", "jetty-server", version(11,0,15)))
-            .include(dependency("org.eclipse.jetty", "jetty-servlet", version(11,0,15)))
-            .include(dependency("org.slf4j", "slf4j-simple", version(2,0,7)));
+            .include(dependency("org.eclipse.jetty.ee10", "jetty-ee10", version(12,0,2)))
+            .include(dependency("org.eclipse.jetty.ee10", "jetty-ee10-servlet", version(12,0,2)))
+            .include(dependency("org.slf4j", "slf4j-simple", version(2,0,9)));
 
         precompileOperation()
             .templateTypes(HTML);
@@ -52,8 +52,8 @@ public class MyappBuild extends WebProject {
 ```
 
 > **NOTE:** `bld` supports different ways to describe dependencies,
-> `dependency("com.uwyn.rife2", "rife2", version(1,7,2))` can for instance also
-> be written as `dependency("com.uwyn.rife2:rife2:1.7.2")`. Which format you use,
+> `dependency("com.uwyn.rife2", "rife2", version(1,7,3))` can for instance also
+> be written as `dependency("com.uwyn.rife2:rife2:1.7.3")`. Which format you use,
 > is a matter of personal taste.
 
 ## Where does `bld` fit?

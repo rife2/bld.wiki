@@ -230,23 +230,24 @@ for more details about these options.
 The following methods are available for the standard operations:
 
 ```java
-cleanOperation();       // returns the standard instance of CleanOperation
-compileOperation();     // returns the standard instance of CompileOperation
-downloadOperation();    // returns the standard instance of DownloadOperation
-javadocOperation();     // returns the standard instance of JavadocOperation
-precompileOperation();  // returns the standard instance of PrecompileOperation
-jarOperation();         // returns the standard compiled instance of JarOperation
-jarSourcesOperation();  // returns the standard sources instance of JarOperation
-jarJavadocOperation();  // returns the standard javadoc instance of JarOperation
-publishOperation();     // returns the standard instance of PublishOperation
-purgeOperation();       // returns the standard instance of PurgeOperation
-runOperation();         // returns the standard instance of RunOperation
-testOperation();        // returns the standard instance of TestOperation
-uberJarOperation();     // returns the standard instance of UberJarOperation
-updatesOperation();     // returns the standard instance of UpdatesOperation
-publishOperation();     // returns the standard instance of PublishOperation
-versionOperation();     // returns the standard instance of VersionOperation
-warOperation()          // returns the standard instance of WarOperation
+cleanOperation();           // returns the standard instance of CleanOperation
+compileOperation();         // returns the standard instance of CompileOperation
+dependencyTreeOperation();  // returns the standard instance of DependencyTreeOperation
+downloadOperation();        // returns the standard instance of DownloadOperation
+jarJavadocOperation();      // returns the standard javadoc instance of JarOperation
+jarOperation();             // returns the standard compiled instance of JarOperation
+jarSourcesOperation();      // returns the standard sources instance of JarOperation
+javadocOperation();         // returns the standard instance of JavadocOperation
+precompileOperation();      // returns the standard instance of PrecompileOperation
+publishOperation();         // returns the standard instance of PublishOperation
+publishOperation();         // returns the standard instance of PublishOperation
+purgeOperation();           // returns the standard instance of PurgeOperation
+runOperation();             // returns the standard instance of RunOperation
+testOperation();            // returns the standard instance of TestOperation
+uberJarOperation();         // returns the standard instance of UberJarOperation
+updatesOperation();         // returns the standard instance of UpdatesOperation
+versionOperation();         // returns the standard instance of VersionOperation
+warOperation()              // returns the standard instance of WarOperation
 ```
 
 ---

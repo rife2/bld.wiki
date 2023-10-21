@@ -6,8 +6,8 @@ stored outside your project.
 ## Bld property hierarchy
 
 `bld` provides access to RIFE2's [hierarchical properties](https://github.com/rife2/rife2/wiki/Hierarchical-Properties)
-infrastructure and allows you to put this data anywhere in the hierarchy that
-makes sense to you.
+infrastructure and allows you to put this sensitive data anywhere in the hierarchy
+that makes sense to you.
 
 Since `bld` doesn't execute in a web environment, the property collection
 hierarchy is different:
