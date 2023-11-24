@@ -101,9 +101,11 @@ Our current `official` extensions are:
 * [`bld` Command Line Execution extension](https://github.com/rife2/bld-exec)
 * [`bld` Generated Version extension](https://github.com/rife2/bld-generated-version)
 * [`bld` JaCoCo Report extension](https://github.com/rife2/bld-jacoco-report)
+* [`bld` Kotlin extension](https://github.com/rife2/bld-kotlin)
 * [`bld` PIT Mutation Testing extension](https://www.github.com/rife2/bld-pitest)
 * [`bld` PMD extension](https://github.com/rife2/bld-pmd)
 * [`bld` Property File extension](https://github.com/rife2/bld-property-file)
+* [`bld` Spring Boot extension](https://github.com/rife2/bld-spring-boot)
 * [`bld` TestNG extension](https://github.com/rife2/bld-testng)
 * [`bld` Tests Badge extension](https://github.com/rife2/bld-tests-badge)
 ---
