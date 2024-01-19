@@ -86,9 +86,9 @@ public void compile() throws IOException {
 }
 ```
 
-#### Add the Kotlin Dependencies
+#### Configure Kotlin
 
-Add the following to the build file `ExampleBuild` method:
+Include the standard repositories and Kotlin standard library dependency within the build file `ExampleBuild` method:
 
 ```java
 repositories = List.of(MAVEN_LOCAL, MAVEN_CENTRAL, RIFE2_RELEASES);
