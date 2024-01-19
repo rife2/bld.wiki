@@ -23,7 +23,7 @@ documentation with  more details.**
 * [Upgrading](Upgrading)
 * [Extensions](Extensions)
 * [CI Integration](CI-Integration)
-* [Kotlin Support]
+* [Kotlin Support](Kotlin Support)
 * [Examples](Examples)
 * [Requirements](Requirements)
 * [Javadocs](https://rife2.github.io/bld/)
