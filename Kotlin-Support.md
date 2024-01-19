@@ -97,7 +97,7 @@ final var kotlin = version(1, 9, 22);
 scope(compile).include(dependency("org.jetbrains.kotlin", "kotlin-stdlib", kotlin));
 ```
 
-and download them:
+and download again:
 
 ![Screenshot from 2024-01-19 11-26-08](https://github.com/rife2/bld/assets/705618/73b1039e-7d90-4626-90c9-736e226685fa)
 
@@ -111,7 +111,7 @@ In IDEA, select `File > Project Structure > Project Settings > Modules` and add 
 
 ### Done!
 
-You are done. The project will compile everything location in the `src/main/kotlin` and `src/test/kotlin` directories.
+You are done. The project will compile everything located in the `src/main/kotlin` and `src/test/kotlin` directories.
 
 Open the terminal pane and type:
 
