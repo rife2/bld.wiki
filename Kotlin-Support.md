@@ -99,9 +99,8 @@ scope(compile).include(dependency("org.jetbrains.kotlin", "kotlin-stdlib", kotli
 
 and download them:
 
-```console
-./bld download
-```
+![Screenshot from 2024-01-19 11-26-08](https://github.com/rife2/bld/assets/705618/73b1039e-7d90-4626-90c9-736e226685fa)
+
 
 ### Configure IDEA Modules
 
