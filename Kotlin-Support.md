@@ -90,7 +90,7 @@ public void compile() throws IOException {
 Include the standard repositories and Kotlin standard library dependency within the build file `ExampleBuild` method:
 
 ```java
-repositories = List.of(MAVEN_LOCAL, MAVEN_CENTRAL, RIFE2_RELEASES);
+repositories = List.of(MAVEN_CENTRAL, RIFE2_RELEASES);
 
 final var kotlin = version(1, 9, 22);
 scope(compile).include(dependency("org.jetbrains.kotlin", "kotlin-stdlib", kotlin));
