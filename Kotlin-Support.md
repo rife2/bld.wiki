@@ -128,7 +128,7 @@ For example, to convert the main example source to Kotlin:
 
 The same process can be used to copy the test example source. 
 
-**Do not use the IDEA option to convert a class to Kotlin, as it will mess up the project.**
+_Do not use the IDEA option to convert a class to Kotlin, as it will mess up the project._
 
 ### Using [JUnit](https://junit.org/) (*Optional*)
 
