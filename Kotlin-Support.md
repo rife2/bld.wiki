@@ -70,7 +70,7 @@ mkdir src/{main,test}/kotlin
 
 #### Configure the Build File
 
-Open the project in [IntelliJ IDEA](https://www.jetbrains.com/idea/) (or [Visual Studio Code](https://code.visualstudio.com/)).
+Open the project in [IntelliJ IDEA](https://www.jetbrains.com/idea/) (or [Visual Studio Code](https://code.visualstudio.com/))
 
 Make sure the `compile` command is using the extension by editing the following to the `src/bld/java/com/example/MyKotlinExampleBuild.java` build file right before the `main` method:
 
