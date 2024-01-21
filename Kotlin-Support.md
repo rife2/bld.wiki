@@ -1,6 +1,4 @@
-# [Kotlin](https://kotlinlang.org) Support
-
-Kotlin is supported via [Extensions](Extensions).
+[Kotlin](https://kotlinlang.org) is supported via [Extensions](Extensions).
 
 ## TL;DR
 
