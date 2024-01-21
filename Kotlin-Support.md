@@ -4,9 +4,9 @@ Kotlin is supported via [Extensions](Extensions).
 
 ## TL;DR
 
-The quickest way to create a bld project with Kotlin support is by using the [Kotlin Example Project for bld](https://github.com/rife2/kotlin-bld-example) template on GitHub:
+The quickest way to create a bld project with Kotlin support is by using the [Kotlin Example Project for bld](https://github.com/rife2/kotlin-bld-example) template on GitHub.
 
-- https://github.com/rife2/kotlin-bld-example
+![Screenshot from 2024-01-21 08-41-55](https://github.com/rife2/bld/assets/705618/3fbeabfe-27bd-47db-bfd8-bdcbf113ba56)
 
 The template has built-in support for Kotlin, [Dokka](https://github.com/Kotlin/dokka) and [Detekt](https://detekt.dev/).
 
