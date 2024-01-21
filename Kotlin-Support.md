@@ -56,7 +56,7 @@ bld.repositories=MAVEN_CENTRAL,RIFE2_RELEASES,RIFE2_SNAPSHOTS
 
 And also, download the extension and dependencies:
 
-```
+```console
 ./bld download
 ```
 
