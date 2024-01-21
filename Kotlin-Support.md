@@ -40,7 +40,7 @@ First, go to the new project directory:
 cd MyKotlinExample
 ```
 
-Then, edit the `lib/bld/bld-wrapper.properties` by changing:
+Then, edit the `lib/bld/bld-wrapper.properties` file by changing:
 
 ```properties
 bld.extensions=
@@ -54,7 +54,7 @@ bld.extensions=com.uwyn.rife2:bld-kotlin:0.9.0-SNAPSHOT
 bld.repositories=MAVEN_CENTRAL,RIFE2_RELEASES,RIFE2_SNAPSHOTS
 ```
 
-And also, download the extension and dependencies:
+And finally, download the extension and dependencies:
 
 ```console
 ./bld download
@@ -67,7 +67,6 @@ And also, download the extension and dependencies:
 ```console
 mkdir src/{main,test}/kotlin
 ```
-
 
 #### Configure the Build File
 
