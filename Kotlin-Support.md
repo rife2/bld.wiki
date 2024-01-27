@@ -99,7 +99,7 @@ and download again:
 ![Screenshot from 2024-01-19 11-26-08](https://github.com/rife2/bld/assets/705618/73b1039e-7d90-4626-90c9-736e226685fa)
 
 
-### Configure IDEA Modules
+### Configure IntelliJ IDEA Modules
 
 In IDEA, select `File > Project Structure > Project Settings > Modules` and add the `src/main/kotlin` and `src/test/kotlin` directories:
 
@@ -115,7 +115,7 @@ Open the terminal pane and type:
 ![Screenshot from 2024-01-19 00-44-38](https://github.com/rife2/bld/assets/705618/5a5012c3-35da-4cd4-a830-a100a5e0d86e)
 
 
-### Convert the Example Sources (*Optional*)
+### Convert the Example Sources (*IntelliJ IDEA*, *Optional*)
 
 For example, to convert the main example source to Kotlin:
 
