@@ -2,7 +2,7 @@ With the [newly created project](Project-Creation) as your current
 directory, you can get its list of commands by using the project's `bld`
 instead of the global one:
 
-```shell
+```console
 ./bld
 ```
 
@@ -11,7 +11,7 @@ You'll see a similar output as you saw in the
 that your project supports are listed:
 
 ```
-Welcome to bld 1.7.5.
+Welcome to bld 1.8.0.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks. The help command provides more information about
@@ -59,7 +59,7 @@ The following commands are supported.
 
 To compile the project and run it, simply type:
 
-```shell
+```console
 ./bld compile run
 ```
 
@@ -109,7 +109,7 @@ other commands, for instance:
 
 ```
 ./bld help test
-Welcome to bld 1.7.5.
+Welcome to bld 1.8.0.
 
 Tests the project with JUnit.
 
@@ -203,7 +203,7 @@ javadocs provide information on how to change your build, and typing
 
 ```
 ./bld help test
-Welcome to bld 1.7.5.
+Welcome to bld 1.8.0.
 
 Tests the project with JUnit.
 

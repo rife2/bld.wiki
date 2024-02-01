@@ -68,7 +68,7 @@ Now, imagine that you have set up `rife2.username` and `rife2.password` in
 `$HOME/.bld/bld.properties`, but that you temporarily want to use different
 values, then you can for instance use Java system properties to override them:
 
-```shell
+```console
 ./bld -Drife2.username=other_user -Drife2.password=other_pass clean publish
 ```
 

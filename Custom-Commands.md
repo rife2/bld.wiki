@@ -37,14 +37,14 @@ public class MyappBuild extends WebProject {
 
 You can try your new command:
 
-```shell
+```console
 ./bld newcommand
 This is my new command
 ```
 
 Or the modified test one:
 
-```shell
+```console
 ./bld test
 Do something before testing
 ╷

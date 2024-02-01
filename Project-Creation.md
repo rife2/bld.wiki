@@ -11,7 +11,7 @@ project because a blank project is merely a subset of that.
 To create a RIFE2 web application with the package `com.example` and the name
 `myapp`, type the following:
 
-```shell
+```console
 bld create-rife2 com.example myapp
 ```
 

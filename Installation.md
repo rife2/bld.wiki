@@ -3,8 +3,8 @@
 It's not required to install `bld` because it can be launched by executing the
 bld jar as such:
 
-```bash
-java -jar bld-1.7.5.jar
+```console
+java -jar bld-1.8.0.jar
 ```
 
 > **NOTE:** if you want to manually obtain `bld` without using any manager tool,
@@ -16,7 +16,7 @@ If you're using [JBang](https://www.jbang.dev), this can even be done without
 manually downloading the jar, for instance:
 
 ```java
-jbang com.uwyn.rife2:bld:1.7.5
+jbang com.uwyn.rife2:bld:1.8.0
 ```
 
 ### SDKMAN!
@@ -24,7 +24,7 @@ jbang com.uwyn.rife2:bld:1.7.5
 Alternatively, if you want to have `bld` easily accessible from your shell,
 you can also install it with [SDKMAN!](https://sdkman.io):
 
-```bash
+```console
 sdk install bld
 ```
 
@@ -32,19 +32,19 @@ sdk install bld
 
 You can also install it with [Homebrew](https://brew.sh):
 
-```bash
+```console
 brew install rife2/tools/bld
 ```
 
 ### Zip Archive
 
-You can also download the `bld-1.7.5.zip` archive from the
+You can also download the `bld-1.8.0.zip` archive from the
 [latest release](https://github.com/rife2/bld/releases/latest) and
 change your environment so that the `bin` directory is added to your `PATH`.
 
 ### Running `bld`
 
-Typing `java -jar bld-1.7.5.jar` or `bld` is interchangeable, they
+Typing `java -jar bld-1.8.0.jar` or `bld` is interchangeable, they
 take the same arguments.
 
 These instructions will focus on `bld` for convenience.
@@ -60,7 +60,7 @@ the commands that your project declares will be available from the command line.
 
 Try it out! After installing `bld`, just type:
 
-```bash
+```console
 bld
 ```
 
@@ -68,7 +68,7 @@ You'll see the welcome message with a list of commands that are supported, for
 instance:
 
 ```
-Welcome to bld 1.7.5.
+Welcome to bld 1.8.0.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks. The help command provides more information about

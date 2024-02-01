@@ -32,10 +32,10 @@ For example:
 ```properties
 bld.downloadExtensionSources=true
 bld.downloadExtensionJavadoc=false
-bld.extensions=com.uwyn.rife2:bld-antlr4:1.2.5
+bld.extensions=com.uwyn.rife2:bld-antlr4:1.2.6
 bld.repositories=MAVEN_CENTRAL,RIFE2_RELEASES
 bld.downloadLocation=
-bld.version=1.7.5
+bld.version=1.8.0
 ```
 
 Let's go over the properties:

@@ -28,7 +28,7 @@ with your team members.
 
 I create the file in `hooks/post-merge`, this is what it looks like:
 
-```shell
+```console
 #!/bin/sh
 cd "$(git rev-parse --show-toplevel)"
 ./bld download purge

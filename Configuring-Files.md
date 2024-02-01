@@ -15,14 +15,14 @@ any dependencies.
 
 First create a blank `bld` project:
 
-```shell
+```console
 bld create-blank com.example myapp
 ```
 
 Then delete stuff to really strip it down to the bare-bones so that we can build
 it up piece-by-piece:
 
-```shell
+```console
 rm -rf myapp/lib/test/* myapp/src/test/java/com/example/*
 ```
 
@@ -80,13 +80,13 @@ public class MyappMain {
 Now, make sure the `myapp` project folder is your current directory, and you can
 type:
 
-```shell
+```console
 ./bld compile run
 ```
 
 but also:
 
-```shell
+```console
 ./bld jar
 ./bld uberjar
 ./bld clean
@@ -130,7 +130,7 @@ public class MyappBuild extends Project {
 
 Now you can type:
 
-```shell
+```console
 ./bld compile test
 ```
 
@@ -168,7 +168,7 @@ public class MyappTest {
 
 When you now compile, you'll get a bunch of compilation errors.
 
-```shell
+```console
 ./bld compile
 ```
 ```
@@ -220,7 +220,7 @@ public class MyappBuild extends Project {
 
 Now type:
 
-```shell
+```console
 ./bld download
 ```
 ```
@@ -244,7 +244,7 @@ Downloading finished successfully.
 With everything downloaded to the right location, you can now compile and
 run your test with JUnit 5:
 
-```shell
+```console
 ./bld compile test
 ```
 ```

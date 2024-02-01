@@ -7,7 +7,7 @@ automatically upgrade your project.
 
 Do to so, just type:
 
-```bash
+```console
 bld
 ```
 
@@ -18,7 +18,7 @@ You'll see the welcome message with a list of commands that are supported, for
 instance:
 
 ```
-Welcome to bld 1.7.5.
+Welcome to bld 1.8.0.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks. The help command provides more information about
@@ -43,7 +43,7 @@ The following commands are supported.
 
 ```
 
-You'll notice that the version is `1.7.5` and also that `upgrade` is one
+You'll notice that the version is `1.8.0` and also that `upgrade` is one
 of the available commands.
 
 > **NOTE**: you could have used the `bld version` command to directly
@@ -54,7 +54,7 @@ of the available commands.
 
 With your project as your current directory, you can check the version directly:
 
-```bash
+```console
 ./bld version
 bld 1.7.2
 ```
@@ -66,9 +66,9 @@ You can see that the version is older than the installed version of `bld`.
 Still with your project as your current directory, you can use the globally
 installed version of `bld` to perform the upgrade.
 
-```bash
+```console
 bld upgrade
-The wrapper was successfully upgraded to 1.7.5.
+The wrapper was successfully upgraded to 1.8.0.
 ```
 
 > **NOTE**: it can be confusing to spot the difference between `bld` and `./bld`,
@@ -77,20 +77,20 @@ The wrapper was successfully upgraded to 1.7.5.
 
 > **TIP**: since `bld` doesn't need to be installed and can be ran directly from its
 > jar file, you can upgrade any project with [JBang](https://www.jbang.dev) without
-> requiring any installation, for instance: `jbang com.uwyn.rife2:bld:1.7.5 upgrade`
+> requiring any installation, for instance: `jbang com.uwyn.rife2:bld:1.8.0 upgrade`
 
 ## Verify that the upgrade succeeded
 
 You can now use the version command again with your project's bld:
 
-```bash
+```console
 ./bld version
-bld 1.7.5
+bld 1.8.0
 ```
 
 By using `git` you can also verify exactly which files were changed:
 
-```bash
+```console
 git status
 On branch main
 Your branch is up to date with 'origin/main'.

@@ -28,7 +28,7 @@ Here's a list for your convenience:
   https://github.com/rife2/rife2/tree/main/src/bld/java/rife
 * `bld`:  
   https://github.com/rife2/bld/tree/main/src/bld/java/rife
-* RIFE2-core:  
+* RIFE2/core:  
   https://github.com/rife2/rife2-core/tree/main/src/bld/java/rife
 * RIFE2 Template Renderers:  
   https://github.com/rife2/rife2-template-renderers/blob/master/src/bld/java/rife/render/TemplateRenderersBuild.java
