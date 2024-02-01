@@ -15,7 +15,7 @@ java -jar bld-1.8.0.jar
 If you're using [JBang](https://www.jbang.dev), this can even be done without
 manually downloading the jar, for instance:
 
-```java
+```console
 jbang com.uwyn.rife2:bld:1.8.0
 ```
 
