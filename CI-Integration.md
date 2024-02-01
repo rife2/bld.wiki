@@ -69,4 +69,4 @@ jobs:
 
 ---
 
-*Next learn more about [Examples](Examples)*
+*Next learn more about [Kotlin Support](Kotlin-Support)

@@ -10,18 +10,34 @@ Here's a list for your convenience:
   https://github.com/rife2/bld-antlr4/blob/main/src/bld/java/rife/bld/extension/Antlr4Build.java
 * `bld` Archive extension:  
   https://github.com/rife2/bld-archive/blob/main/src/bld/java/rife/bld/extension/ArchiveBuild.java
+* `bld` Checkstyle extension:  
+  https://github.com/rife2/bld-checkstyle/blob/master/src/bld/java/rife/bld/extension/CheckstyleOperationBuild.java
+* `bld` Command Line Execution extension:  
+  https://github.com/rife2/bld-exec/blob/main/src/bld/java/rife/bld/extension/ExecOperationBuild.java
+* `bld` Detekt extension:  
+  https://github.com/rife2/bld-detekt/blob/main/src/bld/java/rife/bld/extension/DetektOperationBuild.java
 * `bld` Generated Version extension:  
   https://github.com/rife2/bld-generated-version/blob/master/src/bld/java/rife/bld/extension/GeneratedVersionOperationBuild.java
 * `bld` JaCoCo Report extension:  
   https://github.com/rife2/bld-jacoco-report/blob/master/src/bld/java/rife/bld/extension/JacocoReportOperationBuild.java
+* `bld` Kotlin extension:  
+  https://github.com/rife2/bld-kotlin/blob/main/src/bld/java/rife/bld/extension/CompileKotlinOperationBuild.java
+* `bld` PIT Mutation Testing extension:  
+  https://github.com/rife2/bld-pitest/blob/master/src/bld/java/rife/bld/extension/PitestOperationBuild.java
 * `bld` PMD extension:  
   https://github.com/rife2/bld-pmd/blob/master/src/bld/java/rife/bld/extension/PmdOperationBuild.java
 * `bld` Property File extension:  
   https://github.com/rife2/bld-property-file/blob/master/src/bld/java/rife/bld/extension/propertyfile/PropertyFileBuild.java
+* `bld` Sprint Boot extension:  
+  https://github.com/rife2/bld-spring-boot/blob/main/src/bld/java/rife/bld/extension/SpringBootBuild.java
 * `bld` TestNG extension:  
   https://github.com/rife2/bld-testng/blob/master/src/bld/java/rife/bld/extension/TestNgOperationBuild.java
 * `bld` Tests Badge extension:  
   https://github.com/rife2/bld-tests-badge/blob/main/src/bld/java/rife/bld/extension/TestsBadgeBuild.java
+* Kotlin Example Project for `bld`:  
+  https://github.com/rife2/kotlin-bld-example/blob/main/src/bld/java/com/example/ExampleBuild.java
+* Sprint Boot Web Application Example for `bld`:  
+  https://github.com/rife2/spring-boot-bld-example/blob/main/src/bld/java/com/example/springboot/ApplicationBuild.java
 * URL Encoder for Java:  
   https://github.com/gbevin/urlencoder/blob/main/src/bld/java/com/uwyn/urlencoder/UrlEncoderBuild.java
 * RIFE2:  
