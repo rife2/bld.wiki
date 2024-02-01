@@ -107,7 +107,7 @@ again. This is an easy way to get new files when you update your dependencies.
 Outputs the main help, but can also provide additional help about any of the
 other commands, for instance:
 
-```
+```console
 ./bld help test
 Welcome to bld 1.8.0.
 
@@ -201,7 +201,7 @@ The [JUnitOptions](https://rife2.github.io/rife2/rife/bld/operations/JUnitOption
 javadocs provide information on how to change your build, and typing
 `./bld help test` will give you additional command line information:
 
-```
+```console
 ./bld help test
 Welcome to bld 1.8.0.
 
@@ -221,7 +221,7 @@ Usage : test [OPTIONS]
 
 If you for instance only want to test a particular package, you could type:
 
-```
+```console
 ./bld test --select-package=package.to.test
 ```
 
@@ -237,7 +237,7 @@ The uberjar archive was created at '/Users/youruser/myapp/build/dist/myapp-0.1.0
 
 To launch the application with the UberJar, simply type:
 
-```
+```console
 java -jar myapp-0.1.0-uber.jar
 ```
 
