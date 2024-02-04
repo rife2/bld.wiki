@@ -113,7 +113,7 @@ workflows:
       - bld_jdk20
 ```
 
-## BitBucket Pipeline
+## Bitbucket Pipeline
 
 Here's an example [Bitbucket](https://bitbucket.org/) pipeline to compile and test a bld project:
 
