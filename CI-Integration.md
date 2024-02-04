@@ -2,7 +2,7 @@
 
 ## GitLab Pipeline
 
-Here's an example  [GitLab](https://gitlab.org) pipeline to compile and test a `bld` project:
+Here's an example [GitLab](https://gitlab.org) pipeline to compile and test a `bld` project:
 
 ```yaml
 image: openjdk:20
@@ -65,6 +65,69 @@ jobs:
 
       - name: Run tests with bld
         run: ./bld compile test
+```
+
+## CircleCI Pipeline
+
+Here's an example [CircleCI](https://circleci.com/) pipeline to compile and test a bld project:
+
+```yaml
+version: 2
+defaults: &defaults
+  working_directory: ~/repo
+  environment:
+    TERM: dumb
+
+defaults_bld: &defaults_bld
+  steps:
+    - checkout
+    - run:
+        name: Download the dependencies
+        command: ./bld download
+    - run:
+        name: Run tests with bld
+        command: ./bld compile test
+
+jobs:
+  bld_jdk20:
+    <<: *defaults
+
+    docker:
+      - image: cimg/openjdk:20.0
+
+    <<: *defaults_bld
+
+  bld_jdk17:
+    <<: *defaults
+
+    docker:
+      - image: cimg/openjdk:17.0
+
+    <<: *defaults_bld
+
+workflows:
+  version: 2
+  bld:
+    jobs:
+      - bld_jdk17
+      - bld_jdk20
+```
+
+## BitBucket Pipeline
+
+Here's an example [Bitbucket](https://bitbucket.org/) pipeline to compile and test a bld project:
+
+```yaml
+image: openjdk:17
+
+pipelines:
+  default:
+    - step:
+        name: Test with bld
+        script:
+          - ./bld download
+          - ./bld compile
+          - ./bld test
 ```
 
 ---
