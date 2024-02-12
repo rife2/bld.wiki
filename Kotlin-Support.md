@@ -48,7 +48,7 @@ bld.repositories=MAVEN_CENTRAL,RIFE2_RELEASES
 to:
 
 ```properties
-bld.extensions=com.uwyn.rife2:bld-kotlin:0.9.0-SNAPSHOT
+bld.extensions=com.uwyn.rife2:bld-kotlin:0.9.0
 bld.repositories=MAVEN_CENTRAL,RIFE2_RELEASES,RIFE2_SNAPSHOTS
 ```
 
