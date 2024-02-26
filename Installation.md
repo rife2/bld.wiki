@@ -10,6 +10,19 @@ java -jar bld-1.9.0.jar
 > **NOTE:** if you want to manually obtain `bld` without using any manager tool,
 > you can download it from [GitHub](https://github.com/rife2/bld/releases/latest)
 
+### Use without installation
+
+If you rarely create new projects, `bld` can also be used to create a new project
+by executing the one-liner below.
+
+```console
+bash -c "$(curl -fsSL https://rife2.com/bld/create.sh)"
+```
+
+If you use `bld` without installation, there's no need to read the rest of this
+page and you can skip straight to [Project Creation](Project-Creation).
+
+
 ### JBang
 
 If you're using [JBang](https://www.jbang.dev), this can even be done without
