@@ -12,8 +12,8 @@ java -jar bld-1.9.0.jar
 
 ### Use without installation
 
-If you rarely create new projects, `bld` can also be used to create a new project
-by executing the one-liner below.
+If you merely want to create a new project, `bld` can also be used by executing
+the one-liner below:
 
 ```console
 bash -c "$(curl -fsSL https://rife2.com/bld/create.sh)"
