@@ -128,7 +128,7 @@ For example:
     // ...
 ```
 
-The [javadocs](https://rife2.github.io/rife2/rife/bld/operations/package-summary.html)
+The [javadocs](https://rife2.github.io/bld/rife/bld/operations/package-summary.html)
 of the standard operations provide all the details of their features.
 Instead of delegating to the parent `test()` method in the first example, you
 could customize the `TestOperation` with other options that might be more
@@ -224,7 +224,7 @@ want to execute more once in a build.
 
 The `Project` and `WebProject` classes expose the standard operation instances
 that are used by the commands. You can retrieve them and change their options to
-change how the standard commands operate. Please refer to the [javadocs of the operations](https://rife2.github.io/rife2/rife/bld/operations/package-summary.html)
+change how the standard commands operate. Please refer to the [javadocs of the operations](https://rife2.github.io/bld/rife/bld/operations/package-summary.html)
 for more details about these options.
 
 The following methods are available for the standard operations:

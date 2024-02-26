@@ -1,5 +1,5 @@
 Your build configuration also happens in Java. `bld` has a `Project` class
-that is used by the `blank` and `lib` templates, and a `WebProject` that is used
+that is used by the `app` and `lib` templates, and a `WebProject` that is used
 for RIFE2. The only real difference is that the web project has support for the
 `webapp` directory and war archive creation, the rest is identical.
 
@@ -9,14 +9,14 @@ for RIFE2. The only real difference is that the web project has support for the
 > need this.
 
 The build class that `bld` creates will extend either of these project classes,
-and the blank project is already configured for testing with JUnit. Let's
+and the app project is already configured for testing with JUnit. Let's
 take an even bigger step back and construct a build file from scratch without
 any dependencies.
 
-First create a blank `bld` project:
+First create an app `bld` project:
 
 ```console
-bld create-blank com.example myapp
+bld create-app com.example myapp
 ```
 
 Then delete stuff to really strip it down to the bare-bones so that we can build
@@ -211,8 +211,8 @@ public class MyappBuild extends Project {
         // ...
         repositories = List.of(MAVEN_CENTRAL, SONATYPE_SNAPSHOTS);
         scope(test)
-            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,10,0)))
-            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,10,0)));
+            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,10,2)))
+            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,10,2)));
     }
     // public static void main ...
 }
@@ -224,15 +224,15 @@ Now type:
 ./bld download
 ```
 ```
-Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter/5.10.0/junit-jupiter-5.10.0.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-api/5.10.0/junit-jupiter-api-5.10.0.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-params/5.10.0/junit-jupiter-params-5.10.0.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-engine/5.10.0/junit-jupiter-engine-5.10.0.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter/5.10.2/junit-jupiter-5.10.2.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-api/5.10.2/junit-jupiter-api-5.10.2.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-params/5.10.2/junit-jupiter-params-5.10.2.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-engine/5.10.2/junit-jupiter-engine-5.10.2.jar ... done
 Downloading: https://repo1.maven.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-commons/1.10.0/junit-platform-commons-1.10.0.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-commons/1.10.2/junit-platform-commons-1.10.2.jar ... done
 Downloading: https://repo1.maven.org/maven2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-engine/1.10.0/junit-platform-engine-1.10.0.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.10.0/junit-platform-console-standalone-1.10.0.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-engine/1.10.2/junit-platform-engine-1.10.2.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.10.2/junit-platform-console-standalone-1.10.2.jar ... done
 Downloading finished successfully.
 ```
 
@@ -258,13 +258,13 @@ Test plan execution started. Number of static tests: 1
 │  │  │   uniqueId: [engine:junit-jupiter]/[class:com.example.MyappTest]/[method:verifyHello()]
 │  │  │     parent: [engine:junit-jupiter]/[class:com.example.MyappTest]
 │  │  │     source: MethodSource [className = 'com.example.MyappTest', methodName = 'verifyHello', methodParameterTypes = '']
-│  │  │   duration: 9 ms
+│  │  │   duration: 10 ms
 │  │  │     status: ✔ SUCCESSFUL
-│  └─ MyappTest finished after 15 ms.
-└─ JUnit Jupiter finished after 24 ms.
+│  └─ MyappTest finished after 20 ms.
+└─ JUnit Jupiter finished after 27 ms.
 Test plan execution finished. Number of all tests: 1
 
-Test run finished after 39 ms
+Test run finished after 44 ms
 [         2 containers found      ]
 [         0 containers skipped    ]
 [         2 containers started    ]

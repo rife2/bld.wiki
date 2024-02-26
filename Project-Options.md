@@ -66,6 +66,7 @@ File srcTestJavaDirectory;                // The test java source code directory
 File srcTestResourcesDirectory;           // The test resources source code directory.
 File libDirectory;                        // The lib directory.
 File libCompileDirectory;                 // The compile scope lib directory.
+File libProvidedDirectory;                // The provided scope lib directory.
 File libRuntimeDirectory;                 // The runtime scope lib directory.
 File libStandaloneDirectory;              // The standalone scope lib directory.
 File libTestDirectory;                    // The test scope lib directory.
@@ -102,6 +103,7 @@ List<File> mainSourceFiles();         // List all the main Java source files.
 List<File> testSourceFiles();         // List all the test Java source files.
 
 List<File> compileClasspathJars();    // Jar files in the compile scope classpath.
+List<File> providedClasspathJars();   // Jar files in the provided scope classpath.
 List<File> runtimeClasspathJars();    // Jar files in the runtime scope classpath.
 List<File> standaloneClasspathJars(); // Jar files in the standalone scope classpath.
 List<File> testClasspathJars();       // Jar files in the test scope classpath.

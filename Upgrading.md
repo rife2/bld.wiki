@@ -18,21 +18,21 @@ You'll see the welcome message with a list of commands that are supported, for
 instance:
 
 ```
-Welcome to bld 1.8.0.
+Welcome to bld 1.9.0.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks. The help command provides more information about
 the other commands.
 
-Usage : help [command]
+Usage: help [command]
 
 The following commands are supported.
 
-  create        Creates a new project
-  create-base   Creates a new baseline Java project with minimal commands
-  create-blank  Creates a new blank Java project with standard commands
-  create-lib    Creates a new Java library with minimal commands
-  create-rife2  Creates a new RIFE2 project
+  create        Creates a new project from multiple choice
+  create-app    Creates a new Java application project
+  create-base   Creates a new Java baseline project
+  create-lib    Creates a new Java library project
+  create-rife2  Creates a new RIFE2 web application project
   help          Provides help about any of the other commands
   upgrade       Upgrades the bld wrapper to the latest version
   version       Outputs the version of the build system
@@ -43,7 +43,7 @@ The following commands are supported.
 
 ```
 
-You'll notice that the version is `1.8.0` and also that `upgrade` is one
+You'll notice that the version is `1.9.0` and also that `upgrade` is one
 of the available commands.
 
 > **NOTE**: you could have used the `bld version` command to directly
@@ -56,7 +56,7 @@ With your project as your current directory, you can check the version directly:
 
 ```console
 ./bld version
-bld 1.7.2
+bld 1.8.0
 ```
 
 You can see that the version is older than the installed version of `bld`.
@@ -68,7 +68,7 @@ installed version of `bld` to perform the upgrade.
 
 ```console
 bld upgrade
-The wrapper was successfully upgraded to 1.8.0.
+The wrapper was successfully upgraded to 1.9.0.
 ```
 
 > **NOTE**: it can be confusing to spot the difference between `bld` and `./bld`,
@@ -76,8 +76,10 @@ The wrapper was successfully upgraded to 1.8.0.
 > Upgrading is only available from the globally installed `bld`.
 
 > **TIP**: since `bld` doesn't need to be installed and can be ran directly from its
-> jar file, you can upgrade any project with [JBang](https://www.jbang.dev) without
-> requiring any installation, for instance: `jbang com.uwyn.rife2:bld:1.8.0 upgrade`
+> jar file, you can upgrade any project without requiring any installation, for
+> instance: 
+> 
+> `bash -c "$(curl -fsSL https://rife2.com/bld/upgrade.sh)"`
 
 ## Verify that the upgrade succeeded
 
@@ -85,7 +87,7 @@ You can now use the version command again with your project's bld:
 
 ```console
 ./bld version
-bld 1.8.0
+bld 1.9.0
 ```
 
 By using `git` you can also verify exactly which files were changed:

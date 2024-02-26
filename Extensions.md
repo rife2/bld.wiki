@@ -32,10 +32,10 @@ For example:
 ```properties
 bld.downloadExtensionSources=true
 bld.downloadExtensionJavadoc=false
-bld.extensions=com.uwyn.rife2:bld-antlr4:1.2.6
+bld.extensions=com.uwyn.rife2:bld-antlr4:1.2.7
 bld.repositories=MAVEN_CENTRAL,RIFE2_RELEASES
 bld.downloadLocation=
-bld.version=1.8.0
+bld.version=1.9.0
 ```
 
 Let's go over the properties:
@@ -61,7 +61,8 @@ repositories. You have three ways to specify a repository:
 
 * Use one of standard repositories are available as shortcuts:
 `APACHE`, `GOOGLE`, `MAVEN_CENTRAL`, `MAVEN_LOCAL`, `RIFE2_RELEASES`, `RIFE2_SNAPSHOT`,
-`SONATYPE_RELEASES`, `SONATYPE_RELEASES_LEGACY`, `SONATYPE_SNAPSHOTS` and `SONATYPE_SNAPSHOTS_LEGACY`.
+`SECURECHAIN_REBUILT`, `SECURECHAIN_VETTED`, `SONATYPE_RELEASES`,
+`SONATYPE_RELEASES_LEGACY`, `SONATYPE_SNAPSHOTS` and `SONATYPE_SNAPSHOTS_LEGACY`.
 * Type in the complete location, for instance: `https://repo1.maven.org/maven2/`
 * Use a repository name that will be resolved through the
   [hierarchical properties](Sensitive-and-Common-Data.md)

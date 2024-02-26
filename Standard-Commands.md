@@ -11,13 +11,13 @@ You'll see a similar output as you saw in the
 that your project supports are listed:
 
 ```
-Welcome to bld 1.8.0.
+Welcome to bld 1.9.0.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks. The help command provides more information about
 the other commands.
 
-Usage : help [command]
+Usage: help [command]
 
 The following commands are supported.
 
@@ -109,7 +109,7 @@ other commands, for instance:
 
 ```console
 ./bld help test
-Welcome to bld 1.8.0.
+Welcome to bld 1.9.0.
 
 Tests the project with JUnit.
 
@@ -197,13 +197,13 @@ will fail.
 
 The blank and RIFE2 projects JUnit 5 command has a default configuration set
 that can be customized either in your build project, or through the commandline.
-The [JUnitOptions](https://rife2.github.io/rife2/rife/bld/operations/JUnitOptions.html)
+The [JUnitOptions](https://rife2.github.io/bld/rife/bld/operations/JUnitOptions.html)
 javadocs provide information on how to change your build, and typing
 `./bld help test` will give you additional command line information:
 
 ```console
 ./bld help test
-Welcome to bld 1.8.0.
+Welcome to bld 1.9.0.
 
 Tests the project with JUnit.
 
