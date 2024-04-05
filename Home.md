@@ -23,6 +23,7 @@ documentation with  more details.**
 * [Upgrading](Upgrading)
 * [Extensions](Extensions)
 * [CI Integration](CI-Integration)
+* [Publishing](Publishing)
 * [Kotlin Support](Kotlin-Support)
 * [Examples](Examples)
 * [Requirements](Requirements)
