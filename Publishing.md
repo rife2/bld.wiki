@@ -4,7 +4,7 @@ Publishing artifacts to a Maven repository with bld is straight forward.
 
 ## Setup
 
-First, make sure the your build file is extending `Project`, so that the publishing operation is available:
+First, make sure that your build file is extending `Project`, so that the publishing operation is available:
 
 ```java
 public class MyLibraryBuild extends Project {
@@ -14,9 +14,9 @@ public class MyLibraryBuild extends Project {
 
 ## Repository
 
-Then you'll need to setup one or more repository to publish your artifact to.
+Then you'll need to set up one or more repository to publish your artifact to.
 
-For example to publish to [Maven Central](https://central.sonatype.com/), add the following to your build file:
+For example, to publish to [Maven Central](https://central.sonatype.com/), add the following to your build file:
 
 ```java
 publishOperation()
@@ -28,7 +28,7 @@ publishOperation()
 
 ## Artifact
 
-Next, you'll need to provide some information about your artifact, developer(s) and scm, if any. For example:
+Next, you'll need to provide some information about your artifact, developer(s), license and scm, if any. For example:
 
 ```java
 publishOperation()
@@ -57,7 +57,7 @@ publishOperation()
 
 ## Credentials
 
-In the examples above you'll noticed that the repository and signing credentials are set via properties. Be sure to read the section on how bld can be used to handle [sensitive data](Sensitive-and-Common-Data).
+In the examples above, you'll notice that the repository and signing credentials are set via properties. Be sure to read the section on how bld can be used to handle [sensitive data](Sensitive-and-Common-Data).
 
 ## Publish
 
