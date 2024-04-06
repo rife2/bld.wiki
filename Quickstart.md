@@ -26,10 +26,10 @@ sdk install bld
 ```
 
 Other installation methods including `brew`, `jbang` are
-[documented in the bld repo](https://github.com/rife2/bld/wiki/Installation).
+[documented in the bld repo](Installation).
 
 If you have an aversion to package management tools, you can also download
-the jar [directly from the releases page](https://github.com/rife2/bld/releases/tag/1.9.0)
+the jar [directly from the releases page](https://github.com/rife2/bld/releases/latest)
 
 ## Make a Project
 
@@ -113,22 +113,22 @@ Once you've run the commands above, a folder should be generated which is struct
 │   └── test
 │       ├── apiguardian-api-1.1.2-sources.jar
 │       ├── apiguardian-api-1.1.2.jar
-│       ├── junit-jupiter-5.9.3-sources.jar
-│       ├── junit-jupiter-5.9.3.jar
-│       ├── junit-jupiter-api-5.9.3-sources.jar
-│       ├── junit-jupiter-api-5.9.3.jar
-│       ├── junit-jupiter-engine-5.9.3-sources.jar
-│       ├── junit-jupiter-engine-5.9.3.jar
-│       ├── junit-jupiter-params-5.9.3-sources.jar
-│       ├── junit-jupiter-params-5.9.3.jar
-│       ├── junit-platform-commons-1.9.3-sources.jar
-│       ├── junit-platform-commons-1.9.3.jar
-│       ├── junit-platform-console-standalone-1.9.3-sources.jar
-│       ├── junit-platform-console-standalone-1.9.3.jar
-│       ├── junit-platform-engine-1.9.3-sources.jar
-│       ├── junit-platform-engine-1.9.3.jar
-│       ├── opentest4j-1.2.0-sources.jar
-│       └── opentest4j-1.2.0.jar
+│       ├── junit-jupiter-5.10.2-sources.jar
+│       ├── junit-jupiter-5.10.2.jar
+│       ├── junit-jupiter-api-5.10.2-sources.jar
+│       ├── junit-jupiter-api-5.10.2.jar
+│       ├── junit-jupiter-engine-5.10.2-sources.jar
+│       ├── junit-jupiter-engine-5.10.2.jar
+│       ├── junit-jupiter-params-5.10.2-sources.jar
+│       ├── junit-jupiter-params-5.10.2.jar
+│       ├── junit-platform-commons-1.10.2-sources.jar
+│       ├── junit-platform-commons-1.10.2.jar
+│       ├── junit-platform-console-standalone-1.10.2-sources.jar
+│       ├── junit-platform-console-standalone-1.10.2.jar
+│       ├── junit-platform-engine-1.10.2-sources.jar
+│       ├── junit-platform-engine-1.10.2.jar
+│       ├── opentest4j-1.3.0-sources.jar
+│       └── opentest4j-1.3.0.jar
 └── src
     ├── bld
     │   ├── java
@@ -193,8 +193,8 @@ public class MyappBuild extends Project {
         downloadSources = true;
         repositories = List.of(MAVEN_CENTRAL, RIFE2_RELEASES);
         scope(test)
-            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,9,3)))
-            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,9,3)));
+            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,10,2)))
+            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,10,2)));
     }
 
     public static void main(String[] args) {
@@ -203,6 +203,7 @@ public class MyappBuild extends Project {
 }
 ```
 
+NOTE: bld supports different ways to describe dependencies, dependency("org.junit.jupiter", "junit-jupiter", version(5,10,2)) can for instance also be written as dependency("org.junit.jupiter:junit-jupiter:5.10.2"). Which format you use, is a matter of personal taste.
 You can now open the project in your editor of choice. Out of the box, the needed configuration
 for `IntelliJ` and `VSCode` will be present.
 
@@ -280,7 +281,7 @@ The line you need to add will look like
 
 ```java
 scope(compile)
-    .include(dependency("com.fasterxml.jackson.core", "jackson-databind", version(2, 16, 0)))
+    .include(dependency("com.fasterxml.jackson.core", "jackson-databind", version(2,16,0)))
 ```
 
 If you don't have a familiarity with the terminology of maven scopes, you can safely use `scope(compile)` for most things without issue.
@@ -305,10 +306,10 @@ public class MyappBuild extends Project {
         downloadSources = true;
         repositories = List.of(MAVEN_CENTRAL, RIFE2_RELEASES);
         scope(compile)
-            .include(dependency("com.fasterxml.jackson.core", "jackson-databind", version(2, 16, 0)));
+            .include(dependency("com.fasterxml.jackson.core", "jackson-databind", version(2,16,0)));
         scope(test)
-            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,9,3)))
-            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,9,3)));
+            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,10,2)))
+            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,10,2)));
     }
 
     public static void main(String[] args) {
@@ -404,10 +405,10 @@ public class MyappBuild extends Project {
         downloadSources = true;
         repositories = List.of(MAVEN_CENTRAL, RIFE2_RELEASES);
         scope(compile)
-            .include(dependency("com.fasterxml.jackson.core", "jackson-databind", version(2, 16, 0)));
+            .include(dependency("com.fasterxml.jackson.core", "jackson-databind", version(2,16,0)));
         scope(test)
-            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,9,3)))
-            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,9,3)));
+            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,10,2)))
+            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,10,2)));
     }
 
     public static void main(String[] args) {
