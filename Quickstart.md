@@ -203,7 +203,8 @@ public class MyappBuild extends Project {
 }
 ```
 
-NOTE: bld supports different ways to describe dependencies, dependency("org.junit.jupiter", "junit-jupiter", version(5,10,2)) can for instance also be written as dependency("org.junit.jupiter:junit-jupiter:5.10.2"). Which format you use, is a matter of personal taste.
+> **NOTE:** NOTE: bld supports different ways to describe dependencies, dependency("org.junit.jupiter", "junit-jupiter", version(5,10,2)) can for instance also be written as dependency("org.junit.jupiter:junit-jupiter:5.10.2"). Which format you use, is a matter of personal taste.
+
 You can now open the project in your editor of choice. Out of the box, the needed configuration
 for `IntelliJ` and `VSCode` will be present.
 
