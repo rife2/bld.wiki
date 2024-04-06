@@ -1,4 +1,4 @@
-# Getting Started with `bld`
+_Written by [Ethan McCue](https://github.com/bowbahdoe)_
 
 ## What is `bld`?
 
@@ -462,6 +462,3 @@ Maven has been around since 2004, Gradle since 2008.
 
 Take some time out of your day to try `bld`. It's new, it's different,
 and you might like it — a lot.
-
----
-_Written by [Ethan McCue](https://github.com/bowbahdoe)_
