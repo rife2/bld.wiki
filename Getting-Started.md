@@ -261,6 +261,12 @@ Compilation finished successfully.
 Hello World!
 ```
 
+Of course, commands can also be combined.
+
+```console
+./bld compile run
+```
+
 ## Adding a Dependency
 
 To add a dependency to your project, you need to edit your build file. If you have been following along, that will be
