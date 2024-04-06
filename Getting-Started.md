@@ -341,7 +341,7 @@ public class MyappTest {
 you write with `./bld test`.
 
 ```console
-~ ./bld test
+./bld test
 ```
 
 ```
