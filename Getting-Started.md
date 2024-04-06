@@ -57,8 +57,8 @@ If you downloaded `bld` as a jar from the releases page, then you should instead
 java -jar bld-1.9.0.jar create
 ```
 
-By the time you read this it is likely that the latest version is not `1.9.0`, so just substitute whatever the
-current name of the jar is.
+> **NOTE:** By the time you read this it is likely that the latest version is not `1.9.0`,
+> so just substitute whatever the current name of the jar is.
 
 After this you will be prompted to enter a package name.
 
@@ -150,6 +150,10 @@ Once you've run the commands above, a folder should be generated which is struct
         │           └── MyappTest.java
         └── resources
 ```
+
+> **NOTE:** Just like the version number of `bld` will evolve, so will the version
+> numbers of the test dependency jars in the listing above.
+
 
 In this case `src/main/java/com/example/MyappMain.java` should contain something like the following.
 
