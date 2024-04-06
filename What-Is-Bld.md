@@ -81,4 +81,4 @@ Let's take a look at how to install `bld`.
 
 ---
 
-*Next learn more about [Installation](Installation)*
+*Next learn more about [Quickstart Tutorial](Quickstart)*
