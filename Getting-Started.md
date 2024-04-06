@@ -41,7 +41,7 @@ bld create
 
 After which you will be prompted for the kind of project you want to create.
 
-```coneole
+```
 Please enter a number for the project type:
   1: base   (Java baseline project)
   2: app    (Java application project)
@@ -64,6 +64,9 @@ After this you will be prompted to enter a package name.
 
 ```console
 bld create
+```
+
+```
 Please enter a number for the project type:
   1: base   (Java baseline project)
   2: app    (Java application project)
@@ -243,9 +246,18 @@ The most immediately useful commands will be `./bld compile` and `./bld run`.
 You need to run `./bld compile` before `./bld run`.
 
 ```console
-~ ./bld compile
+./bld compile
+```
+
+```
 Compilation finished successfully.
-~ ./bld run
+```
+
+```console
+./bld run
+```
+
+```
 Hello World!
 ```
 
@@ -324,6 +336,9 @@ you write with `./bld test`.
 
 ```console
 ~ ./bld test
+```
+
+```
 Test plan execution started. Number of static tests: 1
 ╷
 ├─ JUnit Jupiter
@@ -400,7 +415,10 @@ public class MyappBuild extends Project {
 Your new command should show up when you run `./bld`.
 
 ```console
-~ ./bld                                      
+./bld
+```
+
+```                                      
 Welcome to bld 1.9.0.
 
 The bld CLI provides its features through a series of commands that
@@ -419,7 +437,10 @@ The following commands are supported.
 And you can run it with `./bld methodName`
 
 ```console
-~ ./bld hello
+./bld hello
+```
+
+```
 Hello
 ```
 
