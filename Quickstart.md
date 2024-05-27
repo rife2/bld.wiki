@@ -54,10 +54,10 @@ For the purposes of following along, select an `app` project.
 If you downloaded `bld` as a jar from the releases page, then you should instead run
 
 ```console
-java -jar bld-1.9.0.jar create
+java -jar bld-1.9.1.jar create
 ```
 
-> **NOTE:** By the time you read this it is likely that the latest version is not `1.9.0`,
+> **NOTE:** By the time you read this it is likely that the latest version is not `1.9.1`,
 > so just substitute whatever the current name of the jar is.
 
 After this you will be prompted to enter a package name.
@@ -214,7 +214,7 @@ instead any `bld` command that you globally installed.
 Running `./bld` or `bld.bat` that will show you that are available to you.
 
 ```
-Welcome to bld 1.9.0.
+Welcome to bld 1.9.1.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks. The help command provides more information about
@@ -431,7 +431,7 @@ Your new command should show up when you run `./bld`.
 ```
 
 ```                                      
-Welcome to bld 1.9.0.
+Welcome to bld 1.9.1.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks. The help command provides more information about
@@ -461,12 +461,12 @@ Hello
 Chances are you are a [Spring](https://spring.io) developer.
 
 While you don't need to do anything special to use Spring with `bld`, there
-is an extension that will help you make Spring Boot `JAR`s and `WAR`s.
+is an [extension](https://github.com/rife2/bld-spring-boot) that will help you make Spring Boot `JAR`s and `WAR`s.
 
 To use it, edit the `lib/bld/bld-wrapper.properties` file and add this line.
 
 ```properties
-bld.extensions=com.uwyn.rife2:bld-spring-boot:0.9.3
+bld.extensions=com.uwyn.rife2:bld-spring-boot:0.9.4
 ```
 
 Then add a task to your project like that uses the classes the extension gives you.
