@@ -109,6 +109,7 @@ Once you've run the commands above, a folder should be generated which is struct
 │   │   ├── bld-wrapper.jar
 │   │   └── bld-wrapper.properties
 │   ├── compile
+│   ├── provided
 │   ├── runtime
 │   └── test
 │       ├── apiguardian-api-1.1.2-sources.jar
