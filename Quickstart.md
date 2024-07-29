@@ -54,10 +54,10 @@ For the purposes of following along, select an `app` project.
 If you downloaded `bld` as a jar from the releases page, then you should instead run
 
 ```console
-java -jar bld-1.9.1.jar create
+java -jar bld-2.0.1.jar create
 ```
 
-> **NOTE:** By the time you read this it is likely that the latest version is not `1.9.1`,
+> **NOTE:** By the time you read this it is likely that the latest version is not `2.0.1`,
 > so just substitute whatever the current name of the jar is.
 
 After this you will be prompted to enter a package name.
@@ -114,20 +114,20 @@ Once you've run the commands above, a folder should be generated which is struct
 │   └── test
 │       ├── apiguardian-api-1.1.2-sources.jar
 │       ├── apiguardian-api-1.1.2.jar
-│       ├── junit-jupiter-5.10.2-sources.jar
-│       ├── junit-jupiter-5.10.2.jar
-│       ├── junit-jupiter-api-5.10.2-sources.jar
-│       ├── junit-jupiter-api-5.10.2.jar
-│       ├── junit-jupiter-engine-5.10.2-sources.jar
-│       ├── junit-jupiter-engine-5.10.2.jar
-│       ├── junit-jupiter-params-5.10.2-sources.jar
-│       ├── junit-jupiter-params-5.10.2.jar
-│       ├── junit-platform-commons-1.10.2-sources.jar
-│       ├── junit-platform-commons-1.10.2.jar
-│       ├── junit-platform-console-standalone-1.10.2-sources.jar
-│       ├── junit-platform-console-standalone-1.10.2.jar
-│       ├── junit-platform-engine-1.10.2-sources.jar
-│       ├── junit-platform-engine-1.10.2.jar
+│       ├── junit-jupiter-5.10.3-sources.jar
+│       ├── junit-jupiter-5.10.3.jar
+│       ├── junit-jupiter-api-5.10.3-sources.jar
+│       ├── junit-jupiter-api-5.10.3.jar
+│       ├── junit-jupiter-engine-5.10.3-sources.jar
+│       ├── junit-jupiter-engine-5.10.3.jar
+│       ├── junit-jupiter-params-5.10.3-sources.jar
+│       ├── junit-jupiter-params-5.10.3.jar
+│       ├── junit-platform-commons-1.10.3-sources.jar
+│       ├── junit-platform-commons-1.10.3.jar
+│       ├── junit-platform-console-standalone-1.10.3-sources.jar
+│       ├── junit-platform-console-standalone-1.10.3.jar
+│       ├── junit-platform-engine-1.10.3-sources.jar
+│       ├── junit-platform-engine-1.10.3.jar
 │       ├── opentest4j-1.3.0-sources.jar
 │       └── opentest4j-1.3.0.jar
 └── src
@@ -194,8 +194,8 @@ public class MyappBuild extends Project {
         downloadSources = true;
         repositories = List.of(MAVEN_CENTRAL, RIFE2_RELEASES);
         scope(test)
-            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,10,2)))
-            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,10,2)));
+            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,10,3)))
+            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,10,3)));
     }
 
     public static void main(String[] args) {
@@ -204,7 +204,7 @@ public class MyappBuild extends Project {
 }
 ```
 
-> **NOTE:** `bld` supports different ways to describe dependencies, dependency("org.junit.jupiter", "junit-jupiter", version(5,10,2)) can for instance also be written as dependency("org.junit.jupiter:junit-jupiter:5.10.2"). Which format you use, is a matter of personal taste.
+> **NOTE:** `bld` supports different ways to describe dependencies, dependency("org.junit.jupiter", "junit-jupiter", version(5,10,3)) can for instance also be written as dependency("org.junit.jupiter:junit-jupiter:5.10.3"). Which format you use, is a matter of personal taste.
 
 You can now open the project in your editor of choice. Out of the box, the needed configuration
 for `IntelliJ` and `VSCode` will be present.
@@ -215,15 +215,12 @@ instead any `bld` command that you globally installed.
 Running `./bld` or `bld.bat` that will show you that are available to you.
 
 ```
-Welcome to bld 1.9.1.
+Welcome to bld 2.0.1.
 
 The bld CLI provides its features through a series of commands that
-perform specific tasks. The help command provides more information about
-the other commands.
+perform specific tasks.
 
-Usage : help [command]
-
-The following commands are supported.
+The following commands are supported:
 
   clean            Cleans the build files
   compile          Compiles the project
@@ -244,9 +241,12 @@ The following commands are supported.
   updates          Checks for updates of the project dependencies
   version          Outputs the version of the build system
 
-  -?, -h, --help    Shows this help message
-  -D<name>=<value>  Set a JVM system property
-  -s, --stacktrace  Print out the stacktrace for exceptions
+The following bld arguments are supported:
+
+  --offline         Works without Internet (only as first argument)
+  -?, -h, --help    Shows the help
+  -D<name>=<value>  Sets a JVM system property
+  -s, --stacktrace  Prints out the stacktrace for exceptions
 ```
 
 The most immediately useful commands will be `./bld compile` and `./bld run`.
@@ -409,8 +409,8 @@ public class MyappBuild extends Project {
         scope(compile)
             .include(dependency("com.fasterxml.jackson.core", "jackson-databind", version(2,16,0)));
         scope(test)
-            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,10,2)))
-            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,10,2)));
+            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,10,3)))
+            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,10,3)));
     }
 
     public static void main(String[] args) {
@@ -432,15 +432,12 @@ Your new command should show up when you run `./bld`.
 ```
 
 ```                                      
-Welcome to bld 1.9.1.
+Welcome to bld 2.0.1.
 
 The bld CLI provides its features through a series of commands that
-perform specific tasks. The help command provides more information about
-the other commands.
+perform specific tasks.
 
-Usage : help [command]
-
-The following commands are supported.
+The following commands are supported:
 
   ...
   hello            Says Hello

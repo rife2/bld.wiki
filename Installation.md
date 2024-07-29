@@ -4,7 +4,7 @@ It's not required to install `bld` because it can be launched by executing the
 bld jar as such:
 
 ```console
-java -jar bld-1.9.1.jar
+java -jar bld-2.0.1.jar
 ```
 
 > **NOTE:** if you want to manually obtain `bld` without using any manager tool,
@@ -29,7 +29,7 @@ If you're using [JBang](https://www.jbang.dev), this can even be done without
 manually downloading the jar, for instance:
 
 ```console
-jbang com.uwyn.rife2:bld:1.9.1
+jbang com.uwyn.rife2:bld:2.0.1
 ```
 
 ### SDKMAN!
@@ -51,13 +51,13 @@ brew install rife2/tools/bld
 
 ### Zip Archive
 
-You can also download the `bld-1.9.1.zip` archive from the
+You can also download the `bld-2.0.1.zip` archive from the
 [latest release](https://github.com/rife2/bld/releases/latest) and
 change your environment so that the `bin` directory is added to your `PATH`.
 
 ### Running `bld`
 
-Typing `java -jar bld-1.9.1.jar` or `bld` is interchangeable, they
+Typing `java -jar bld-2.0.1.jar` or `bld` is interchangeable, they
 take the same arguments.
 
 These instructions will focus on `bld` for convenience.
@@ -81,15 +81,12 @@ You'll see the welcome message with a list of commands that are supported, for
 instance:
 
 ```
-Welcome to bld 1.9.1.
+Welcome to bld 2.0.1.
 
 The bld CLI provides its features through a series of commands that
-perform specific tasks. The help command provides more information about
-the other commands.
+perform specific tasks.
 
-Usage: help [command]
-
-The following commands are supported.
+The following commands are supported:
 
   create        Creates a new project from multiple choice
   create-app    Creates a new Java application project
@@ -100,10 +97,12 @@ The following commands are supported.
   upgrade       Upgrades the bld wrapper to the latest version
   version       Outputs the version of the build system
 
-  -?, -h, --help    Shows this help message
-  -D<name>=<value>  Set a JVM system property
-  -s, --stacktrace  Print out the stacktrace for exceptions
+The following bld arguments are supported:
 
+  --offline         Works without Internet (only as first argument)
+  -?, -h, --help    Shows the help
+  -D<name>=<value>  Sets a JVM system property
+  -s, --stacktrace  Prints out the stacktrace for exceptions
 ```
 
 You're probably eager to get started, let's create a first project.

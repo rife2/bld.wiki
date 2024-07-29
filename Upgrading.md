@@ -18,15 +18,12 @@ You'll see the welcome message with a list of commands that are supported, for
 instance:
 
 ```
-Welcome to bld 1.9.1.
+Welcome to bld 2.0.1.
 
 The bld CLI provides its features through a series of commands that
-perform specific tasks. The help command provides more information about
-the other commands.
+perform specific tasks.
 
-Usage: help [command]
-
-The following commands are supported.
+The following commands are supported:
 
   create        Creates a new project from multiple choice
   create-app    Creates a new Java application project
@@ -37,13 +34,16 @@ The following commands are supported.
   upgrade       Upgrades the bld wrapper to the latest version
   version       Outputs the version of the build system
 
-  -?, -h, --help    Shows this help message
-  -D<name>=<value>  Set a JVM system property
-  -s, --stacktrace  Print out the stacktrace for exceptions
+The following bld arguments are supported:
+
+  --offline         Works without Internet (only as first argument)
+  -?, -h, --help    Shows the help
+  -D<name>=<value>  Sets a JVM system property
+  -s, --stacktrace  Prints out the stacktrace for exceptions
 
 ```
 
-You'll notice that the version is `1.9.1` and also that `upgrade` is one
+You'll notice that the version is `2.0.1` and also that `upgrade` is one
 of the available commands.
 
 > **NOTE**: you could have used the `bld version` command to directly
@@ -56,7 +56,7 @@ With your project as your current directory, you can check the version directly:
 
 ```console
 ./bld version
-bld 1.8.0
+bld 1.9.1
 ```
 
 You can see that the version is older than the installed version of `bld`.
@@ -68,7 +68,7 @@ installed version of `bld` to perform the upgrade.
 
 ```console
 bld upgrade
-The wrapper was successfully upgraded to 1.9.1.
+The wrapper was successfully upgraded to 2.0.1.
 ```
 
 > **NOTE**: it can be confusing to spot the difference between `bld` and `./bld`,
@@ -87,7 +87,7 @@ You can now use the version command again with your project's bld:
 
 ```console
 ./bld version
-bld 1.9.1
+bld 2.0.1
 ```
 
 By using `git` you can also verify exactly which files were changed:

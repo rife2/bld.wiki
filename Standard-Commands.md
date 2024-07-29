@@ -11,15 +11,12 @@ You'll see a similar output as you saw in the
 that your project supports are listed:
 
 ```
-Welcome to bld 1.9.1.
+Welcome to bld 2.0.1.
 
 The bld CLI provides its features through a series of commands that
-perform specific tasks. The help command provides more information about
-the other commands.
+perform specific tasks.
 
-Usage: help [command]
-
-The following commands are supported.
+The following commands are supported:
 
   clean            Cleans the build files
   compile          Compiles the project
@@ -41,10 +38,12 @@ The following commands are supported.
   version          Outputs the version of the build system
   war              Creates a war archive for the project
 
-  -?, -h, --help    Shows this help message
-  -D<name>=<value>  Set a JVM system property
-  -s, --stacktrace  Print out the stacktrace for exceptions
+The following bld arguments are supported:
 
+  --offline         Works without Internet (only as first argument)
+  -?, -h, --help    Shows the help
+  -D<name>=<value>  Sets a JVM system property
+  -s, --stacktrace  Prints out the stacktrace for exceptions
 ```
 
 > **NOTE:** As your project's build logic evolves, it's entirely possible that
@@ -89,8 +88,8 @@ for distribution.
 
 ## dependency-tree
 
-This outputs the full dependency tree of the `compile` and `runtime` scopes,
-making it easy to understand why certain jar files might be pulled in.
+This outputs the full dependency tree of all the extension and the dependency
+scopes, making it easy to understand why certain jar files might be pulled in.
 
 ## download
 
@@ -109,7 +108,7 @@ other commands, for instance:
 
 ```console
 ./bld help test
-Welcome to bld 1.9.1.
+Welcome to bld 2.0.1.
 
 Tests the project with JUnit.
 
@@ -203,7 +202,7 @@ javadocs provide information on how to change your build, and typing
 
 ```console
 ./bld help test
-Welcome to bld 1.9.1.
+Welcome to bld 2.0.1.
 
 Tests the project with JUnit.
 

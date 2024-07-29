@@ -45,6 +45,7 @@ Let's take a look at the project structure:
 │   ├── bld                                // libraries for bld
 │   │   └── bld-wrapper.properties         // declaration of bld extensions
 │   ├── compile                            // libraries for compiling your project
+│   ├── provided                           // libraries for compiling, provided by a container
 │   ├── runtime                            // libraries for running your project
 │   ├── standalone                         // libraries for running your project standalone
 │   └── test                               // libraries for testing your project

@@ -247,7 +247,7 @@ testOperation();            // returns the standard instance of TestOperation
 uberJarOperation();         // returns the standard instance of UberJarOperation
 updatesOperation();         // returns the standard instance of UpdatesOperation
 versionOperation();         // returns the standard instance of VersionOperation
-warOperation()              // returns the standard instance of WarOperation
+warOperation();             // returns the standard instance of WarOperation
 ```
 
 ---
