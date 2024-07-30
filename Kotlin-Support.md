@@ -1,5 +1,7 @@
 [Kotlin](https://kotlinlang.org) is supported via [Extensions](Extensions).
 
+Be sure to satisfy the [Kotlin compiler requirement](https://github.com/rife2/bld-kotlin?tab=readme-ov-file#kotlin-compiler-requirement).
+
 ## TL;DR
 
 The quickest way to create a bld project with Kotlin support is by using the [Kotlin Example Project for bld](https://github.com/rife2/kotlin-bld-example) template on GitHub.
@@ -48,7 +50,7 @@ bld.repositories=MAVEN_CENTRAL,RIFE2_RELEASES
 to:
 
 ```properties
-bld.extensions=com.uwyn.rife2:bld-kotlin:0.9.3
+bld.extensions=com.uwyn.rife2:bld-kotlin:1.0.0
 bld.repositories=MAVEN_CENTRAL,RIFE2_RELEASES,RIFE2_SNAPSHOTS
 ```
 
@@ -90,7 +92,7 @@ Include the standard repositories and Kotlin standard library dependency within 
 ```java
 repositories = List.of(MAVEN_CENTRAL, RIFE2_RELEASES);
 
-final var kotlin = version(1, 9, 22);
+final var kotlin = version(2, 0, 0);
 scope(compile).include(dependency("org.jetbrains.kotlin", "kotlin-stdlib", kotlin));
 ```
 
@@ -141,8 +143,8 @@ and add the JUnit test dependencies:
 ```java
 scope(test)
         .include(dependency("org.jetbrains.kotlin", "kotlin-test-junit5", kotlin))
-        .include(dependency("org.junit.jupiter", "junit-jupiter", version(5, 10, 2)))
-        .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1, 10, 2)));
+        .include(dependency("org.junit.jupiter", "junit-jupiter", version(5, 10, 3)))
+        .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1, 10, 3)));
 ```
 
 ---
