@@ -143,4 +143,4 @@ are endless.
 
 ---
 
-*Next learn more about [Team Setup](Team-Setup)*
+*Next learn more about [Dependencies](Dependencies)*

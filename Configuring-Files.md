@@ -9,21 +9,17 @@ for RIFE2. The only real difference is that the web project has support for the
 > need this.
 
 The build class that `bld` creates will extend either of these project classes,
-and the app project is already configured for testing with JUnit. Let's
-take an even bigger step back and construct a build file from scratch without
+and the app project is already configured for testing with JUnit.
+
+## Start from scratch
+
+Let's take an even bigger step back and construct a build file from scratch without
 any dependencies.
 
-First create an app `bld` project:
+First create a baseline `bld` project:
 
 ```console
-bld create-app com.example myapp
-```
-
-Then delete stuff to really strip it down to the bare-bones so that we can build
-it up piece-by-piece:
-
-```console
-rm -rf myapp/lib/test/* myapp/src/test/java/com/example/*
+bld create-base com.example myapp
 ```
 
 ## Bare-bones `bld` project
@@ -96,7 +92,7 @@ All very convenient commands even if you don't use any dependencies.
 
 Let's continue and add a test, without using a testing framework.
 
-For instance, create `src/test/java/com/example/MyappTest.java`:
+For instance `src/test/java/com/example/MyappTest.java` that `bld` created for you:
 
 ```java
 package com.example;
@@ -105,6 +101,8 @@ public class MyappTest {
     void verifyHello() {
         if (!"Hello World!".equals(new MyappMain().getMessage())) {
             throw new AssertionError();
+        } else {
+            System.out.println("Succeeded");
         }
     }
 
@@ -190,8 +188,8 @@ import static org.junit.jupiter.api.Assertions.*;
   location: class com.example.MyappTest
 ```
 
-This makes sense, because we don't have the libraries installed in `lib/test`
-anymore. If you want, you can manually hunt down all the JUnit 5 libraries and
+This makes sense, because we don't have any libraries installed in `lib/test`.
+If you want, you can manually hunt down all the JUnit 5 libraries and
 dependencies and put them in the `lib/test` directory. The `compile` command
 will work fine after that. However, finding all those jar files is quite an
 endeavour because they're split up in small projects that depend on each-other.
@@ -211,8 +209,8 @@ public class MyappBuild extends Project {
         // ...
         repositories = List.of(MAVEN_CENTRAL, SONATYPE_SNAPSHOTS);
         scope(test)
-            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,10,2)))
-            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,10,2)));
+            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,10,3)))
+            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,10,3)));
     }
     // public static void main ...
 }
@@ -224,15 +222,15 @@ Now type:
 ./bld download
 ```
 ```
-Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter/5.10.2/junit-jupiter-5.10.2.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-api/5.10.2/junit-jupiter-api-5.10.2.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-params/5.10.2/junit-jupiter-params-5.10.2.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-engine/5.10.2/junit-jupiter-engine-5.10.2.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter/5.10.3/junit-jupiter-5.10.3.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-api/5.10.3/junit-jupiter-api-5.10.3.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-params/5.10.3/junit-jupiter-params-5.10.3.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-engine/5.10.3/junit-jupiter-engine-5.10.3.jar ... done
 Downloading: https://repo1.maven.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-commons/1.10.2/junit-platform-commons-1.10.2.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-commons/1.10.3/junit-platform-commons-1.10.3.jar ... done
 Downloading: https://repo1.maven.org/maven2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-engine/1.10.2/junit-platform-engine-1.10.2.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.10.2/junit-platform-console-standalone-1.10.2.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-engine/1.10.3/junit-platform-engine-1.10.3.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.10.3/junit-platform-console-standalone-1.10.3.jar ... done
 Downloading finished successfully.
 ```
 

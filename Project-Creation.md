@@ -102,6 +102,16 @@ provide a cleaner rendering than the javadoc artifacts that only contain HTML.
 When you [upgrade](Upgrading) your `bld` project with the `upgrade` command of the global
 execution mode, `bld` will also upgrade the IDE project files it created.
 
+## IntelliJ IDEA plugin
+
+Since version 2.0, `bld` comes with its own [IntelliJ IDEA plugin](https://github.com/rife2/bld-idea)
+that integrates with the standard IDEA features and flows. All your `bld`
+commands are available through the IDE, you can trigger their execution with
+IDEA's compilation, create custom run configurations, inspect your
+dependencies, and much more ...
+
+[<img src="https://rife2.com/images/bld-idea.png" style="width: 100%">](https://github.com/rife2/bld-idea)
+
 ---
 
 *Next learn more about the [Standard Commands](Standard-Commands)*

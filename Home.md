@@ -20,6 +20,7 @@ documentation with  more details.**
   * [Custom Commands](Custom-Commands)
   * [Configuring Files](Configuring-Files)
   * [Project Options](Project-Options)
+  * [Dependencies](Dependencies)
   * [Team Setup](Team-Setup)
   * [Sensitive and Common Data](Sensitive-and-Common-Data)
   * [Upgrading](Upgrading)

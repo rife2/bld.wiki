@@ -1,5 +1,5 @@
 `bld` build files are pure Java source code, you can edit them with any Java IDE
-and the RIFE2's jar and javadocs will provide all the assistance you may require.
+and the bld jar and javadocs will provide all the assistance you may require.
 
 ## Commands
 
