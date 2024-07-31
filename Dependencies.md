@@ -73,7 +73,7 @@ if you're copy-pasting dependencies from Maven central by using the Gradle (shor
     // ...
 ```
 
-The downside of the shorter syntax is that can be less convenient to use Java language
+The downside of the shorter syntax is that it can be less convenient to use Java language
 capabilities for your dependencies, like extracting common groups and versions:
 
 ```java
@@ -94,7 +94,7 @@ the dependencies for your project:
 ```console
 ./bld download
 ```
-```console
+```
 Downloading: …/maven2/com/uwyn/rife2/rife2/1.8.0/rife2-1.8.0.jar ... done
 Downloading: …/maven2/org/eclipse/jetty/ee10/jetty-ee10/12.0.11/jetty-ee10-12.0.11.jar ... not found
 Downloading: …/maven2/org/eclipse/jetty/ee10/jetty-ee10-servlet/12.0.11/jetty-ee10-servlet-12.0.11.jar ... done
@@ -176,7 +176,7 @@ checks if there's any updates for your project's dependencies:
 ```console
 ./bld updates
 ```
-```console
+```
 The following dependency updates were found.
 standalone:
     org.eclipse.jetty.ee10:jetty-ee10:12.0.12
@@ -202,7 +202,7 @@ Now it's time to run the `download` command again:
 ```console
 ./bld download
 ```
-```console
+```
 Downloading: …/com/uwyn/rife2/rife2/1.8.0/rife2-1.8.0.jar ... exists
 Downloading: …/org/eclipse/jetty/ee10/jetty-ee10/12.0.12/jetty-ee10-12.0.12.jar ... not found
 Downloading: …/org/eclipse/jetty/ee10/jetty-ee10-servlet/12.0.12/jetty-ee10-servlet-12.0.12.jar ... done
@@ -241,7 +241,7 @@ doesn't correspond to the current dependencies of your project:
 ```console
 ./bld purge
 ```
-```console
+```
 Deleting from standalone:
     jetty-io-12.0.11.jar
     jetty-security-12.0.11.jar
