@@ -155,7 +155,7 @@ lib
 ```
 
 Now, for as long as you're using the same dependencies, you don't have to issue the
-`download` command again. The jar files just remain into these directories and `bld`
+`download` command again. The jar files just remain in these directories and `bld`
 uses them to construct the classpaths. Dependency resolution doesn't need to happen
 anymore until you actually change the dependencies of your project.
 
@@ -235,7 +235,7 @@ However, since you might be combining automated dependency downloads with manual
 jars, `bld` doesn't automatically delete the old dependency jars. Since these are still
 in the `lib` directories, they will be included in the classpaths. This is most likely not
 what you want, so you can manually delete them, or if you fully rely on `bld` for your
-dependency management, you can use the handy `purge` command to get rid of any jar that
+dependency management, you can use the `purge` command to get rid of any jar that
 doesn't correspond to the current dependencies of your project:
 
 ```console
@@ -268,7 +268,7 @@ or abbreviated:
 ## Automating download and purge
 
 If you fully want to hand over dependency management to `bld` and have all jars
-automatically update as soon as you make changes to your project dependencies, you
+automatically update as soon as you make changes to your project's dependencies, you
 can set the `autoDownloadPurge` option to `true`:
 
 ```java
@@ -294,7 +294,7 @@ offline, you'll then have to use `bld` with the `--offline` argument.
 ## Version resolution
 
 When dependency trees get bigger, you'll start seeing the same dependencies being pulled
-in by other dependencies. It's also very common that the versions of those common
+in by others. It's also very common that the versions of those common
 dependencies are not the same. To ensure that only one version of a particular
 dependency is used in the classpaths of your project, like Maven and Gradle, `bld`
 remembers the first version number that was encountered for a particular dependency,
