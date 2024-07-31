@@ -360,32 +360,31 @@ For example, typing this:
 ```
 
 Allows you to quickly check if your project compiles with different dependency versions
-and if the tests still pass, without having to make a change to your project file itself.
+and if the tests still pass, without having to make a change to the project file itself.
 
 ```
-Downloading: https://repo1.maven.org/maven2/com/uwyn/rife2/rife2/1.8.0/rife2-1.8.0.jar ... exists
-Downloading: https://repo1.maven.org/maven2/org/eclipse/jetty/ee10/jetty-ee10/12.0.12/jetty-ee10-12.0.12.jar ... not found
-Downloading: https://repo.rife2.com/releases/org/eclipse/jetty/ee10/jetty-ee10/12.0.12/jetty-ee10-12.0.12.jar ... not found
-Downloading: https://repo1.maven.org/maven2/org/eclipse/jetty/ee10/jetty-ee10-servlet/12.0.12/jetty-ee10-servlet-12.0.12.jar ... exists
-Downloading: https://repo1.maven.org/maven2/jakarta/servlet/jakarta.servlet-api/6.0.0/jakarta.servlet-api-6.0.0.jar ... exists
-Downloading: https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-security/12.0.12/jetty-security-12.0.12.jar ... exists
-Downloading: https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-server/12.0.12/jetty-server-12.0.12.jar ... exists
-Downloading: https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-session/12.0.12/jetty-session-12.0.12.jar ... exists
-Downloading: https://repo1.maven.org/maven2/org/slf4j/slf4j-api/2.0.13/slf4j-api-2.0.13.jar ... exists
-Downloading: https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-http/12.0.12/jetty-http-12.0.12.jar ... exists
-Downloading: https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-io/12.0.12/jetty-io-12.0.12.jar ... exists
-Downloading: https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-util/12.0.12/jetty-util-12.0.12.jar ... exists
-Downloading: https://repo1.maven.org/maven2/org/slf4j/slf4j-simple/2.0.12/slf4j-simple-2.0.12.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/jsoup/jsoup/1.17.1/jsoup-1.17.1.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter/5.10.3/junit-jupiter-5.10.3.jar ... exists
-Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-api/5.10.3/junit-jupiter-api-5.10.3.jar ... exists
-Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-params/5.10.3/junit-jupiter-params-5.10.3.jar ... exists
-Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-engine/5.10.3/junit-jupiter-engine-5.10.3.jar ... exists
-Downloading: https://repo1.maven.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar ... exists
-Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-commons/1.10.3/junit-platform-commons-1.10.3.jar ... exists
-Downloading: https://repo1.maven.org/maven2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar ... exists
-Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-engine/1.10.3/junit-platform-engine-1.10.3.jar ... exists
-Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.10.3/junit-platform-console-standalone-1.10.3.jar ... exists
+Downloading: …/maven2/com/uwyn/rife2/rife2/1.8.0/rife2-1.8.0.jar ... exists
+Downloading: …/maven2/org/eclipse/jetty/ee10/jetty-ee10/12.0.12/jetty-ee10-12.0.12.jar ... not found
+Downloading: …/maven2/org/eclipse/jetty/ee10/jetty-ee10-servlet/12.0.12/jetty-ee10-servlet-12.0.12.jar ... exists
+Downloading: …/maven2/jakarta/servlet/jakarta.servlet-api/6.0.0/jakarta.servlet-api-6.0.0.jar ... exists
+Downloading: …/maven2/org/eclipse/jetty/jetty-security/12.0.12/jetty-security-12.0.12.jar ... exists
+Downloading: …/maven2/org/eclipse/jetty/jetty-server/12.0.12/jetty-server-12.0.12.jar ... exists
+Downloading: …/maven2/org/eclipse/jetty/jetty-session/12.0.12/jetty-session-12.0.12.jar ... exists
+Downloading: …/maven2/org/slf4j/slf4j-api/2.0.13/slf4j-api-2.0.13.jar ... exists
+Downloading: …/maven2/org/eclipse/jetty/jetty-http/12.0.12/jetty-http-12.0.12.jar ... exists
+Downloading: …/maven2/org/eclipse/jetty/jetty-io/12.0.12/jetty-io-12.0.12.jar ... exists
+Downloading: …/maven2/org/eclipse/jetty/jetty-util/12.0.12/jetty-util-12.0.12.jar ... exists
+Downloading: …/maven2/org/slf4j/slf4j-simple/2.0.12/slf4j-simple-2.0.12.jar ... done
+Downloading: …/maven2/org/jsoup/jsoup/1.17.1/jsoup-1.17.1.jar ... done
+Downloading: …/maven2/org/junit/jupiter/junit-jupiter/5.10.3/junit-jupiter-5.10.3.jar ... exists
+Downloading: …/maven2/org/junit/jupiter/junit-jupiter-api/5.10.3/junit-jupiter-api-5.10.3.jar ... exists
+Downloading: …/maven2/org/junit/jupiter/junit-jupiter-params/5.10.3/junit-jupiter-params-5.10.3.jar ... exists
+Downloading: …/maven2/org/junit/jupiter/junit-jupiter-engine/5.10.3/junit-jupiter-engine-5.10.3.jar ... exists
+Downloading: …/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar ... exists
+Downloading: …/maven2/org/junit/platform/junit-platform-commons/1.10.3/junit-platform-commons-1.10.3.jar ... exists
+Downloading: …/maven2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar ... exists
+Downloading: …/maven2/org/junit/platform/junit-platform-engine/1.10.3/junit-platform-engine-1.10.3.jar ... exists
+Downloading: …/maven2/org/junit/platform/junit-platform-console-standalone/1.10.3/junit-platform-console-standalone-1.10.3.jar ... exists
 Downloading finished successfully.
 Deleting from standalone:
     slf4j-simple-2.0.13.jar
