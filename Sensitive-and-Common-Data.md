@@ -13,7 +13,7 @@ Since `bld` doesn't execute in a web environment, the property collection
 hierarchy is different:
 
 ```
-   Project properties
+   Project Properties
            ↓
 Java System Properties
            ↓

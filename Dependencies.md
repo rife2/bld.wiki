@@ -262,7 +262,7 @@ In practice, many people will just combine these command in one line:
 or abbreviated:
 
 ```console
-./bld dl pg
+./bld do pur
 ```
 
 ## Automating download and purge
@@ -303,6 +303,132 @@ and uses that for any later instances of that dependency in the tree.
 This has the added benefit that if you want to lock a dependency in the tree to a
 particular version, all you need to do is to define that dependency version yourself
 in the relevant scope before other dependencies get to use it.
+
+## Version overriding
+
+As detailed in [Sensitive and Common Data](Sensitive-and-Common-Data), `bld` allows you
+to use RIFE2's [hierarchical properties](https://github.com/rife2/rife2/wiki/Hierarchical-Properties)
+infrastructure to pass properties into your project. The same hierarchical properties
+function with `bld` [extensions](Extensions) with the `bld-wrapper.properties` file being
+the final property collection.
+
+Here's an overview of how the property collection hierarchies work for your `bld`
+project and for the extension `bld` wrapper. Please refer to the [Sensitive and Common Data](Sensitive-and-Common-Data)
+section for more details:
+
+```
+   Project Properties           Bld Wrapper Properties
+           ↓                               ↓
+Java System Properties          Java System Properties
+           ↓                               ↓
+[Local Properties File]         [Local Properties File] 
+           ↓                               ↓
+ [Bld Properties File]           [Bld Properties File] 
+           ↓                               ↓
+[Custom Properties File]        [Custom Properties File]
+           ↓                               ↓
+  System Env Variables            System Env Variables
+```
+
+`bld` supports a special property format that allows you to override the version of
+any dependency that is encountered in your project or extensions. All that is required
+is to use a property key that starts with `bld.override` somewhere in the property
+hierarchy, and then to list the dependencies you want to override, seperated by commas.
+
+For instance:
+
+```properties
+bld.override=org.jsoup:jsoup:1.17.1,org.slf4j:slf4j-simple:2.0.12
+```
+
+For clarity this can also be written as such, as long as each key starts with `bld.override`:
+
+```properties
+bld.override-jsoup=org.jsoup:jsoup:1.17.1
+bld.override-slf4j=org.slf4j:slf4j-simple:2.0.12
+```
+
+There are so many use-cases for this, like making sure your organization only uses a
+particular version of a dependency throughout, overriding a transitive dependency in your
+extensions, trying out new dependency versions before fully committing, and more ...
+
+For example, typing this:
+
+```console
+./bld -Dbld.override=org.jsoup:jsoup:1.17.1,org.slf4j:slf4j-simple:2.0.12 \
+    download purge compile test
+```
+
+Allows you to quickly check if your project compiles with different dependency versions
+and if the tests still pass, without having to make a change to your project file itself.
+
+```
+Downloading: https://repo1.maven.org/maven2/com/uwyn/rife2/rife2/1.8.0/rife2-1.8.0.jar ... exists
+Downloading: https://repo1.maven.org/maven2/org/eclipse/jetty/ee10/jetty-ee10/12.0.12/jetty-ee10-12.0.12.jar ... not found
+Downloading: https://repo.rife2.com/releases/org/eclipse/jetty/ee10/jetty-ee10/12.0.12/jetty-ee10-12.0.12.jar ... not found
+Downloading: https://repo1.maven.org/maven2/org/eclipse/jetty/ee10/jetty-ee10-servlet/12.0.12/jetty-ee10-servlet-12.0.12.jar ... exists
+Downloading: https://repo1.maven.org/maven2/jakarta/servlet/jakarta.servlet-api/6.0.0/jakarta.servlet-api-6.0.0.jar ... exists
+Downloading: https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-security/12.0.12/jetty-security-12.0.12.jar ... exists
+Downloading: https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-server/12.0.12/jetty-server-12.0.12.jar ... exists
+Downloading: https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-session/12.0.12/jetty-session-12.0.12.jar ... exists
+Downloading: https://repo1.maven.org/maven2/org/slf4j/slf4j-api/2.0.13/slf4j-api-2.0.13.jar ... exists
+Downloading: https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-http/12.0.12/jetty-http-12.0.12.jar ... exists
+Downloading: https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-io/12.0.12/jetty-io-12.0.12.jar ... exists
+Downloading: https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-util/12.0.12/jetty-util-12.0.12.jar ... exists
+Downloading: https://repo1.maven.org/maven2/org/slf4j/slf4j-simple/2.0.12/slf4j-simple-2.0.12.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/jsoup/jsoup/1.17.1/jsoup-1.17.1.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter/5.10.3/junit-jupiter-5.10.3.jar ... exists
+Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-api/5.10.3/junit-jupiter-api-5.10.3.jar ... exists
+Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-params/5.10.3/junit-jupiter-params-5.10.3.jar ... exists
+Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-engine/5.10.3/junit-jupiter-engine-5.10.3.jar ... exists
+Downloading: https://repo1.maven.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar ... exists
+Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-commons/1.10.3/junit-platform-commons-1.10.3.jar ... exists
+Downloading: https://repo1.maven.org/maven2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar ... exists
+Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-engine/1.10.3/junit-platform-engine-1.10.3.jar ... exists
+Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.10.3/junit-platform-console-standalone-1.10.3.jar ... exists
+Downloading finished successfully.
+Deleting from standalone:
+    slf4j-simple-2.0.13.jar
+Deleting from test:
+    jsoup-1.18.1.jar
+Purging finished successfully.
+Compilation finished successfully.
+Test plan execution started. Number of static tests: 2
+╷
+├─ JUnit Jupiter
+│  ├─ MyappTest
+│  │  ├─ verifyHello()
+│  │  │       tags: []
+│  │  │   uniqueId: [engine:junit-jupiter]/[class:com.example.MyappTest]/[method:verifyHello()]
+│  │  │     parent: [engine:junit-jupiter]/[class:com.example.MyappTest]
+│  │  │     source: MethodSource [className = 'com.example.MyappTest', methodName = 'verifyHello', methodParameterTypes = '']
+│  │  │   duration: 99 ms
+│  │  │     status: ✔ SUCCESSFUL
+│  │  ├─ verifyRoot()
+│  │  │       tags: []
+│  │  │   uniqueId: [engine:junit-jupiter]/[class:com.example.MyappTest]/[method:verifyRoot()]
+│  │  │     parent: [engine:junit-jupiter]/[class:com.example.MyappTest]
+│  │  │     source: MethodSource [className = 'com.example.MyappTest', methodName = 'verifyRoot', methodParameterTypes = '']
+│  │  │   duration: 2 ms
+│  │  │     status: ✔ SUCCESSFUL
+│  └─ MyappTest finished after 111 ms.
+└─ JUnit Jupiter finished after 118 ms.
+Test plan execution finished. Number of all tests: 2
+
+Test run finished after 134 ms
+[         2 containers found      ]
+[         0 containers skipped    ]
+[         2 containers started    ]
+[         0 containers aborted    ]
+[         2 containers successful ]
+[         0 containers failed     ]
+[         2 tests found           ]
+[         0 tests skipped         ]
+[         2 tests started         ]
+[         0 tests aborted         ]
+[         2 tests successful      ]
+[         0 tests failed          ]
+```
 
 ---
 
