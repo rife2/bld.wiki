@@ -291,6 +291,19 @@ If you have any `SNAPSHOT` dependency versions in your dependencies, this will a
 cause `bld` to access the internet every time you run it for your project. To work
 offline, you'll then have to use `bld` with the `--offline` argument.
 
+## Version numbers
+
+`bld` projects use [semantic versioning](https://maven.apache.org/pom.html#version-order-specification)
+for its projects. Dependencies that also use semantic versioning, use the precedence
+rules defined by that specification. When a dependency version can't be parsed as a
+semantic version, `bld` will fall back to a generic version that uses the exact same
+complex rules as those that Maven uses in this case. This allows `bld` to support any
+existing Maven artifact versioning scheme, while promoting a more standardized approach
+for its own projects.
+
+When no version number is specified for a dependency, `bld` will look for the latest
+version in the specified repositories and use that for the dependency in question.
+
 ## Version resolution
 
 When dependency trees get bigger, you'll start seeing the same dependencies being pulled
