@@ -35,7 +35,8 @@ File workDirectory;     // The work directory of the project.
 String pkg;             // The project's package.
 String name;            // The project's name.
 VersionNumber version;  // The project's version.
-String mainClass;       // The project's main class.
+String mainClass;       // The project's main class to execute.
+String module;          // The project's module to execute.
 
 // optional
 List<Repository> repositories;  // The project's repositories for dependency resolution.
@@ -66,10 +67,15 @@ File srcTestJavaDirectory;                // The test java source code directory
 File srcTestResourcesDirectory;           // The test resources source code directory.
 File libDirectory;                        // The lib directory.
 File libCompileDirectory;                 // The compile scope lib directory.
+File libCompileModulesDirectory;          // The modules compile scope lib directory.
 File libProvidedDirectory;                // The provided scope lib directory.
+File libProvidedModulesDirectory;         // The modules provided scope lib directory.
 File libRuntimeDirectory;                 // The runtime scope lib directory.
+File libRuntimeModulesDirectory;          // The modules runtime scope lib directory.
 File libStandaloneDirectory;              // The standalone scope lib directory.
+File libStandaloneModulesDirectory;       // The modules standalone scope lib directory.
 File libTestDirectory;                    // The test scope lib directory.
+File libTestModulesDirectory;             // The modules test scope lib directory.
 File buildDirectory;                      // The build directory.
 File buildBldDirectory;                   // The bld build directory.
 File buildDistDirectory;                  // The dist build directory.
@@ -99,19 +105,28 @@ This is especially useful for the methods below that collect their entries
 dynamically at runtime.
 
 ```java
-List<File> mainSourceFiles();         // List all the main Java source files.
-List<File> testSourceFiles();         // List all the test Java source files.
+List<File> mainSourceFiles();          // List all the main Java source files.
+List<File> testSourceFiles();          // List all the test Java source files.
 
-List<File> compileClasspathJars();    // Jar files in the compile scope classpath.
-List<File> providedClasspathJars();   // Jar files in the provided scope classpath.
-List<File> runtimeClasspathJars();    // Jar files in the runtime scope classpath.
-List<File> standaloneClasspathJars(); // Jar files in the standalone scope classpath.
-List<File> testClasspathJars();       // Jar files in the test scope classpath.
+List<File> compileClasspathJars();     // Jar files in the compile scope classpath.
+List<File> compileModulePathJars();    // Jar files in the compile scope module path.
+List<File> providedClasspathJars();    // Jar files in the provided scope classpath.
+List<File> providedModulePathJars();   // Jar files in the provided scope module path.
+List<File> runtimeClasspathJars();     // Jar files in the runtime scope classpath.
+List<File> runtimeModulePathJars();    // Jar files in the runtime scope module path.
+List<File> standaloneClasspathJars();  // Jar files in the standalone scope classpath.
+List<File> standaloneModulePathJars(); // Jar files in the standalone scope module path.
+List<File> testClasspathJars();        // Jar files in the test scope classpath.
+List<File> testModulePathJars();       // Jar files in the test scope module path.
 
-List<String> compileMainClasspath();  // Classpath entries for compiling the main sources.
-List<String> compileTestClasspath();  // Classpath entries for compiling the test sources.
-List<String> runClasspath();          // Classpath entries for running the application.
-List<String> testClasspath();         // Classpath entries for testing the application.
+List<String> compileMainClasspath();   // Classpath entries for compiling the main sources.
+List<String> compileMainModulePath();  // Module path entries for compiling the main sources.
+List<String> compileTestClasspath();   // Classpath entries for compiling the test sources.
+List<String> compileTestModulePath();  // Module path entries for compiling the test sources.
+List<String> runClasspath();           // Classpath entries for running the application.
+List<String> runModulePath();          // Module path entries for running the application.
+List<String> testClasspath();          // Classpath entries for testing the application.
+List<String> testModulePath();         // Module path entries for testing the application.
 ```
 
 For instance, this is how you can add another entry to the run classpath:

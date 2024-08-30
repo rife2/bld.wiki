@@ -54,10 +54,10 @@ For the purposes of following along, select an `app` project.
 If you downloaded `bld` as a jar from the releases page, then you should instead run
 
 ```console
-java -jar bld-2.0.1.jar create
+java -jar bld-2.1.0.jar create
 ```
 
-> **NOTE:** By the time you read this it is likely that the latest version is not `2.0.1`,
+> **NOTE:** By the time you read this it is likely that the latest version is not `2.1.0`,
 > so just substitute whatever the current name of the jar is.
 
 After this you will be prompted to enter a package name.
@@ -109,25 +109,29 @@ Once you've run the commands above, a folder should be generated which is struct
 │   │   ├── bld-wrapper.jar
 │   │   └── bld-wrapper.properties
 │   ├── compile
+│   │   └── modules
 │   ├── provided
+│   │   └── modules
 │   ├── runtime
+│   │   └── modules
 │   └── test
+│       ├── modules
 │       ├── apiguardian-api-1.1.2-sources.jar
 │       ├── apiguardian-api-1.1.2.jar
-│       ├── junit-jupiter-5.10.3-sources.jar
-│       ├── junit-jupiter-5.10.3.jar
-│       ├── junit-jupiter-api-5.10.3-sources.jar
-│       ├── junit-jupiter-api-5.10.3.jar
-│       ├── junit-jupiter-engine-5.10.3-sources.jar
-│       ├── junit-jupiter-engine-5.10.3.jar
-│       ├── junit-jupiter-params-5.10.3-sources.jar
-│       ├── junit-jupiter-params-5.10.3.jar
-│       ├── junit-platform-commons-1.10.3-sources.jar
-│       ├── junit-platform-commons-1.10.3.jar
-│       ├── junit-platform-console-standalone-1.10.3-sources.jar
-│       ├── junit-platform-console-standalone-1.10.3.jar
-│       ├── junit-platform-engine-1.10.3-sources.jar
-│       ├── junit-platform-engine-1.10.3.jar
+│       ├── junit-jupiter-5.11.0-sources.jar
+│       ├── junit-jupiter-5.11.0.jar
+│       ├── junit-jupiter-api-5.11.0-sources.jar
+│       ├── junit-jupiter-api-5.11.0.jar
+│       ├── junit-jupiter-engine-5.11.0-sources.jar
+│       ├── junit-jupiter-engine-5.11.0.jar
+│       ├── junit-jupiter-params-5.11.0-sources.jar
+│       ├── junit-jupiter-params-5.11.0.jar
+│       ├── junit-platform-commons-1.11.0-sources.jar
+│       ├── junit-platform-commons-1.11.0.jar
+│       ├── junit-platform-console-standalone-1.11.0-sources.jar
+│       ├── junit-platform-console-standalone-1.11.0.jar
+│       ├── junit-platform-engine-1.11.0-sources.jar
+│       ├── junit-platform-engine-1.11.0.jar
 │       ├── opentest4j-1.3.0-sources.jar
 │       └── opentest4j-1.3.0.jar
 └── src
@@ -194,8 +198,8 @@ public class MyappBuild extends Project {
         downloadSources = true;
         repositories = List.of(MAVEN_CENTRAL, RIFE2_RELEASES);
         scope(test)
-            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,10,3)))
-            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,10,3)));
+            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,11,0)))
+            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,11,0)));
     }
 
     public static void main(String[] args) {
@@ -215,7 +219,7 @@ instead any `bld` command that you globally installed.
 Running `./bld` or `bld.bat` that will show you that are available to you.
 
 ```
-Welcome to bld 2.0.1.
+Welcome to bld 2.1.0.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks.
@@ -310,8 +314,8 @@ public class MyappBuild extends Project {
         scope(compile)
             .include(dependency("com.fasterxml.jackson.core", "jackson-databind", version(2,16,0)));
         scope(test)
-            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,10,2)))
-            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,10,2)));
+            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,11,0)))
+            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,11,0)));
     }
 
     public static void main(String[] args) {
@@ -409,14 +413,13 @@ public class MyappBuild extends Project {
         scope(compile)
             .include(dependency("com.fasterxml.jackson.core", "jackson-databind", version(2,16,0)));
         scope(test)
-            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,10,3)))
-            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,10,3)));
+            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,11,0)))
+            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,11,0)));
     }
 
     public static void main(String[] args) {
         new MyappBuild().start(args);
     }
-
 
     @BuildCommand(summary = "Says Hello")
     public void hello() {
@@ -432,7 +435,7 @@ Your new command should show up when you run `./bld`.
 ```
 
 ```                                      
-Welcome to bld 2.0.1.
+Welcome to bld 2.1.0.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks.
@@ -464,7 +467,7 @@ is an [extension](https://github.com/rife2/bld-spring-boot) that will help you m
 To use it, edit the `lib/bld/bld-wrapper.properties` file and add this line.
 
 ```properties
-bld.extensions=com.uwyn.rife2:bld-spring-boot:0.9.4
+bld.extensions=com.uwyn.rife2:bld-spring-boot:0.9.7
 ```
 
 Then add a task to your project like that uses the classes the extension gives you.

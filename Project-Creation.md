@@ -43,12 +43,17 @@ Let's take a look at the project structure:
 ├── bld.bat                                // the bld wrapper script for Windows
 ├── lib                                    // library files creating classpaths for different scopes 
 │   ├── bld                                // libraries for bld
-│   │   └── bld-wrapper.properties         // declaration of bld extensions
+│   │   └── bld-wrapper.properties         // declaration of bld extensions and options
 │   ├── compile                            // libraries for compiling your project
+│   │   └── modules                        // java modules for compiling your project
 │   ├── provided                           // libraries for compiling, provided by a container
+│   │   └── modules                        // java modules for compiling, provided by a container
 │   ├── runtime                            // libraries for running your project
+│   │   └── modules                        // java modules for running your project
 │   ├── standalone                         // libraries for running your project standalone
+│   │   └── modules                        // java modules for running your project standalone
 │   └── test                               // libraries for testing your project
+│       └── modules                        // java modules for testing your project
 └── src                                    // all your project sources
     ├── bld                                // the sources of your build logic
     │   ├── java

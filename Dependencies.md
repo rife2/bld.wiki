@@ -1,17 +1,22 @@
 As mentioned in the [Configuring Files](Configuring-Files) section, unlike other
 build tools, `bld` doesn't rely on automatic dependency resolution to create the classpaths
-for your Java project. Instead, the jar files inside your project's `lib` directory will be
-used to create the classpath for the various scopes:
+and modules paths for your Java project. Instead, the jar files inside your project's `lib`
+directory will be used to create the classpath and module path for the various scopes:
 
 ```
 ...
-├── lib             // library files creating classpaths for different scopes 
-│   ├── bld         // libraries for bld
-│   ├── compile     // libraries for compiling your project
-│   ├── provided    // libraries for compiling, provided by a container
-│   ├── runtime     // libraries for running your project
-│   ├── standalone  // libraries for running your project standalone
-│   └── test        // libraries for testing your project
+├── lib              // library files creating classpaths for different scopes 
+│   ├── bld          // libraries for bld
+│   ├── compile      // libraries for compiling your project
+│   │   └── modules  // java modules for compiling your project
+│   ├── provided     // libraries for compiling, provided by a container
+│   │   └── modules  // java modules for compiling, provided by a container
+│   ├── runtime      // libraries for running your project
+│   │   └── modules  // java modules for running your project
+│   ├── standalone   // libraries for running your project standalone
+│   │   └── modules  // java modules for running your project standalone
+│   └── test         // libraries for testing your project
+│       └── modules  // java modules for testing your project
 ...
 ```
 
@@ -127,10 +132,14 @@ have been downloaded into the directories of their respective scopes:
 lib
 ├── bld
 ├── compile
+│   │── modules
 │   └── rife2-1.8.0.jar
 ├── provided
+│   └── modules
 ├── runtime
+│   └── modules
 ├── standalone
+│   │── modules
 │   ├── jakarta.servlet-api-6.0.0.jar
 │   ├── jetty-ee10-servlet-12.0.11.jar
 │   ├── jetty-http-12.0.11.jar
@@ -142,6 +151,7 @@ lib
 │   ├── slf4j-api-2.0.13.jar
 │   └── slf4j-simple-2.0.13.jar
 └── test
+    │── modules
     ├── apiguardian-api-1.1.2.jar
     ├── jsoup-1.18.1.jar
     ├── junit-jupiter-5.10.3.jar
@@ -291,6 +301,79 @@ If you have any `SNAPSHOT` dependency versions in your dependencies, this will a
 cause `bld` to access the internet every time you run it for your project. To work
 offline, you'll then have to use `bld` with the `--offline` argument.
 
+## Java modules
+
+`bld` has direct support for [Java modules](https://dev.java/learn/modules/), which are distributed as regular jars.
+
+The main difference when using Java modules is that alongside the traditional Java
+classpath, there's now also a module path. Any jar that is specified on the module path
+will be interpreted as an explicit or an automatic Java module.
+
+`bld` automatically creates the module path for the various scopes by looking inside
+the `lib/*/modules` directories. You can freely use any organization of classpaths and
+module paths.
+
+In order to have `bld` download project dependencies inside those `modules` directories,
+all that is necessary is to replace `dependency(…)` with `module(…)`.
+
+For example:
+
+```java
+    // ...
+    scope(compile)
+        .include(module("com.uwyn.rife2:rife2:1.8.0"));
+    scope(test)
+        .include(dependency("org.jsoup:jsoup:1.18.1"))
+        .include(dependency("org.junit.jupiter:junit-jupiter:5.10.3"))
+        .include(dependency("org.junit.platform:junit-platform-console-standalone:1.10.3"));
+    scope(standalone)
+        .include(module("org.eclipse.jetty.ee10:jetty-ee10:12.0.11"))
+        .include(module("org.eclipse.jetty.ee10:jetty-ee10-servlet:12.0.11"))
+        .include(module("org.slf4j:slf4j-simple:2.0.13"));
+    // ...
+```
+
+If you now look into the `lib` directory, you'll see that the module dependencies have
+been placed inside the appropriate `modules` sub-directories:
+
+```
+lib
+├── bld
+│   ├── bld-wrapper.jar
+│   ├── bld-wrapper.properties
+│   └── bld.cache
+├── compile
+│   └── modules
+│       └── rife2-1.8.0.jar
+├── provided
+│   └── modules
+├── runtime
+│   └── modules
+├── standalone
+│   └── modules
+│       ├── jakarta.servlet-api-6.0.0.jar
+│       ├── jetty-ee10-servlet-12.0.12.jar
+│       ├── jetty-http-12.0.12.jar
+│       ├── jetty-io-12.0.12.jar
+│       ├── jetty-security-12.0.12.jar
+│       ├── jetty-server-12.0.12.jar
+│       ├── jetty-session-12.0.12.jar
+│       ├── jetty-util-12.0.12.jar
+│       ├── slf4j-api-2.0.13.jar
+│       └── slf4j-simple-2.0.13.jar
+└── test
+    ├── modules
+    ├── apiguardian-api-1.1.2.jar
+    ├── jsoup-1.18.1.jar
+    ├── junit-jupiter-5.11.0.jar
+    ├── junit-jupiter-api-5.11.0.jar
+    ├── junit-jupiter-engine-5.11.0.jar
+    ├── junit-jupiter-params-5.11.0.jar
+    ├── junit-platform-commons-1.11.0.jar
+    ├── junit-platform-console-standalone-1.11.0.jar
+    ├── junit-platform-engine-1.11.0.jar
+    └── opentest4j-1.3.0.jar
+```
 ## Version numbers
 
 `bld` projects use [semantic versioning](https://maven.apache.org/pom.html#version-order-specification)
