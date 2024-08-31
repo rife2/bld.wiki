@@ -39,7 +39,7 @@ new JmodOperation()
 
 The jpackage tool can be used to package self-contained Java applications.
 
-For example, packaging an application in bld, might like something like:
+For example, packaging an application in bld, might look something like:
 
 ```java
 var jlinkOptions = new JlinkOptions()
