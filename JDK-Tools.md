@@ -47,7 +47,7 @@ For example, packaging an application in `bld`, might look something like:
 
 ```java
 var jlinkOptions = new JlinkOptions()
-        .compress(JlinkOptions.CompressionLevel.ZIP)
+        .compress(ZipCompression.ZIP_9))
         .stripNativeCommands(true);
 
 var options = new JpackageOptions()
