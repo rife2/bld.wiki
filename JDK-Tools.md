@@ -64,5 +64,6 @@ new JpackageOperation().jpackageOptions(options).execute();
 
 Please check the [JpackageOperation documentation](https://rife2.github.io/bld/rife/bld/operations/JpackageOperation.html#method-summary) for all available configuration options.
 
+---
 
-
+*Next learn more about [Examples](Examples)*
