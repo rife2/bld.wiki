@@ -16,6 +16,8 @@ Here's a list for your convenience:
   https://github.com/rife2/bld-exec/blob/main/src/bld/java/rife/bld/extension/ExecOperationBuild.java
 * `bld` Detekt extension:  
   https://github.com/rife2/bld-detekt/blob/main/src/bld/java/rife/bld/extension/DetektOperationBuild.java
+* `bld` Dokka extension:  
+  https://github.com/rife2/bld-dokka/blob/main/src/bld/java/rife/bld/extension/DokkaOperationBuild.java
 * `bld` Generated Version extension:  
   https://github.com/rife2/bld-generated-version/blob/master/src/bld/java/rife/bld/extension/GeneratedVersionOperationBuild.java
 * `bld` JaCoCo Report extension:  
