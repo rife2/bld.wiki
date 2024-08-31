@@ -17,6 +17,8 @@ var options = new JlinkOptions()
 new JlinkOperation().jlinkOptions(options).execute();
 ```
 
+Please check the [JlinkOperation documentation](https://rife2.github.io/bld/rife/bld/operations/JlinkOperation.html#method-summary) for all available configuration options.
+
 ## [jmod](https://docs.oracle.com/en/java/javase/22/docs/specs/man/jmod.html)
 
 The jmod tool can be used to create JMOD files and list the content of existing JMOD files.
@@ -34,6 +36,8 @@ new JmodOperation()
         .jmodOptions(options)
         .execute();
 ```
+
+Please check the [JmodOperation documentation](https://rife2.github.io/bld/rife/bld/operations/JmodOperation.html#method-summary) for all available configuration options.
 
 ## [jpackage](https://docs.oracle.com/en/java/javase/22/docs/specs/man/jpackage.html)
 
@@ -57,5 +61,8 @@ var options = new JpackageOptions()
             
 new JpackageOperation().jpackageOptions(options).execute();
 ```
+
+Please check the [JpackageOperation documentation](https://rife2.github.io/bld/rife/bld/operations/JpackageOperation.html#method-summary) for all available configuration options.
+
 
 
