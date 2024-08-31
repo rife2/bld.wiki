@@ -2,7 +2,7 @@ bld provide direct access to various tools provided with the JDK, including:
 
 ## [jlink](https://docs.oracle.com/en/java/javase/22/docs/specs/man/jlink.html)
 
-The jlink tool can be used to assemble and optimize a set of modules and their dependencies into a custom runtime image.
+This tool can be used to assemble and optimize a set of modules and their dependencies into a custom runtime image.
 
 For example, assembling a module with a launcher in bld might look something like:
 
@@ -21,7 +21,7 @@ Please check the [JlinkOperation documentation](https://rife2.github.io/bld/rife
 
 ## [jmod](https://docs.oracle.com/en/java/javase/22/docs/specs/man/jmod.html)
 
-The jmod tool can be used to create JMOD files and list the content of existing JMOD files.
+This tool can be used to create JMOD files and list the content of existing JMOD files.
 
 For example, creating a JMOD file in bld might look something like:
 
@@ -41,7 +41,7 @@ Please check the [JmodOperation documentation](https://rife2.github.io/bld/rife/
 
 ## [jpackage](https://docs.oracle.com/en/java/javase/22/docs/specs/man/jpackage.html)
 
-The jpackage tool can be used to package self-contained Java applications.
+This tool can be used to package self-contained Java applications.
 
 For example, packaging an application in bld, might look something like:
 
