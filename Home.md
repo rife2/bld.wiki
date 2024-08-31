@@ -28,6 +28,7 @@ documentation with  more details.**
   * [CI Integration](CI-Integration)
   * [Publishing](Publishing)
   * [Kotlin Support](Kotlin-Support)
+  * [JDK Tools](JDK-Tools)
   * [Examples](Examples)
   * [Requirements](Requirements)
   * [Javadocs](https://rife2.github.io/bld/)
