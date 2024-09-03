@@ -32,7 +32,7 @@ var options = new JmodOptions()
 
 new JmodOperation()
         .operationMode(OperationMode.CREATE)
-        .jmodFile(new File(buildDirectory(), "jmod/com.example.mylib.jmod"))
+        .jmodFile(new File(new File(buildDirectory(), "jmod"), "com.example.mylib.jmod"))
         .jmodOptions(options)
         .execute();
 ```
