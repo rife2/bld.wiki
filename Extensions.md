@@ -60,7 +60,7 @@ The property `bld.repositories` contains a comma separated list of Maven
 repositories. You have three ways to specify a repository:
 
 * Use one of standard repositories are available as shortcuts:
-`APACHE`, `GOOGLE`, `MAVEN_CENTRAL`, `MAVEN_LOCAL`, `RIFE2_RELEASES`, `RIFE2_SNAPSHOT`,
+`APACHE`, `GOOGLE`, `MAVEN_CENTRAL`, `MAVEN_LOCAL`, `RIFE2_RELEASES`, `RIFE2_SNAPSHOTS`,
 `SECURECHAIN_REBUILT`, `SECURECHAIN_VETTED`, `SONATYPE_RELEASES`,
 `SONATYPE_RELEASES_LEGACY`, `SONATYPE_SNAPSHOTS` and `SONATYPE_SNAPSHOTS_LEGACY`.
 * Type in the complete location, for instance: `https://repo1.maven.org/maven2/`
