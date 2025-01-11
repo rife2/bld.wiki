@@ -47,8 +47,8 @@ you can easily access them in your project.
 For example:
 
 ```java
-public class MyappBuild extends WebProject {
-    public MyappBuild() {
+public class MyAppBuild extends WebProject {
+    public MyAppBuild() {
         // ...
         publishOperation()
             .repository(

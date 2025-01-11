@@ -43,8 +43,8 @@ to the `hooks/post-merge` file is created in a user's local `.git` directory.
 For instance:
 
 ```java
-public class MyappBuild extends WebProject {
-    public MyappBuild() {
+public class MyAppBuild extends WebProject {
+    public MyAppBuild() {
         // ...
         ensurePostMergeHook();
     }
@@ -62,7 +62,7 @@ public class MyappBuild extends WebProject {
     }
 
     public static void main(String[] args) {
-        new MyappBuild().start(args);
+        new MyAppBuild().start(args);
     }
 }
 ```

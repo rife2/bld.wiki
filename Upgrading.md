@@ -18,7 +18,7 @@ You'll see the welcome message with a list of commands that are supported, for
 instance:
 
 ```
-Welcome to bld 2.1.0.
+Welcome to bld 2.2.0.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks.
@@ -43,7 +43,7 @@ The following bld arguments are supported:
 
 ```
 
-You'll notice that the version is `2.1.0` and also that `upgrade` is one
+You'll notice that the version is `2.2.0` and also that `upgrade` is one
 of the available commands.
 
 > **NOTE**: you could have used the `bld version` command to directly
@@ -68,7 +68,7 @@ installed version of `bld` to perform the upgrade.
 
 ```console
 bld upgrade
-The wrapper was successfully upgraded to 2.1.0.
+The wrapper was successfully upgraded to 2.2.0.
 ```
 
 > **NOTE**: it can be confusing to spot the difference between `bld` and `./bld`,
@@ -87,7 +87,7 @@ You can now use the version command again with your project's bld:
 
 ```console
 ./bld version
-bld 2.1.0
+bld 2.2.0
 ```
 
 By using `git` you can also verify exactly which files were changed:

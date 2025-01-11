@@ -54,10 +54,10 @@ For the purposes of following along, select an `app` project.
 If you downloaded `bld` as a jar from the releases page, then you should instead run
 
 ```console
-java -jar bld-2.1.0.jar create
+java -jar bld-2.2.0.jar create
 ```
 
-> **NOTE:** By the time you read this it is likely that the latest version is not `2.1.0`,
+> **NOTE:** By the time you read this it is likely that the latest version is not `2.2.0`,
 > so just substitute whatever the current name of the jar is.
 
 After this you will be prompted to enter a package name.
@@ -91,10 +91,29 @@ Please enter a number for the project type:
 2
 Please enter a package name (for instance: com.example):
 com.example
-Please enter a project name (for instance: myapp):
+Please enter a project name (for instance: my-app):
 ```
 
-Choose whatever you want for this. If you are just following along, use `myapp`.
+Choose whatever you want for this. If you are just following along, use `my-app`.
+
+Finally, `bld` will allow you to customize what the base name is for the blueprint classes it will
+generate for you during the creation process.
+
+```
+Please enter a number for the project type:
+  1: base   (Java baseline project)
+  2: app    (Java application project)
+  3: lib    (Java library project)
+  4: rife2  (RIFE2 web application)
+2
+Please enter a package name (for instance: com.example):
+com.example
+Please enter a project name (for instance: my-app):
+my-app
+Please enter the base name for generated project classes (default: MyApp):
+```
+
+You can just press enter or return here if the default one suits you.
 
 ## Working with a `bld` Project
 
@@ -115,23 +134,23 @@ Once you've run the commands above, a folder should be generated which is struct
 │   ├── runtime
 │   │   └── modules
 │   └── test
-│       ├── modules
 │       ├── apiguardian-api-1.1.2-sources.jar
 │       ├── apiguardian-api-1.1.2.jar
-│       ├── junit-jupiter-5.11.0-sources.jar
-│       ├── junit-jupiter-5.11.0.jar
-│       ├── junit-jupiter-api-5.11.0-sources.jar
-│       ├── junit-jupiter-api-5.11.0.jar
-│       ├── junit-jupiter-engine-5.11.0-sources.jar
-│       ├── junit-jupiter-engine-5.11.0.jar
-│       ├── junit-jupiter-params-5.11.0-sources.jar
-│       ├── junit-jupiter-params-5.11.0.jar
-│       ├── junit-platform-commons-1.11.0-sources.jar
-│       ├── junit-platform-commons-1.11.0.jar
-│       ├── junit-platform-console-standalone-1.11.0-sources.jar
-│       ├── junit-platform-console-standalone-1.11.0.jar
-│       ├── junit-platform-engine-1.11.0-sources.jar
-│       ├── junit-platform-engine-1.11.0.jar
+│       ├── junit-jupiter-5.11.4-sources.jar
+│       ├── junit-jupiter-5.11.4.jar
+│       ├── junit-jupiter-api-5.11.4-sources.jar
+│       ├── junit-jupiter-api-5.11.4.jar
+│       ├── junit-jupiter-engine-5.11.4-sources.jar
+│       ├── junit-jupiter-engine-5.11.4.jar
+│       ├── junit-jupiter-params-5.11.4-sources.jar
+│       ├── junit-jupiter-params-5.11.4.jar
+│       ├── junit-platform-commons-1.11.4-sources.jar
+│       ├── junit-platform-commons-1.11.4.jar
+│       ├── junit-platform-console-standalone-1.11.4-sources.jar
+│       ├── junit-platform-console-standalone-1.11.4.jar
+│       ├── junit-platform-engine-1.11.4-sources.jar
+│       ├── junit-platform-engine-1.11.4.jar
+│       ├── modules
 │       ├── opentest4j-1.3.0-sources.jar
 │       └── opentest4j-1.3.0.jar
 └── src
@@ -139,20 +158,20 @@ Once you've run the commands above, a folder should be generated which is struct
     │   ├── java
     │   │   └── com
     │   │       └── example
-    │   │           └── MyappBuild.java
+    │   │           └── MyAppBuild.java
     │   └── resources
     ├── main
     │   ├── java
     │   │   └── com
     │   │       └── example
-    │   │           └── MyappMain.java
+    │   │           └── MyApp.java
     │   └── resources
     │       └── templates
     └── test
         ├── java
         │   └── com
         │       └── example
-        │           └── MyappTest.java
+        │           └── MyAppTest.java
         └── resources
 ```
 
@@ -160,23 +179,23 @@ Once you've run the commands above, a folder should be generated which is struct
 > numbers of the test dependency jars in the listing above.
 
 
-In this case `src/main/java/com/example/MyappMain.java` should contain something like the following.
+In this case `src/main/java/com/example/MyApp.java` should contain something like the following.
 
 ```java
 package com.example;
 
-public class MyappMain {
+public class MyApp {
     public String getMessage() {
         return "Hello World!";
     }
 
     public static void main(String[] args) {
-        System.out.println(new MyappMain().getMessage());
+        System.out.println(new MyApp().getMessage());
     }
 }
 ```
 
-And `src/bld/java/com/example/MyappBuild.java` should look like this.
+And `src/bld/java/com/example/MyAppBuild.java` should look like this.
 
 ```java
 package com.example;
@@ -188,27 +207,27 @@ import java.util.List;
 import static rife.bld.dependencies.Repository.*;
 import static rife.bld.dependencies.Scope.*;
 
-public class MyappBuild extends Project {
-    public MyappBuild() {
+public class MyAppBuild extends Project {
+    public MyAppBuild() {
         pkg = "com.example";
-        name = "Myapp";
-        mainClass = "com.example.MyappMain";
+        name = "my-app";
+        mainClass = "com.example.MyApp";
         version = version(0,1,0);
 
         downloadSources = true;
         repositories = List.of(MAVEN_CENTRAL, RIFE2_RELEASES);
         scope(test)
-            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,11,0)))
-            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,11,0)));
+            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,11,4)))
+            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,11,4)));
     }
 
     public static void main(String[] args) {
-        new MyappBuild().start(args);
+        new MyAppBuild().start(args);
     }
 }
 ```
 
-> **NOTE:** `bld` supports different ways to describe dependencies, dependency("org.junit.jupiter", "junit-jupiter", version(5,10,3)) can for instance also be written as dependency("org.junit.jupiter:junit-jupiter:5.10.3"). Which format you use, is a matter of personal taste.
+> **NOTE:** `bld` supports different ways to describe dependencies, dependency("org.junit.jupiter", "junit-jupiter", version(5,11,4)) can for instance also be written as dependency("org.junit.jupiter:junit-jupiter:5.11.4"). Which format you use, is a matter of personal taste.
 
 You can now open the project in your editor of choice. Out of the box, the needed configuration
 for `IntelliJ` and `VSCode` will be present.
@@ -219,7 +238,7 @@ instead any `bld` command that you globally installed.
 Running `./bld` or `bld.bat` that will show you that are available to you.
 
 ```
-Welcome to bld 2.1.0.
+Welcome to bld 2.2.0.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks.
@@ -281,13 +300,13 @@ Of course, commands can also be combined.
 ## Adding a Dependency
 
 To add a dependency to your project, you need to edit your build file. If you have been following along, that will be
-`src/bld/java/com/example/MyappBuild.java`.
+`src/bld/java/com/example/MyAppBuild.java`.
 
 The line you need to add will look like
 
 ```java
 scope(compile)
-    .include(dependency("com.fasterxml.jackson.core", "jackson-databind", version(2,16,0)))
+    .include(dependency("com.fasterxml.jackson.core", "jackson-databind", version(2,18,2)));
 ```
 
 If you don't have a familiarity with the terminology of maven scopes, you can safely use `scope(compile)` for most things without issue.
@@ -302,24 +321,24 @@ import java.util.List;
 import static rife.bld.dependencies.Repository.*;
 import static rife.bld.dependencies.Scope.*;
 
-public class MyappBuild extends Project {
-    public MyappBuild() {
+public class MyAppBuild extends Project {
+    public MyAppBuild() {
         pkg = "com.example";
-        name = "Myapp";
-        mainClass = "com.example.MyappMain";
+        name = "my-app";
+        mainClass = "com.example.MyApp";
         version = version(0,1,0);
 
         downloadSources = true;
         repositories = List.of(MAVEN_CENTRAL, RIFE2_RELEASES);
         scope(compile)
-            .include(dependency("com.fasterxml.jackson.core", "jackson-databind", version(2,16,0)));
+            .include(dependency("com.fasterxml.jackson.core", "jackson-databind", version(2,18,2)));
         scope(test)
-            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,11,0)))
-            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,11,0)));
+            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,11,4)))
+            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,11,4)));
     }
 
     public static void main(String[] args) {
-        new MyappBuild().start(args);
+        new MyAppBuild().start(args);
     }
 }
 ```
@@ -328,6 +347,10 @@ Then you need to run `./bld download` to get any new dependencies. This is simil
 world where you need to run `npm install`.
 
 After this, you can start to use any classes brought in by those dependencies in your project.
+
+> **TIP:** `bld` searches for an existing command when there's no exact match,
+> meaning that `./bld download` could be `./bld dl`. As long as there's no ambiguity
+> about which command to use, it will be executed.
 
 ## Writing a Test
 
@@ -340,10 +363,10 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class MyappTest {
+public class MyAppTest {
     @Test
     void verifyHello() {
-        assertEquals("Hello World!", new MyappMain().getMessage());
+        assertEquals("Hello World!", new MyApp().getMessage());
     }
 }
 ```
@@ -359,19 +382,19 @@ you write with `./bld test`.
 Test plan execution started. Number of static tests: 1
 ╷
 ├─ JUnit Jupiter
-│  ├─ MyappTest
+│  ├─ MyAppTest
 │  │  ├─ verifyHello()
 │  │  │       tags: []
-│  │  │   uniqueId: [engine:junit-jupiter]/[class:com.example.MyappTest]/[method:verifyHello()]
-│  │  │     parent: [engine:junit-jupiter]/[class:com.example.MyappTest]
-│  │  │     source: MethodSource [className = 'com.example.MyappTest', methodName = 'verifyHello', methodParameterTypes = '']
-│  │  │   duration: 24 ms
+│  │  │   uniqueId: [engine:junit-jupiter]/[class:com.example.MyAppTest]/[method:verifyHello()]
+│  │  │     parent: [engine:junit-jupiter]/[class:com.example.MyAppTest]
+│  │  │     source: MethodSource [className = 'com.example.MyAppTest', methodName = 'verifyHello', methodParameterTypes = '']
+│  │  │   duration: 8 ms
 │  │  │     status: ✔ SUCCESSFUL
-│  └─ MyappTest finished after 51 ms.
-└─ JUnit Jupiter finished after 67 ms.
+│  └─ MyAppTest finished after 16 ms.
+└─ JUnit Jupiter finished after 23 ms.
 Test plan execution finished. Number of all tests: 1
 
-Test run finished after 124 ms
+Test run finished after 41 ms
 [         2 containers found      ]
 [         0 containers skipped    ]
 [         2 containers started    ]
@@ -401,24 +424,24 @@ import java.util.List;
 import static rife.bld.dependencies.Repository.*;
 import static rife.bld.dependencies.Scope.*;
 
-public class MyappBuild extends Project {
-    public MyappBuild() {
+public class MyAppBuild extends Project {
+    public MyAppBuild() {
         pkg = "com.example";
-        name = "Myapp";
-        mainClass = "com.example.MyappMain";
+        name = "my-app";
+        mainClass = "com.example.MyApp";
         version = version(0,1,0);
 
         downloadSources = true;
         repositories = List.of(MAVEN_CENTRAL, RIFE2_RELEASES);
         scope(compile)
-            .include(dependency("com.fasterxml.jackson.core", "jackson-databind", version(2,16,0)));
+            .include(dependency("com.fasterxml.jackson.core", "jackson-databind", version(2,18,2)));
         scope(test)
-            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,11,0)))
-            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,11,0)));
+            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,11,4)))
+            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,11,4)));
     }
 
     public static void main(String[] args) {
-        new MyappBuild().start(args);
+        new MyAppBuild().start(args);
     }
 
     @BuildCommand(summary = "Says Hello")
@@ -435,7 +458,7 @@ Your new command should show up when you run `./bld`.
 ```
 
 ```                                      
-Welcome to bld 2.1.0.
+Welcome to bld 2.2.0.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks.
@@ -467,17 +490,37 @@ is an [extension](https://github.com/rife2/bld-spring-boot) that will help you m
 To use it, edit the `lib/bld/bld-wrapper.properties` file and add this line.
 
 ```properties
-bld.extensions=com.uwyn.rife2:bld-spring-boot:0.9.7
+bld.extensions=com.uwyn.rife2:bld-spring-boot:1.0.1
 ```
 
 Then add a task to your project like that uses the classes the extension gives you.
 
+> **NOTE:** the code below also changes your `Project` to a `WebProject` and adds a dependency
+> for standalone execution of the Spring Boot Loader.
+
 ```java
-@BuildCommand(summary = "Creates an executable JAR for the project")
-public void bootjar() throws Exception {
-    new BootJarOperation()
+package com.example;
+
+import rife.bld.extension.BootJarOperation;
+import rife.bld.WebProject;
+
+// ...
+
+public class MyAppBuild extends WebProject {
+    public MyAppBuild() {
+        // ...
+        scope(standalone)
+            .include(dependency("org.springframework.boot:spring-boot-loader:3.4.1"));
+    }
+    
+    // ...
+
+    @BuildCommand(summary = "Creates an executable JAR for the project")
+    public void bootjar() throws Exception {
+        new BootJarOperation()
             .fromProject(this)
             .execute();
+    }
 }
 ```
 

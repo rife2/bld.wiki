@@ -8,11 +8,11 @@ other create commands that you can use to start non-RIFE2 Java projects.
 Now that [`bld` is installed](Installation), let's start with a RIFE2
 project because a blank project is merely a subset of that.
 
-To create a RIFE2 web application with the package `com.example` and the name
-`myapp`, type the following:
+To create a RIFE2 web application with the package `com.example`, the project name
+`my-app` and `MyApp` as the base name for the generated classes, type the following:
 
 ```console
-bld create-rife2 com.example myapp
+bld create-rife2 com.example my-app MyApp
 ```
 
 The RIFE2 project template that is integrated into `bld` is now used to create
@@ -24,7 +24,7 @@ It will finish pretty quickly and tell you where your project is located, for
 instance:
 
 ```
-The project was successfully created at '/Users/youruser/myapp'.
+The project was successfully created at '/Users/youruser/my-app'.
 ```
 
 > **TIP:** `bld` automatically creates an IDEA and vscode project structure. Simply open
@@ -59,14 +59,14 @@ Let's take a look at the project structure:
     │   ├── java
     │   │   └── com
     │   │       └── example
-    │   │           └── MyappBuild.java    // your project's build file
+    │   │           └── MyAppBuild.java    // your project's build file
     │   └── resources                      // resources that are used by your main build
     ├── main                               // the main sources of your project
     │   ├── java
     │   │   └── com
     │   │       └── example
-    │   │           ├── MyappSite.java     // the example web site that was generated
-    │   │           └── MyappSiteUber.java // the example web site for UberJar packaging
+    │   │           ├── MyAppSite.java     // the example web site that was generated
+    │   │           └── MyAppSiteUber.java // the example web site for UberJar packaging
     │   ├── resources                      // resources that are used by your project
     │   │   └── templates                  // the RIFE2 templates for your project
     │   └── webapp                         // web application files (HTML, CSS, images, ...)
@@ -76,7 +76,7 @@ Let's take a look at the project structure:
         ├── java
         │   └── com
         │       └── example
-        │           └── MyappTest.java     // the example tests that were generated
+        │           └── MyAppTest.java     // the example tests that were generated
         └── resources                      // resources that are used by your test build
 ```
 

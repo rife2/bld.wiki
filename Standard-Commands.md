@@ -11,7 +11,7 @@ You'll see a similar output as you saw in the
 that your project supports are listed:
 
 ```
-Welcome to bld 2.1.0.
+Welcome to bld 2.2.0.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks.
@@ -50,8 +50,8 @@ The following bld arguments are supported:
 > more commands get added, or that existing commands get changed.
 
 > **TIP:** `bld` searches for an existing command when there's no exact match,
-> meaning that `bld updates` could be `bld update`, or even `bld ud`, or
-> `bld download purge` could be `bld do pur`. As long as there's no ambiguity
+> meaning that `./bld updates` could be `./bld update`, or even `./bld ud`, or
+> `./bld download purge` could be `./bld do pur`. As long as there's no ambiguity
 > about which command to use, it will be executed.
 
 ## compile and run
@@ -108,7 +108,7 @@ other commands, for instance:
 
 ```console
 ./bld help test
-Welcome to bld 2.1.0.
+Welcome to bld 2.2.0.
 
 Tests the project with JUnit.
 
@@ -130,7 +130,7 @@ source files. When the command finishes, it lets you know where the archive
 is that was created:
 
 ```
-The jar archive was created at '/Users/youruser/myapp/build/dist/myapp-0.1.0.jar'
+The jar archive was created at '/Users/youruser/my-app/build/dist/my-app-0.1.0.jar'
 ```
 
 ## jar-javadoc
@@ -139,7 +139,7 @@ This commands creates a javadoc archive of your main source files. When the
 command finishes, it lets you know where the archive is that was created:
 
 ```
-The jar archive was created at '/Users/youruser/myapp/build/dist/myapp-0.1.0-javadoc.jar'
+The jar archive was created at '/Users/youruser/my-app/build/dist/my-app-0.1.0-javadoc.jar'
 ```
 
 ## jar-sources
@@ -148,7 +148,7 @@ This commands creates an archive of your main source files. When the
 command finishes, it lets you know where the archive is that was created:
 
 ```
-The jar archive was created at '/Users/youruser/myapp/build/dist/myapp-0.1.0-sources.jar'
+The jar archive was created at '/Users/youruser/my-app/build/dist/my-app-0.1.0-sources.jar'
 ```
 
 ## javadoc
@@ -202,7 +202,7 @@ javadocs provide information on how to change your build, and typing
 
 ```console
 ./bld help test
-Welcome to bld 2.1.0.
+Welcome to bld 2.2.0.
 
 Tests the project with JUnit.
 
@@ -231,13 +231,13 @@ of your dependencies. When the command finishes, it lets you know where the
 archive is that was created:
 
 ```
-The uberjar archive was created at '/Users/youruser/myapp/build/dist/myapp-0.1.0-uber.jar'
+The uberjar archive was created at '/Users/youruser/my-app/build/dist/my-app-0.1.0-uber.jar'
 ```
 
 To launch the application with the UberJar, simply type:
 
 ```console
-java -jar myapp-0.1.0-uber.jar
+java -jar my-app-0.1.0-uber.jar
 ```
 
 ## updates
@@ -249,10 +249,11 @@ available, for example:
 ```
 The following dependency updates were found.
 compile:
-    com.uwyn.rife2:rife2:1.7.0
+    com.uwyn.rife2:rife2:1.9.1
 standalone:
-    org.eclipse.jetty:jetty-server:11.0.15
-    org.slf4j:slf4j-simple:2.0.7
+    org.eclipse.jetty.ee10:jetty-ee10:12.0.16
+    org.eclipse.jetty.ee10:jetty-ee10-servlet:12.0.16
+    org.slf4j:slf4j-simple:2.0.16
 ```
 
 If you want to change your dependencies to newer versions, manually update
@@ -270,7 +271,7 @@ your war archive are organized. When the command finishes, it lets you know
 where the archive is that was created:
 
 ```
-The war archive was created at '/Users/youruser/myapp/build/dist/myapp-0.1.0.war'
+The war archive was created at '/Users/youruser/my-app/build/dist/my-app-0.1.0.war'
 ```
 
 ---

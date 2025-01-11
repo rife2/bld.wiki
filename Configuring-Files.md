@@ -19,31 +19,31 @@ any dependencies.
 First create a baseline `bld` project:
 
 ```console
-bld create-base com.example myapp
+bld create-base com.example my-app MyApp
 ```
 
 ## Bare-bones `bld` project
 
 When using plain Java and no external libraries, this is what a `bld` file
-located at `src/bld/java/com/example/MyappBuild.java` could look like:
+located at `src/bld/java/com/example/MyAppBuild.java` could look like:
 
-Feel free to replace your `MyappBuild.java` file to follow along step-by-step.
+Feel free to replace your `MyAppBuild.java` file to follow along step-by-step.
 
 ```java
 package com.example;
 
 import rife.bld.Project;
 
-public class MyappBuild extends Project {
-    public MyappBuild() {
-        pkg = "com.example";                  // the root Java package of your project
-        name = "Myapp";                       // the name of your project
-        mainClass = "com.example.MyappMain";  // the fully qualified main class of your project
-        version = version(0,1,0);             // your project's version
+public class MyAppBuild extends Project {
+    public MyAppBuild() {
+        pkg = "com.example";              // the root Java package of your project
+        name = "my-app";                  // the name of your project
+        mainClass = "com.example.MyApp";  // the fully qualified main class of your project
+        version = version(0,1,0);         // the version of your project
     }
 
     public static void main(String[] args) {
-        new MyappBuild().start(args);         // kick off bld and pass it your CLI arguments
+        new MyAppBuild().start(args);     // kick off bld and pass it your CLI arguments
     }
 }
 ```
@@ -56,24 +56,24 @@ appropriate locations, they can be compiled, tested, ran, packaged, ...
 > relocate almost every directory if you prefer to do so, we'll get into that
 > later.
 
-Your main class in `src/main/java/com/example/MyappMain.java` already looks like
+Your main class in `src/main/java/com/example/MyApp.java` already looks like
 this, `bld` generated it to get you started:
 
 ```java
 package com.example;
 
-public class MyappMain {
+public class MyApp {
     public String getMessage() {
         return "Hello World!";
     }
 
     public static void main(String[] args) {
-        System.out.println(new MyappMain().getMessage());
+        System.out.println(new MyApp().getMessage());
     }
 }
 ```
 
-Now, make sure the `myapp` project folder is your current directory, and you can
+Now, make sure the `my-app` project folder is your current directory, and you can
 type:
 
 ```console
@@ -92,14 +92,14 @@ All very convenient commands even if you don't use any dependencies.
 
 Let's continue and add a test, without using a testing framework.
 
-For instance `src/test/java/com/example/MyappTest.java` that `bld` created for you:
+For instance `src/test/java/com/example/MyAppTest.java` that `bld` created for you:
 
 ```java
 package com.example;
 
-public class MyappTest {
+public class MyAppTest {
     void verifyHello() {
-        if (!"Hello World!".equals(new MyappMain().getMessage())) {
+        if (!"Hello World!".equals(new MyApp().getMessage())) {
             throw new AssertionError();
         } else {
             System.out.println("Succeeded");
@@ -107,20 +107,20 @@ public class MyappTest {
     }
 
     public static void main(String[] args) {
-        new MyappTest().verifyHello();
+        new MyAppTest().verifyHello();
     }
 }
 ```
 
 You also need to tell `bld` what the main class is for test execution, in this
-case you can add this line to `src/bld/java/com/example/MyappBuild.java`:
+case you can add this line to `src/bld/java/com/example/MyAppBuild.java`:
 
 ```java
 // ...
-public class MyappBuild extends Project {
-    public MyappBuild() {
+public class MyAppBuild extends Project {
+    public MyAppBuild() {
         // ...
-        testOperation().mainClass("com.example.MyappTest");  // the main class of your test tool
+        testOperation().mainClass("com.example.MyAppTest");  // the main class of your test tool
     }
     // public static void main ...
 }
@@ -141,9 +141,9 @@ which means we can delete the `testOperation().mainClass()` line we just added.
 
 ```java
 // ...
-public class MyappBuild extends Project {
-    public MyappBuild() {
-        // testOperation().mainClass("com.example.MyappTest");
+public class MyAppBuild extends Project {
+    public MyAppBuild() {
+        // testOperation().mainClass("com.example.MyAppTest");
     }
     // public static void main ...
 }
@@ -157,9 +157,9 @@ package com.example;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-public class MyappTest {
+public class MyAppTest {
     @Test void verifyHello() {
-        assertEquals("Hello World!", new MyappMain().getMessage());
+        assertEquals("Hello World!", new MyApp().getMessage());
     }
 }
 ```
@@ -170,22 +170,22 @@ When you now compile, you'll get a bunch of compilation errors.
 ./bld compile
 ```
 ```
-/Users/youruser/myapp/src/test/java/com/example/MyappTest.java:3: error: package org.junit.jupiter.api does not exist
+/Users/youruser/my-app/src/test/java/com/example/MyAppTest.java:3: error: package org.junit.jupiter.api does not exist
 import org.junit.jupiter.api.Test;
                             ^
-/Users/youruser/myapp/src/test/java/com/example/MyappTest.java:4: error: package org.junit.jupiter.api does not exist
+/Users/youruser/my-app/src/test/java/com/example/MyAppTest.java:4: error: package org.junit.jupiter.api does not exist
 import static org.junit.jupiter.api.Assertions.*;
                                    ^
-/Users/youruser/myapp/src/test/java/com/example/MyappTest.java:7: error: cannot find symbol
+/Users/youruser/my-app/src/test/java/com/example/MyAppTest.java:7: error: cannot find symbol
     @Test void verifyHello() {
      ^
   symbol:   class Test
-  location: class com.example.MyappTest
-/Users/youruser/myapp/src/test/java/com/example/MyappTest.java:8: error: cannot find symbol
-        assertEquals("Hello World!", new MyappMain().getMessage());
+  location: class com.example.MyAppTest
+/Users/youruser/my-app/src/test/java/com/example/MyAppTest.java:8: error: cannot find symbol
+        assertEquals("Hello World!", new MyApp().getMessage());
         ^
   symbol:   method assertEquals(java.lang.String,java.lang.String)
-  location: class com.example.MyappTest
+  location: class com.example.MyAppTest
 ```
 
 This makes sense, because we don't have any libraries installed in `lib/test`.
@@ -204,13 +204,13 @@ import java.util.List;
 import static rife.bld.dependencies.Repository.*;
 import static rife.bld.dependencies.Scope.*;
 
-public class MyappBuild extends Project {
-    public MyappBuild() {
+public class MyAppBuild extends Project {
+    public MyAppBuild() {
         // ...
         repositories = List.of(MAVEN_CENTRAL, SONATYPE_SNAPSHOTS);
         scope(test)
-            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,11,0)))
-            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,11,0)));
+            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,11,4)))
+            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,11,4)));
     }
     // public static void main ...
 }
@@ -222,15 +222,15 @@ Now type:
 ./bld download
 ```
 ```
-Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter/5.11.0/junit-jupiter-5.11.0.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-api/5.11.0/junit-jupiter-api-5.11.0.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-params/5.11.0/junit-jupiter-params-5.11.0.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-engine/5.11.0/junit-jupiter-engine-5.11.0.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter/5.11.4/junit-jupiter-5.11.4.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-api/5.11.4/junit-jupiter-api-5.11.4.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-params/5.11.4/junit-jupiter-params-5.11.4.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-engine/5.11.4/junit-jupiter-engine-5.11.4.jar ... done
 Downloading: https://repo1.maven.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-commons/1.11.0/junit-platform-commons-1.11.0.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-commons/1.11.4/junit-platform-commons-1.11.4.jar ... done
 Downloading: https://repo1.maven.org/maven2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-engine/1.11.0/junit-platform-engine-1.11.0.jar ... done
-Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.11.0/junit-platform-console-standalone-1.11.0.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-engine/1.11.4/junit-platform-engine-1.11.4.jar ... done
+Downloading: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.11.4/junit-platform-console-standalone-1.11.4.jar ... done
 Downloading finished successfully.
 ```
 
@@ -250,19 +250,19 @@ Compilation finished successfully.
 Test plan execution started. Number of static tests: 1
 ╷
 ├─ JUnit Jupiter
-│  ├─ MyappTest
+│  ├─ MyAppTest
 │  │  ├─ verifyHello()
 │  │  │       tags: []
-│  │  │   uniqueId: [engine:junit-jupiter]/[class:com.example.MyappTest]/[method:verifyHello()]
-│  │  │     parent: [engine:junit-jupiter]/[class:com.example.MyappTest]
-│  │  │     source: MethodSource [className = 'com.example.MyappTest', methodName = 'verifyHello', methodParameterTypes = '']
-│  │  │   duration: 10 ms
+│  │  │   uniqueId: [engine:junit-jupiter]/[class:com.example.MyAppTest]/[method:verifyHello()]
+│  │  │     parent: [engine:junit-jupiter]/[class:com.example.MyAppTest]
+│  │  │     source: MethodSource [className = 'com.example.MyAppTest', methodName = 'verifyHello', methodParameterTypes = '']
+│  │  │   duration: 9 ms
 │  │  │     status: ✔ SUCCESSFUL
-│  └─ MyappTest finished after 20 ms.
-└─ JUnit Jupiter finished after 27 ms.
+│  └─ MyAppTest finished after 16 ms.
+└─ JUnit Jupiter finished after 24 ms.
 Test plan execution finished. Number of all tests: 1
 
-Test run finished after 44 ms
+Test run finished after 41 ms
 [         2 containers found      ]
 [         0 containers skipped    ]
 [         2 containers started    ]

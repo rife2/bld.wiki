@@ -67,6 +67,9 @@ Finally, to publish your artifact, use the following command:
 ./bld publish
 ```
 
+> **NOTE**: If you're not ready to publish your artifacts publicly, you can always use
+> `./bld publish-local` and your project will be published to your local Maven repository.
+
 ---
 
 *Next learn more about [Kotlin Support](Kotlin-Support)*

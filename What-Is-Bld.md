@@ -20,40 +20,40 @@ Here is a complete `bld` file for a RIFE2 web application, nothing else is
 needed to be able to run it, test it and deploy it:
 
 ```java
-public class MyappBuild extends WebProject {
-    public MyappBuild() {
+public class MyAppBuild extends WebProject {
+    public MyAppBuild() {
         pkg = "com.example";
-        name = "Myapp";
-        mainClass = "com.example.MyappSite";
-        uberJarMainClass = "com.example.MyappSiteUber";
+        name = "my-app";
+        mainClass = "com.example.MyAppSite";
+        uberJarMainClass = "com.example.MyAppSiteUber";
         version = version(0,1,0);
 
         downloadSources = true;
         repositories = List.of(MAVEN_CENTRAL, RIFE2_RELEASES);
         scope(compile)
-            .include(dependency("com.uwyn.rife2", "rife2", version(1,8,0)));
+            .include(dependency("com.uwyn.rife2", "rife2", version(1,9,1)));
         scope(test)
-            .include(dependency("org.jsoup", "jsoup", version(1,18,1)))
-            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,11,0)))
-            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,11,0)));
+            .include(dependency("org.jsoup", "jsoup", version(1,18,3)))
+            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,11,4)))
+            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,11,4)));
         scope(standalone)
-            .include(dependency("org.eclipse.jetty.ee10", "jetty-ee10", version(12,0,12)))
-            .include(dependency("org.eclipse.jetty.ee10", "jetty-ee10-servlet", version(12,0,12)))
-            .include(dependency("org.slf4j", "slf4j-simple", version(2,0,13)));
+            .include(dependency("org.eclipse.jetty.ee10", "jetty-ee10", version(12,0,16)))
+            .include(dependency("org.eclipse.jetty.ee10", "jetty-ee10-servlet", version(12,0,16)))
+            .include(dependency("org.slf4j", "slf4j-simple", version(2,0,16)));
 
         precompileOperation()
             .templateTypes(HTML);
     }
 
     public static void main(String[] args) {
-        new MyappBuild().start(args);
+        new MyAppBuild().start(args);
     }
 }
 ```
 
 > **NOTE:** `bld` supports different ways to describe dependencies,
-> `dependency("com.uwyn.rife2", "rife2", version(1,8,0))` can for instance also
-> be written as `dependency("com.uwyn.rife2:rife2:1.8.0")`. Which format you use,
+> `dependency("com.uwyn.rife2", "rife2", version(1,9,1))` can for instance also
+> be written as `dependency("com.uwyn.rife2:rife2:1.9.1")`. Which format you use,
 > is a matter of personal taste.
 
 ## Where does `bld` fit?

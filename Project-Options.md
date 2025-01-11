@@ -12,12 +12,12 @@ it's the only entity that has access to the `Project` fields, which are
 `protected`.
 
 ```java
-public class MyappBuild extends Project {
-    public MyappBuild() {
-        pkg = "com.example";                  // the root Java package of your project
-        name = "Myapp";                       // the name of your project
-        mainClass = "com.example.MyappMain";  // the fully qualified main class of your project
-        version = version(0,1,0);             // your project's version
+public class MyAppBuild extends Project {
+    public MyAppBuild() {
+        pkg = "com.example";              // the root Java package of your project
+        name = "my-app";                  // the name of your project
+        mainClass = "com.example.MyApp";  // the fully qualified main class of your project
+        version = version(0,1,0);         // the version of your project
     }
     // public static void main ...
 }
@@ -132,8 +132,8 @@ List<String> testModulePath();         // Module path entries for testing the ap
 For instance, this is how you can add another entry to the run classpath:
 
 ```java
-public class MyappBuild extends Project {
-    public MyappBuild() {
+public class MyAppBuild extends Project {
+    public MyAppBuild() {
         // ...
     }
 

@@ -15,8 +15,10 @@ For example:
 ```java
 import rife.bld.BuildCommand;
 
-public class MyappBuild extends WebProject {
-    public MyappBuild() {
+// ...
+
+public class MyAppBuild extends WebProject {
+    public MyAppBuild() {
         // ...
     }
 
@@ -47,23 +49,41 @@ Or the modified test one:
 ```console
 ./bld test
 Do something before testing
+Test plan execution started. Number of static tests: 2
 ╷
-└─ JUnit Jupiter ✔
+├─ JUnit Jupiter
+│  ├─ MyAppTest
+│  │  ├─ verifyHello()
+│  │  │       tags: []
+│  │  │   uniqueId: [engine:junit-jupiter]/[class:com.example.MyAppTest]/[method:verifyHello()]
+│  │  │     parent: [engine:junit-jupiter]/[class:com.example.MyAppTest]
+│  │  │     source: MethodSource [className = 'com.example.MyAppTest', methodName = 'verifyHello', methodParameterTypes = '']
+│  │  │   duration: 53 ms
+│  │  │     status: ✔ SUCCESSFUL
+│  │  ├─ verifyRoot()
+│  │  │       tags: []
+│  │  │   uniqueId: [engine:junit-jupiter]/[class:com.example.MyAppTest]/[method:verifyRoot()]
+│  │  │     parent: [engine:junit-jupiter]/[class:com.example.MyAppTest]
+│  │  │     source: MethodSource [className = 'com.example.MyAppTest', methodName = 'verifyRoot', methodParameterTypes = '']
+│  │  │   duration: 2 ms
+│  │  │     status: ✔ SUCCESSFUL
+│  └─ MyAppTest finished after 64 ms.
+└─ JUnit Jupiter finished after 71 ms.
+Test plan execution finished. Number of all tests: 2
 
-Test run finished after 23 ms
-[         1 containers found      ]
+Test run finished after 89 ms
+[         2 containers found      ]
 [         0 containers skipped    ]
-[         1 containers started    ]
+[         2 containers started    ]
 [         0 containers aborted    ]
-[         1 containers successful ]
+[         2 containers successful ]
 [         0 containers failed     ]
-[         0 tests found           ]
+[         2 tests found           ]
 [         0 tests skipped         ]
-[         0 tests started         ]
+[         2 tests started         ]
 [         0 tests aborted         ]
-[         0 tests successful      ]
+[         2 tests successful      ]
 [         0 tests failed          ]
-
 ```
 
 ## Command lambdas and classes
@@ -72,8 +92,8 @@ Another way to register new commands is to provide the logic for them in your
 constructor, for example:
 
 ```java
-public class MyappBuild extends WebProject {
-    public MyappBuild() {
+public class MyAppBuild extends WebProject {
+    public MyAppBuild() {
         // ...
         buildCommands().put("newcommand", () -> {
             System.out.println("This is my new command");
@@ -89,14 +109,16 @@ Alternatively, you can also create a class that implements
 ```java
 import rife.bld.CommandDefinition;
 
-public class MyappBuild extends WebProject {
+// ...
+
+public class MyAppBuild extends WebProject {
     public static class NewCommand implements CommandDefinition {
         public void execute()  {
             System.out.println("This is my new command");
         }
     }
     
-    public MyappBuild() {
+    public MyAppBuild() {
         // ...
         buildCommands().put("newcommand", new NewCommand());
     }
@@ -136,7 +158,7 @@ appropriate:
 
 
 ```java
-public class MyappBuild extends WebProject {
+public class MyAppBuild extends WebProject {
     // ...
     @Override
     public void test()
@@ -180,7 +202,7 @@ description as an annotation attribute.
 For example:
 
 ```java
-public class MyappBuild extends WebProject {
+public class MyAppBuild extends WebProject {
     // ...
     @BuildCommand(summary = "Tests the project")
     public void test()
@@ -239,7 +261,6 @@ jarOperation();             // returns the standard compiled instance of JarOper
 jarSourcesOperation();      // returns the standard sources instance of JarOperation
 javadocOperation();         // returns the standard instance of JavadocOperation
 precompileOperation();      // returns the standard instance of PrecompileOperation
-publishOperation();         // returns the standard instance of PublishOperation
 publishOperation();         // returns the standard instance of PublishOperation
 purgeOperation();           // returns the standard instance of PurgeOperation
 runOperation();             // returns the standard instance of RunOperation
