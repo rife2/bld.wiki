@@ -54,10 +54,10 @@ For the purposes of following along, select an `app` project.
 If you downloaded `bld` as a jar from the releases page, then you should instead run
 
 ```console
-java -jar bld-2.2.0.jar create
+java -jar bld-2.2.1.jar create
 ```
 
-> **NOTE:** By the time you read this it is likely that the latest version is not `2.2.0`,
+> **NOTE:** By the time you read this it is likely that the latest version is not `2.2.1`,
 > so just substitute whatever the current name of the jar is.
 
 After this you will be prompted to enter a package name.
@@ -238,7 +238,7 @@ instead any `bld` command that you globally installed.
 Running `./bld` or `bld.bat` that will show you that are available to you.
 
 ```
-Welcome to bld 2.2.0.
+Welcome to bld 2.2.1.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks.
@@ -458,7 +458,7 @@ Your new command should show up when you run `./bld`.
 ```
 
 ```                                      
-Welcome to bld 2.2.0.
+Welcome to bld 2.2.1.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks.

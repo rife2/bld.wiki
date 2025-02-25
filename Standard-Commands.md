@@ -11,7 +11,7 @@ You'll see a similar output as you saw in the
 that your project supports are listed:
 
 ```
-Welcome to bld 2.2.0.
+Welcome to bld 2.2.1.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks.
@@ -108,7 +108,7 @@ other commands, for instance:
 
 ```console
 ./bld help test
-Welcome to bld 2.2.0.
+Welcome to bld 2.2.1.
 
 Tests the project with JUnit.
 
@@ -202,7 +202,7 @@ javadocs provide information on how to change your build, and typing
 
 ```console
 ./bld help test
-Welcome to bld 2.2.0.
+Welcome to bld 2.2.1.
 
 Tests the project with JUnit.
 
