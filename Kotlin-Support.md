@@ -26,7 +26,9 @@ You'll be asked for some configuration options, use something like:
 ❯ bld create-lib
 Please enter a package name (for instance: com.example):
 com.example
-Please enter a project name (for instance: myapp):
+Please enter a project name (for instance: my-app):
+MyKotlinExample
+Please enter the base name for generated project classes (default: MyKotlinExample):
 MyKotlinExample
 Downloading finished successfully.
 The project was successfully created at '/tmp/MyKotlinExample'.
