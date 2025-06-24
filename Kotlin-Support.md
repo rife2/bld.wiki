@@ -52,7 +52,7 @@ bld.repositories=MAVEN_CENTRAL,RIFE2_RELEASES
 to:
 
 ```properties
-bld.extensions=com.uwyn.rife2:bld-kotlin:1.0.4
+bld.extensions=com.uwyn.rife2:bld-kotlin:1.1.0
 bld.repositories=MAVEN_CENTRAL,RIFE2_RELEASES,RIFE2_SNAPSHOTS
 ```
 
@@ -145,9 +145,9 @@ and add the JUnit test dependencies:
 ```java
 scope(test)
     .include(dependency("org.jetbrains.kotlin", "kotlin-test-junit5", kotlin))
-    .include(dependency("org.junit.jupiter", "junit-jupiter", version(5, 12, 1)))
-    .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1, 12, 1)))
-    .include(dependency("org.junit.platform", "junit-platform-launcher", version(1, 12, 1)));
+    .include(dependency("org.junit.jupiter", "junit-jupiter", version(5, 13, 1)))
+    .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1, 13, 1)))
+    .include(dependency("org.junit.platform", "junit-platform-launcher", version(1, 13, 1)));
 ```
 
 ---
