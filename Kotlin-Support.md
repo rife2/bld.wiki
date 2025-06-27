@@ -94,7 +94,7 @@ Include the standard repositories and Kotlin standard library dependency within 
 ```java
 repositories = List.of(MAVEN_CENTRAL, RIFE2_RELEASES);
 
-final var kotlin = version(2, 1, 10);
+final var kotlin = version(2, 2, 0);
 scope(compile).include(dependency("org.jetbrains.kotlin", "kotlin-stdlib", kotlin));
 ```
 
