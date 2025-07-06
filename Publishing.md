@@ -36,7 +36,10 @@ publishOperation()
 > `bld` uses the [Portal OSSRH Staging API](https://central.sonatype.org/publish/publish-portal-ossrh-staging-api/)
 > with the repository `CENTRAL_RELEASES`. When publishing a release, `bld` will automatically
 > close the staging repository so that your new deployment is ready for publication through
-> https://central.sonatype.com/publishing/deployments.
+> your [portal deployments](https://central.sonatype.com/publishing/deployments).
+> 
+> Old OSSRH tokens don't work with Central Publisher Portal, a [new user token](https://central.sonatype.com/account)
+> needs to be generated in order for your publications to succeed.
 
 ## Artifact
 
