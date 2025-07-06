@@ -54,10 +54,10 @@ For the purposes of following along, select an `app` project.
 If you downloaded `bld` as a jar from the releases page, then you should instead run
 
 ```console
-java -jar bld-2.2.1.jar create
+java -jar bld-2.3.0.jar create
 ```
 
-> **NOTE:** By the time you read this it is likely that the latest version is not `2.2.1`,
+> **NOTE:** By the time you read this it is likely that the latest version is not `2.3.0`,
 > so just substitute whatever the current name of the jar is.
 
 After this you will be prompted to enter a package name.
@@ -238,7 +238,7 @@ instead any `bld` command that you globally installed.
 Running `./bld` or `bld.bat` that will show you that are available to you.
 
 ```
-Welcome to bld 2.2.1.
+Welcome to bld 2.3.0.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks.
@@ -458,7 +458,7 @@ Your new command should show up when you run `./bld`.
 ```
 
 ```                                      
-Welcome to bld 2.2.1.
+Welcome to bld 2.3.0.
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks.
@@ -490,7 +490,7 @@ is an [extension](https://github.com/rife2/bld-spring-boot) that will help you m
 To use it, edit the `lib/bld/bld-wrapper.properties` file and add this line.
 
 ```properties
-bld.extensions=com.uwyn.rife2:bld-spring-boot:1.0.1
+bld.extensions=com.uwyn.rife2:bld-spring-boot:1.0.3
 ```
 
 Then add a task to your project like that uses the classes the extension gives you.

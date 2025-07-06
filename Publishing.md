@@ -20,11 +20,23 @@ For example, to publish to [Maven Central](https://central.sonatype.com/), add t
 
 ```java
 publishOperation()
-  .repository(SONATYPE_RELEASES.location())
+  .repository(CENTRAL_RELEASES)
           .withCredentials(
-              property("sonatypeUser"), 
-              property("sonatypePassword"));
+              property("centralUser"), 
+              property("centralPassword"));
 ```
+
+> **NOTE**: Sonatype has [sunset OSSRH](https://central.sonatype.org/pages/ossrh-eol/) and replaced it
+> with Central Publisher Portal.
+> 
+> In order to migrate from OSSRH to Central Publish Portal, you merely need to replace the repositories
+> `SONATYPE_RELEASES` with `CENTRAL_RELEASES`, and `SONATYPE_SNAPSHOTS` with `CENTRAL_SNAPSHOTS`. The rest
+> of your build sources can stay the same.
+> 
+> `bld` uses the [Portal OSSRH Staging API](https://central.sonatype.org/publish/publish-portal-ossrh-staging-api/)
+> with the repository `CENTRAL_RELEASES`. When publishing a release, `bld` will automatically
+> close the staging repository so that your new deployment is ready for publication through
+> https://central.sonatype.com/publishing/deployments.
 
 ## Artifact
 
