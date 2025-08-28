@@ -113,6 +113,9 @@ Our current `official` extensions are:
 * [`bld` Spring Boot extension](https://github.com/rife2/bld-spring-boot)
 * [`bld` TestNG extension](https://github.com/rife2/bld-testng)
 * [`bld` Tests Badge extension](https://github.com/rife2/bld-tests-badge)
+
+> **NOTE:** We've also bunded a collection of [testing helpers](https://github.com/rife2/bld-extensions-testing-helpers)
+> which may be useful when developing new extensions.
 ---
 
 *Next learn more about [CI Integration](CI-Integration)*
