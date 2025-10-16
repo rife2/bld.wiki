@@ -103,6 +103,7 @@ Our current `official` extensions are:
 * [`bld` Command Line Execution extension](https://github.com/rife2/bld-exec)
 * [`bld` Generated Version extension](https://github.com/rife2/bld-generated-version)
 * [`bld` JaCoCo Report extension](https://github.com/rife2/bld-jacoco-report)
+* [`bld` JBang extension](https://github.com/rife2/bld-jbang)
 * [`bld` JUnit Reporter extension](https://github.com/rife2/bld-junit-reporter)
 * [`bld` Kotlin extension](https://github.com/rife2/bld-kotlin)
   * [`bld` Detekt extension](https://github.com/rife2/bld-detekt)
