@@ -5,7 +5,7 @@
 Here's an example [GitLab](https://gitlab.org) pipeline to compile and test a `bld` project:
 
 ```yaml
-image: openjdk:20
+image: openjdk:17
 
 build:
   stage: build
@@ -43,16 +43,16 @@ jobs:
 
     strategy:
       matrix:
-        java-version: [ 17, 20 ]
+        java-version: [ 17, 25 ]
 
     steps:
       - name: Checkout source repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
       - name: Set up JDK ${{ matrix.java-version }}
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@v5
         with:
           distribution: 'zulu'
           java-version: ${{ matrix.java-version }}
@@ -89,11 +89,11 @@ defaults_bld: &defaults_bld
         command: ./bld compile test
 
 jobs:
-  bld_jdk20:
+  bld_jdk25:
     <<: *defaults
 
     docker:
-      - image: cimg/openjdk:20.0
+      - image: cimg/openjdk:25.0
 
     <<: *defaults_bld
 
@@ -110,7 +110,7 @@ workflows:
   bld:
     jobs:
       - bld_jdk17
-      - bld_jdk20
+      - bld_jdk25
 ```
 
 ## Bitbucket Pipeline
