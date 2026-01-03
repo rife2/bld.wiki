@@ -116,7 +116,8 @@ Our current `official` extensions are:
 * [`bld` TestNG extension](https://github.com/rife2/bld-testng)
 * [`bld` Tests Badge extension](https://github.com/rife2/bld-tests-badge)
 
-> **NOTE:** We've also bunded a collection of [testing helpers](https://github.com/rife2/bld-extensions-testing-helpers)
+> **NOTE:** We've also bunded a collection of [tools](https://github.com/rife2/bld-extensions-tools)
+and [testing helpers](https://github.com/rife2/bld-extensions-testing-helpers)
 > which may be useful when developing new extensions.
 ---
 
