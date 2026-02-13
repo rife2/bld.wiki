@@ -33,4 +33,6 @@ documentation with  more details.**
   * [Requirements](Requirements)
   * [Javadocs](https://rife2.github.io/bld/)
 
+There is also a collection of [tips and tricks](https://forum.uwyn.com/topic/30/bld-tips-tricks) in the community forum.
+
 Thanks for reading!
