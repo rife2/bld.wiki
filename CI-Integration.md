@@ -144,6 +144,31 @@ workflows:
       - bld_jdk25
 ```
 
+To catch dependencies, use:
+
+```yml
+      - restore_cache:
+          name: Restore bld dependencies
+          keys:
+            - bld-deps-{{ arch }}-{{ checksum "lib/bld/bld-wrapper.propertie" }}
+            - bld-deps-{{ arch }}-
+      - run:
+          name: Download or update dependencies
+          command: |
+            if [ -f "lib/bld/bld.cache" ]; then
+              echo "Cache exists, running updates"
+              ./bld updates
+            else
+              echo "No cache, downloading dependencies"
+              ./bld download purge
+            fi
+      - save_cache:
+          name: Save bld dependencies
+          key: bld-deps-{{ arch }}-{{ checksum "lib/bld/bld-wrapper.properties" }}
+          paths:
+            - lib
+```
+
 ## Bitbucket Pipeline
 
 Here's an example [Bitbucket](https://bitbucket.org/) pipeline to compile and test a bld project:
