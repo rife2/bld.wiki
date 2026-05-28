@@ -67,37 +67,6 @@ jobs:
         run: ./bld compile test
 ```
 
-To cache dependencies, use:
-
-```yml
-      - name: Cache bld dependencies
-        id: cache-bld
-        uses: actions/cache@v5
-        with:
-          path: lib
-          key: ${{ runner.os }}-bld-${{ hashFiles('lib/bld/bld-wrapper.properties') }}
-          restore-keys: |
-            ${{ runner.os }}-bld-
-
-      - name: Check for bld cache
-        id: check-cache
-        shell: bash
-        run: |
-          if [ -f "lib/bld/bld.cache" ]; then
-            echo "cache_exists=true" >> $GITHUB_OUTPUT
-          else
-            echo "cache_exists=false" >> $GITHUB_OUTPUT
-          fi
-
-      - name: Download dependencies
-        if: steps.check-cache.outputs.cache_exists == 'false'
-        run: ./bld download purge
-
-      - name: Update dependencies  
-        if: steps.check-cache.outputs.cache_exists == 'true'
-        run: ./bld updates
-```
-
 ## CircleCI Pipeline
 
 Here's an example [CircleCI](https://circleci.com/) pipeline to compile and test a bld project:
@@ -142,39 +111,6 @@ workflows:
     jobs:
       - bld_jdk17
       - bld_jdk25
-```
-
-To catch dependencies, use:
-
-```yml
-      - restore_cache:
-          name: Restore bld dependencies
-          keys:
-            - bld-deps-{{ arch }}-{{ checksum "lib/bld/bld-wrapper.properties" }}
-            - bld-deps-{{ arch }}-
-      - run:
-          name: Download dependencies
-          command: |
-            if [ ! -f "lib/bld/bld.cache" ]; then
-              echo "No cache found - downloading dependencies"
-              ./bld download purge
-            else
-              echo "Cache found -> skipping download"
-            fi
-      - run:
-          name: Update dependencies
-          command: |
-            if [ -f "lib/bld/bld.cache" ]; then
-              echo "Cache found - running updates"
-              ./bld updates
-            else
-              echo "No cache -> skipping updates"
-            fi
-      - save_cache:
-          name: Save bld dependencies
-          key: bld-deps-{{ arch }}-{{ checksum "lib/bld/bld-wrapper.properties" }}
-          paths:
-            - lib
 ```
 
 ## Bitbucket Pipeline
