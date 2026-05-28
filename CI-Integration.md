@@ -150,7 +150,7 @@ To catch dependencies, use:
       - restore_cache:
           name: Restore bld dependencies
           keys:
-            - bld-deps-{{ arch }}-{{ checksum "lib/bld/bld-wrapper.propertie" }}
+            - bld-deps-{{ arch }}-{{ checksum "lib/bld/bld-wrapper.properties" }}
             - bld-deps-{{ arch }}-
       - run:
           name: Download or update dependencies
