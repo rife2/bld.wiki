@@ -153,14 +153,22 @@ To catch dependencies, use:
             - bld-deps-{{ arch }}-{{ checksum "lib/bld/bld-wrapper.properties" }}
             - bld-deps-{{ arch }}-
       - run:
-          name: Download or update dependencies
+          name: Download dependencies
+          command: |
+            if [ ! -f "lib/bld/bld.cache" ]; then
+              echo "No cache found - downloading dependencies"
+              ./bld download purge
+            else
+              echo "Cache found -> skipping download"
+            fi
+      - run:
+          name: Update dependencies
           command: |
             if [ -f "lib/bld/bld.cache" ]; then
-              echo "Cache exists, running updates"
+              echo "Cache found - running updates"
               ./bld updates
             else
-              echo "No cache, downloading dependencies"
-              ./bld download purge
+              echo "No cache -> skipping updates"
             fi
       - save_cache:
           name: Save bld dependencies
