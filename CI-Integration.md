@@ -83,7 +83,6 @@ and replace the workflow download step with:
         with:
           path: lib
           key: ${{ runner.os }}-bld-java${{ matrix.java-version}}-lib
-          restore-keys: ${{ runner.os }}-bld-java${{ matrix.java-version}}-lib
 ```
 
 ## CircleCI Pipeline
