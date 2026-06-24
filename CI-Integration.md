@@ -133,12 +133,12 @@ and replace the workflow download and compile steps with:
 
 ```yaml
     - restore_cache:
-        key: bld-deps-{{ arch }}-{{ .Environment.CIRCLE_JOB }}
+        key: bld-lib-{{ arch }}-{{ .Environment.CIRCLE_JOB }}
     - run:
         name: Compile with bld
         command: ./bld clean compile
     - save_cache:
-        key: bld-deps-{{ arch }}-{{ .Environment.CIRCLE_JOB }}
+        key: bld-lib-{{ arch }}-{{ .Environment.CIRCLE_JOB }}
         paths:
           - lib
 ```
