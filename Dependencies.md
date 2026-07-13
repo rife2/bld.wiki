@@ -301,6 +301,27 @@ If you have any `SNAPSHOT` dependency versions in your dependencies, this will a
 cause `bld` to access the internet every time you run it for your project. To work
 offline, you'll then have to use `bld` with the `--offline` argument.
 
+## Parallel resolution and downloads
+
+Since v2.4, `bld` resolves transitive dependencies and transfers artifacts in
+parallel. Artifacts are downloaded with at most six simultaneous connections, and
+while the dependency tree is being walked during resolution, the POMs of
+dependencies that have already been discovered are speculatively retrieved in
+parallel. The result is guaranteed to be identical to a sequential resolution.
+
+Two properties are available anywhere in the property hierarchy to tune this,
+for instance when a repository can't handle multiple simultaneous connections:
+
+```properties
+# the number of parallel artifact transfers, 1 makes them sequential, defaults to 6
+bld.transferParallelism=4
+# the number of parallel POM retrievals during resolution, 1 disables them, defaults to 6
+bld.resolutionParallelism=4
+```
+
+When `bld` is running in an interactive terminal, the progress of all the
+parallel downloads is displayed live while they are happening.
+
 ## Java modules
 
 `bld` has direct support for [Java modules](https://dev.java/learn/modules/), which are distributed as regular jars.
@@ -524,6 +545,58 @@ Test run finished after 137 ms
 [         2 tests successful      ]
 [         0 tests failed          ]
 ```
+
+## Bills of materials (BOMs)
+
+Many projects publish a bill of materials (BOM), a POM whose dependency
+management section contains the versions of a collection of artifacts that are
+tested and released together. Vert.x, Spring, Jackson and JUnit are well-known
+examples. Since v2.4, `bld` can import BOMs with the `bom(…)` method.
+
+Dependencies that are declared without a version take the version that the BOM
+manages, and transitive dependencies that match a BOM entry are pinned to the
+BOM's version at any depth of the dependency tree. Upgrading to a new release
+of a whole collection of artifacts then becomes a single version change of the
+BOM.
+
+For example:
+
+```java
+    // ...
+    scope(compile)
+        .include(bom("io.vertx", "vertx-stack-depchain", version(4,5,12)))
+        .include(dependency("io.vertx", "vertx-core"))
+        .include(dependency("com.fasterxml.jackson.core", "jackson-databind"));
+    // ...
+```
+
+Both `vertx-core` and `jackson-databind` will now resolve to the versions that
+are managed by the vert.x BOM, exactly as they would with Maven, instead of
+resolving to their latest versions.
+
+BOMs can also be written in a string format, with an optional `@bom` or `@pom`
+type suffix:
+
+```java
+        .include(bom("io.vertx:vertx-stack-depchain:4.5.12"))
+```
+
+When resolving versions, the following precedence applies:
+
+1. a version from a `bld.override` property always wins, this also applies to the version of the BOM itself
+2. a version that is explicitly declared in your build file is never rewritten by a BOM
+3. a version from a BOM, when multiple BOMs manage the same dependency, the first declared BOM determines the version
+4. dependencies without a version that are not covered by any BOM, resolve to their latest version as before
+
+BOMs are declared per scope and only participate in version resolution, no
+artifacts are transferred for them. BOMs that import other BOMs and dependency
+management that is inherited from parent POMs, are all taken into account. BOM
+entries are matched on their group and artifact identifiers.
+
+The `updates` command also checks the declared BOMs for newer versions and
+reports them with an `@bom` suffix. Dependencies without a version that are
+covered by a BOM are not checked individually anymore, the BOM update itself
+carries their update signal.
 
 ---
 
