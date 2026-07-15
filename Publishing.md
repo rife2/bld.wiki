@@ -85,6 +85,21 @@ Finally, to publish your artifact, use the following command:
 > **NOTE**: If you're not ready to publish your artifacts publicly, you can always use
 > `./bld publish-local` and your project will be published to your local Maven repository.
 
+## Dependency management
+
+Since v2.4, the generated POM reflects the BOMs that your project declares in
+the `compile`, `runtime` and `provided` scopes. They are emitted in a
+`dependencyManagement` section as imports, and dependencies whose version is
+managed by a BOM stay version-less in the POM, consumers receive their
+versions through the imported BOM exactly as your project resolved them.
+
+Version-less dependencies that no BOM covers are frozen to the version that
+is resolved at publish time, as are version-less BOMs themselves, so the
+published POM always declares reproducible versions. The repositories that
+are used for this resolution can be customized with
+`PublishOperation.dependencyRepositories()`, they default to your project's
+regular dependency repositories.
+
 ---
 
 *Next learn more about [Kotlin Support](Kotlin-Support)*

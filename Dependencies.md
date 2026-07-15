@@ -593,6 +593,13 @@ artifacts are transferred for them. BOMs that import other BOMs and dependency
 management that is inherited from parent POMs, are all taken into account. BOM
 entries are matched on their group and artifact identifiers.
 
+When a scope declares BOMs, the `download` and `purge` commands warn about
+version-less dependencies in that scope that no BOM covers, since those
+resolve to their latest version. Some BOMs deliberately leave artifacts
+unmanaged, for instance `junit-bom` doesn't manage
+`junit-platform-console-standalone`, declare an explicit version for those
+dependencies to pin them.
+
 The `updates` command also checks the declared BOMs for newer versions and
 reports them with an `@bom` suffix. Dependencies without a version that are
 covered by a BOM are not checked individually anymore, the BOM update itself
