@@ -585,24 +585,38 @@ When resolving versions, the following precedence applies:
 
 1. a version from a `bld.override` property always wins, this also applies to the version of the BOM itself
 2. a version that is explicitly declared in your build file is never rewritten by a BOM
-3. a version from a BOM, when multiple BOMs manage the same dependency, the first declared BOM determines the version
-4. dependencies without a version that are not covered by any BOM, resolve to their latest version as before
+3. a version from a BOM that applies to the scope, when multiple BOMs manage the same dependency, the first one in classpath composition order determines the version
+4. dependencies without a version that are not covered by any applicable BOM, resolve to their latest version as before
 
 BOMs are declared per scope and only participate in version resolution, no
 artifacts are transferred for them. BOMs that import other BOMs and dependency
 management that is inherited from parent POMs, are all taken into account. BOM
 entries are matched on their group and artifact identifiers.
 
-When a scope declares BOMs, the `download` and `purge` commands warn about
+BOMs follow the same scope composition as the classpaths:
+
+* `compile` scope BOMs also apply to the `provided`, `runtime` and `test` scopes
+* `runtime` and `provided` scope BOMs also apply to the `test` scope
+* `test` scope BOMs only apply to the `test` scope
+* `standalone` is a world of its own and only uses `standalone` scope BOMs
+
+A BOM declared in the `compile` scope therefore also covers version-less
+dependencies in the `test` scope, while a `test` scope BOM never influences
+the published classpaths. When several applicable BOMs manage the same
+dependency, the first one in classpath composition order determines the
+version.
+
+When BOMs apply to a scope, the `download` and `purge` commands warn about
 version-less dependencies in that scope that no BOM covers, since those
-resolve to their latest version. Some BOMs deliberately leave artifacts
+resolve to their latest version. Dependencies whose version comes from a
+`bld.override` property are not reported. Some BOMs deliberately leave artifacts
 unmanaged, for instance `junit-bom` doesn't manage
 `junit-platform-console-standalone`, declare an explicit version for those
 dependencies to pin them.
 
 The `updates` command also checks the declared BOMs for newer versions and
 reports them with an `@bom` suffix. Dependencies without a version that are
-covered by a BOM are not checked individually anymore, the BOM update itself
+covered by an applicable BOM are not checked individually anymore, the BOM update itself
 carries their update signal.
 
 ---
