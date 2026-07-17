@@ -155,6 +155,71 @@ The jar archive was created at '/Users/youruser/my-app/build/dist/my-app-0.1.0-s
 
 The command generates javadoc for the main source files of your project. 
 
+## mcp
+
+Since v2.4, this command starts a Model Context Protocol (MCP) server that
+exposes the build commands as tools, so that AI agents can drive the build.
+The server communicates over standard input and output with the MCP stdio
+transport and runs until its input stream ends.
+
+> **NOTE:** MCP support is experimental and may still change in future releases.
+
+Registering a project with an MCP client only takes its standard stdio
+server configuration, for instance:
+
+```json
+{
+    "mcpServers": {
+        "myapp": {
+            "command": "./bld",
+            "args": ["--use-stderr", "mcp"]
+        }
+    }
+}
+```
+
+Clients list the server and prefix its tools with the name you register it
+under, so name the entry after your project. Since bld resolves the project
+from the working directory, the server has to be launched from the project
+directory, which is automatic for configurations that live inside the
+project. The `--use-stderr` option sends the build output to standard error,
+keeping standard output free for the protocol while the wrapper and
+the build start up.
+
+Every build command is available as a tool, with an optional array of
+command line arguments. Invoking a tool runs the corresponding build
+command as a separate build process, through the wrapper when it's
+available, and returns its console output. Every call therefore behaves
+exactly like a command line invocation and picks up changes to the build
+sources. This includes the custom commands of your project and the
+commands that extensions contribute. The tool descriptions carry the same
+summaries and help texts as the `help` command, and the initialization
+instructions of the server explain how to interact with the build. The
+server also exposes read-only resources with the project identification
+and layout (`bld://project`), the declared dependencies and BOMs per scope
+(`bld://dependencies`), and the transitive dependency tree
+(`bld://dependency-tree`).
+
+The `publish` command is flagged as requiring explicit human confirmation
+before agents call it, both in its tool description and its tool
+annotations. Additional commands can be flagged with
+`McpOperation.requireConfirmation()`. These flags are advisory metadata,
+MCP clients enforce their own tool approval flows, commands can be hidden
+entirely with `McpOperation.excludeCommand()`.
+
+Each tool call runs exactly one command, arguments are passed to that
+command and never interpreted as further commands, and excluded commands
+stay unreachable through aliases or abbreviated matching since the build
+itself enforces the exclusions. Tool calls collect a bounded amount of
+console output, configurable with `McpOperation.outputLimit()`, and can be
+given a timeout with `McpOperation.toolCallTimeout()`, which is advisable
+for commands that don't terminate on their own, like `run` for server
+applications. Their processes are terminated together with the server, so
+nothing is left behind. The tool listing and the project resources reflect
+the server start, while every tool call runs against the current build
+sources, so commands that were added to the build are callable by name
+even before the listing refreshes.
+
 ## precompile
 
 RIFE2's templates can be precompiled to Java classes for production deployment.
