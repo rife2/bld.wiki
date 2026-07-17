@@ -607,9 +607,10 @@ dependency, a BOM declared in the scope where the dependency is used takes
 precedence over a BOM that is inherited from a broader scope. For instance
 if the `compile` scope imports a large platform BOM that also manages the
 JUnit version, and the `test` scope declares the JUnit BOM explicitly, the
-`test` scope JUnit BOM wins for the test dependencies. The precedence order
-for the `test` scope is `test`, `runtime`, `provided`, `compile`, and
-within a scope the first declared BOM wins.
+`test` scope JUnit BOM wins for the test dependencies. Among the inherited
+BOMs the more fundamental scope wins, so the precedence order for the
+`test` scope is `test`, `compile`, `provided`, `runtime`, and within a
+scope the first declared BOM wins.
 
 Because each scope resolves separately, a dependency that is managed by
 BOMs in more than one scope, at different versions, can resolve to a
