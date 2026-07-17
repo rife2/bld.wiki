@@ -585,7 +585,7 @@ When resolving versions, the following precedence applies:
 
 1. a version from a `bld.override` property always wins, this also applies to the version of the BOM itself
 2. a version that is explicitly declared in your build file is never rewritten by a BOM
-3. a version from a BOM that applies to the scope, when multiple BOMs manage the same dependency, the first one in classpath composition order determines the version
+3. a version from a BOM that applies to the scope, when multiple BOMs manage the same dependency, a BOM declared in the dependency's own scope wins over an inherited one, and within a scope the first declared BOM wins
 4. dependencies without a version that are not covered by any applicable BOM, resolve to their latest version as before
 
 BOMs are declared per scope and only participate in version resolution, no
@@ -603,8 +603,19 @@ BOMs follow the same scope composition as the classpaths:
 A BOM declared in the `compile` scope therefore also covers version-less
 dependencies in the `test` scope, while a `test` scope BOM never influences
 the published classpaths. When several applicable BOMs manage the same
-dependency, the first one in classpath composition order determines the
-version.
+dependency, a BOM declared in the scope where the dependency is used takes
+precedence over a BOM that is inherited from a broader scope. For instance
+if the `compile` scope imports a large platform BOM that also manages the
+JUnit version, and the `test` scope declares the JUnit BOM explicitly, the
+`test` scope JUnit BOM wins for the test dependencies. The precedence order
+for the `test` scope is `test`, `runtime`, `provided`, `compile`, and
+within a scope the first declared BOM wins.
+
+Because each scope resolves separately, a dependency that is managed by
+BOMs in more than one scope, at different versions, can resolve to a
+different version per scope. The `download` and `purge` commands warn when
+that happens, showing the version that is used and the alternatives, so
+that the conflict is visible.
 
 When BOMs apply to a scope, the `download` and `purge` commands warn about
 version-less dependencies in that scope that no BOM covers, since those
