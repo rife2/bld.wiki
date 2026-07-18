@@ -186,6 +186,16 @@ project. The `--use-stderr` option sends the build output to standard error,
 keeping standard output free for the protocol while the wrapper and
 the build start up.
 
+The `install` argument writes this registration for you: `./bld mcp install`
+creates or updates `.mcp.json`, `./bld mcp install cursor` and
+`./bld mcp install vscode` write the Cursor and VS Code variants, and
+`--print` outputs the configuration instead of writing it. Existing
+configuration files are merged with and other registered servers are
+preserved. The written entry launches the wrapper jar directly through
+`java` instead of through the platform specific wrapper scripts, so that
+the same committed file works for every platform, `java` does have to be
+on the PATH of the MCP client.
+
 Every build command is available as a tool, with an optional array of
 command line arguments. Invoking a tool runs the corresponding build
 command as a separate build process, through the wrapper when it's
