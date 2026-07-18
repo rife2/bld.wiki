@@ -189,7 +189,12 @@ the build start up.
 Every build command is available as a tool, with an optional array of
 command line arguments. Invoking a tool runs the corresponding build
 command as a separate build process, through the wrapper when it's
-available, and returns its console output. Every call therefore behaves
+available, and returns its console output. While a command runs, its
+console output is also streamed live as MCP log message notifications
+at the `info` level, with the command name as the logger, so that
+clients can follow long-running commands as they progress. Clients can
+suppress the streaming by setting a more severe minimum level with
+`logging/setLevel`. Every call therefore behaves
 exactly like a command line invocation and picks up changes to the build
 sources. This includes the custom commands of your project and the
 commands that extensions contribute. The tool descriptions carry the same
