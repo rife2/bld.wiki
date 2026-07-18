@@ -194,7 +194,12 @@ console output is also streamed live as MCP log message notifications
 at the `info` level, with the command name as the logger, so that
 clients can follow long-running commands as they progress. Clients can
 suppress the streaming by setting a more severe minimum level with
-`logging/setLevel`. Every call therefore behaves
+`logging/setLevel`. Besides the console output, tool results carry
+structured content with the execution metadata: the executed command,
+the exit status of the build process, whether the call timed out or
+its output was truncated, and the execution duration. The tool listing
+describes this with an output schema, so agents can branch on the
+outcome without parsing the console output. Every call therefore behaves
 exactly like a command line invocation and picks up changes to the build
 sources. This includes the custom commands of your project and the
 commands that extensions contribute. The tool descriptions carry the same
@@ -219,7 +224,9 @@ itself enforces the exclusions. Tool calls collect a bounded amount of
 console output, configurable with `McpOperation.outputLimit()`, and can be
 given a timeout with `McpOperation.toolCallTimeout()`, which is advisable
 for commands that don't terminate on their own, like `run` for server
-applications. Their processes are terminated together with the server, so
+applications. The server handles one request at a time and a running
+tool call can't be cancelled mid-flight, the timeout is the mechanism
+that bounds how long a call can occupy the server. Their processes are terminated together with the server, so
 nothing is left behind. The tool listing and the project resources reflect
 the server start, while every tool call runs against the current build
 sources, so commands that were added to the build are callable by name
