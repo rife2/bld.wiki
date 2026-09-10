@@ -32,7 +32,7 @@ For example:
 ```properties
 bld.downloadExtensionSources=true
 bld.downloadExtensionJavadoc=false
-bld.extensions=com.uwyn.rife2:bld-antlr4:1.4.3
+bld.extensions=com.uwyn.rife2:bld-antlr4:1.4.4
 bld.repositories=MAVEN_CENTRAL,RIFE2_RELEASES
 bld.downloadLocation=
 bld.version=3.0.0
@@ -60,7 +60,7 @@ The property `bld.repositories` contains a comma separated list of Maven
 repositories. You have three ways to specify a repository:
 
 * Use one of standard repositories are available as shortcuts (the full URLs
-  can be found in the [source code](https://github.com/rife2/bld/blob/main/src/main/java/rife/bld/dependencies/Repository.java#L26)):
+  can be found in the [source code](https://github.com/rife2/bld/blob/main/src/main/java/rife/bld/dependencies/Repository.java)):
 `APACHE`, `GOOGLE`, `MAVEN_CENTRAL`, `MAVEN_LOCAL`, `RIFE2_RELEASES`, `RIFE2_SNAPSHOTS`,
 `CENTRAL_RELEASES`, `CENTRAL_SNAPSHOTS`, `SECURECHAIN_REBUILT`, `SECURECHAIN_VETTED`,
 `GOOGLE_MAVEN_CENTRAL`, `GOOGLE_MAVEN_CENTRAL_EU` and `GOOGLE_MAVEN_CENTRAL_ASIA`.
