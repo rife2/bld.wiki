@@ -11,7 +11,8 @@ You'll see a similar output as you saw in the
 that your project supports are listed:
 
 ```
-Welcome to bld 2.3.0.
+Welcome to bld 3.0.0.
+Java version 25.0.3 (Oracle Corporation).
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks.
@@ -101,6 +102,16 @@ again. This is an easy way to get new files when you update your dependencies.
 > downloads, similarly to other build tools like Maven or Gradle, you can set
 > the `autoDownloadPurge` option in your project to `true`.
 
+The `--auto-download-purge` argument does the same thing for a single command,
+without changing your build file:
+
+```console
+./bld --auto-download-purge compile
+```
+
+This is handy in CI, where it replaces a separate download step and only
+transfers what actually changed.
+
 ## help
 
 Outputs the main help, but can also provide additional help about any of the
@@ -108,7 +119,8 @@ other commands, for instance:
 
 ```console
 ./bld help test
-Welcome to bld 2.3.0.
+Welcome to bld 3.0.0.
+Java version 25.0.3 (Oracle Corporation).
 
 Tests the project with JUnit.
 
@@ -121,6 +133,23 @@ These commandline options are provided by this command:
                (needs to be provided before other options)
 
 Usage : test [OPTIONS]
+```
+
+## instrument
+
+Instruments your compiled classes ahead of time with RIFE2's bytecode
+transformations: web engine continuations, workflow continuations, meta-data
+merging and lazy-loading. These are usually applied at run time by the RIFE2
+java agent, this command applies them to the class files instead.
+
+You need this when the agent isn't an option. A GraalVM native image can't
+load an agent, so instrumenting ahead of time is what makes continuations work
+in a native image. It also lets you run without passing `-javaagent` at all.
+
+Run it after `compile`, before you package or run:
+
+```console
+./bld compile instrument uberjar
 ```
 
 ## jar
@@ -157,7 +186,7 @@ The command generates javadoc for the main source files of your project.
 
 ## mcp
 
-Since v2.4, this command starts a Model Context Protocol (MCP) server that
+Since v3.0, this command starts a Model Context Protocol (MCP) server that
 exposes the build commands as tools, so that AI agents can drive the build.
 The server communicates over standard input and output with the MCP stdio
 transport and runs until its input stream ends.
@@ -289,7 +318,8 @@ javadocs provide information on how to change your build, and typing
 
 ```console
 ./bld help test
-Welcome to bld 2.3.0.
+Welcome to bld 3.0.0.
+Java version 25.0.3 (Oracle Corporation).
 
 Tests the project with JUnit.
 

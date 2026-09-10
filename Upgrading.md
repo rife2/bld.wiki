@@ -1,3 +1,21 @@
+## Moving to 3.0
+
+Three things changed in 3.0 that can break an existing project.
+
+`bld` no longer depends on `org.json`, it uses RIFE2's own JSON support
+instead. If your build file relied on `org.json` classes arriving through
+`bld`, declare the dependency in your project.
+
+The `SONATYPE_RELEASES`, `SONATYPE_SNAPSHOTS`, `SONATYPE_RELEASES_LEGACY` and
+`SONATYPE_SNAPSHOTS_LEGACY` repositories were removed. Sonatype retired those
+endpoints, replace them with `CENTRAL_RELEASES` and `CENTRAL_SNAPSHOTS`.
+
+A repository name that doesn't resolve now fails the build. Before, a name
+like `repository("myrepo")` that had no matching `bld.repo.myrepo` property
+became a repository at that relative path, which silently published into a
+directory instead of uploading anything. Declare the property, use one of the
+standard names, or write out the location.
+
 `bld` offers a very convenient way to upgrade an existing project to the
 latest version. If you use a package manager like Homebrew or SDKMAN!, a
 global `bld` tool will be installed on your system. This tool can be used to
@@ -18,7 +36,8 @@ You'll see the welcome message with a list of commands that are supported, for
 instance:
 
 ```
-Welcome to bld 2.3.0.
+Welcome to bld 3.0.0.
+Java version 25.0.3 (Oracle Corporation).
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks.
@@ -43,7 +62,7 @@ The following bld arguments are supported:
 
 ```
 
-You'll notice that the version is `2.3.0` and also that `upgrade` is one
+You'll notice that the version is `3.0.0` and also that `upgrade` is one
 of the available commands.
 
 > **NOTE**: you could have used the `bld version` command to directly
@@ -68,7 +87,7 @@ installed version of `bld` to perform the upgrade.
 
 ```console
 bld upgrade
-The wrapper was successfully upgraded to 2.3.0.
+The wrapper was successfully upgraded to 3.0.0.
 ```
 
 > **NOTE**: it can be confusing to spot the difference between `bld` and `./bld`,
@@ -87,7 +106,7 @@ You can now use the version command again with your project's bld:
 
 ```console
 ./bld version
-bld 2.3.0
+bld 3.0.0
 ```
 
 By using `git` you can also verify exactly which files were changed:

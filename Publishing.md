@@ -27,11 +27,10 @@ publishOperation()
 ```
 
 > **NOTE**: Sonatype has [sunset OSSRH](https://central.sonatype.org/pages/ossrh-eol/) and replaced it
-> with Central Publisher Portal.
-> 
-> In order to migrate from OSSRH to Central Publish Portal, you merely need to replace the repositories
-> `SONATYPE_RELEASES` with `CENTRAL_RELEASES`, and `SONATYPE_SNAPSHOTS` with `CENTRAL_SNAPSHOTS`. The rest
-> of your build sources can stay the same.
+> with Central Publisher Portal, and the OSSRH endpoints no longer exist. The repository constants that
+> pointed at them, `SONATYPE_RELEASES` and `SONATYPE_SNAPSHOTS`, have been removed from `bld`. If your
+> build file still references them, replace them with `CENTRAL_RELEASES` and `CENTRAL_SNAPSHOTS`. The
+> rest of your build sources can stay the same.
 > 
 > `bld` uses the [Portal OSSRH Staging API](https://central.sonatype.org/publish/publish-portal-ossrh-staging-api/)
 > with the repository `CENTRAL_RELEASES`. When publishing a release, `bld` will automatically
@@ -87,7 +86,7 @@ Finally, to publish your artifact, use the following command:
 
 ## Dependency management
 
-Since v2.4, the generated POM reflects the BOMs that your project declares in
+Since v3.0, the generated POM reflects the BOMs that your project declares in
 the `compile`, `runtime` and `provided` scopes. They are emitted in a
 `dependencyManagement` section as imports, and dependencies whose version is
 managed by a BOM stay version-less in the POM, consumers receive their

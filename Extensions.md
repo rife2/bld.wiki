@@ -35,7 +35,7 @@ bld.downloadExtensionJavadoc=false
 bld.extensions=com.uwyn.rife2:bld-antlr4:1.4.3
 bld.repositories=MAVEN_CENTRAL,RIFE2_RELEASES
 bld.downloadLocation=
-bld.version=2.3.0
+bld.version=3.0.0
 ```
 
 Let's go over the properties:
@@ -52,7 +52,7 @@ mainly used to test pre-release artifacts amongst all the RIFE2 projects.
 
 Any property starting with `bld.extension`, can contain a comma-seperated list
 of extensions in the common dependency description format
-`groupId:arfifactId:version`.
+`groupId:artifactId:version`.
 
 ### Extension repositories
 
@@ -62,8 +62,10 @@ repositories. You have three ways to specify a repository:
 * Use one of standard repositories are available as shortcuts (the full URLs
   can be found in the [source code](https://github.com/rife2/bld/blob/main/src/main/java/rife/bld/dependencies/Repository.java#L26)):
 `APACHE`, `GOOGLE`, `MAVEN_CENTRAL`, `MAVEN_LOCAL`, `RIFE2_RELEASES`, `RIFE2_SNAPSHOTS`,
-`CENTRAL_RELEASES`, `CENTRAL_SNAPSHOTS`, `SECURECHAIN_REBUILT`, `SECURECHAIN_VETTED`, `SONATYPE_RELEASES`,
-`SONATYPE_RELEASES_LEGACY`, `SONATYPE_SNAPSHOTS` and `SONATYPE_SNAPSHOTS_LEGACY`.
+`CENTRAL_RELEASES`, `CENTRAL_SNAPSHOTS`, `SECURECHAIN_REBUILT`, `SECURECHAIN_VETTED`,
+`GOOGLE_MAVEN_CENTRAL`, `GOOGLE_MAVEN_CENTRAL_EU` and `GOOGLE_MAVEN_CENTRAL_ASIA`.
+The last three are Google's mirrors of Maven Central, they're often faster and
+they hold the same artifacts.
 * Type in the complete location, for instance: `https://repo1.maven.org/maven2/`
 * Use a repository name that will be resolved through the
   [hierarchical properties](Sensitive-and-Common-Data.md)

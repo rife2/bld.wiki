@@ -54,10 +54,10 @@ For the purposes of following along, select an `app` project.
 If you downloaded `bld` as a jar from the releases page, then you should instead run
 
 ```console
-java -jar bld-2.3.0.jar create
+java -jar bld-3.0.0.jar create
 ```
 
-> **NOTE:** By the time you read this it is likely that the latest version is not `2.3.0`,
+> **NOTE:** By the time you read this it is likely that the latest version is not `3.0.0`,
 > so just substitute whatever the current name of the jar is.
 
 After this you will be prompted to enter a package name.
@@ -238,7 +238,8 @@ instead any `bld` command that you globally installed.
 Running `./bld` or `bld.bat` that will show you that are available to you.
 
 ```
-Welcome to bld 2.3.0.
+Welcome to bld 3.0.0.
+Java version 25.0.3 (Oracle Corporation).
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks.
@@ -458,7 +459,8 @@ Your new command should show up when you run `./bld`.
 ```
 
 ```                                      
-Welcome to bld 2.3.0.
+Welcome to bld 3.0.0.
+Java version 25.0.3 (Oracle Corporation).
 
 The bld CLI provides its features through a series of commands that
 perform specific tasks.
@@ -538,7 +540,7 @@ has further code samples as well as links to example projects.
 Maven has been around since 2004, Gradle since 2008.
 
 Take some time out of your day to try `bld`. It's new, it's different,
-and you might like it — a lot.
+and you might like it, a lot.
 
 ---
 

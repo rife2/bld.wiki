@@ -303,7 +303,7 @@ offline, you'll then have to use `bld` with the `--offline` argument.
 
 ## Parallel resolution and downloads
 
-Since v2.4, `bld` resolves transitive dependencies and transfers artifacts in
+Since v3.0, `bld` resolves transitive dependencies and transfers artifacts in
 parallel. Artifacts are downloaded with at most six simultaneous connections, and
 while the dependency tree is being walked during resolution, the POMs of
 dependencies that have already been discovered are speculatively retrieved in
@@ -321,6 +321,39 @@ bld.resolutionParallelism=4
 
 When `bld` is running in an interactive terminal, the progress of all the
 parallel downloads is displayed live while they are happening.
+
+## Local jars and directories
+
+Not every dependency comes from a repository. When you have jars sitting on
+disk, point at them directly:
+
+```java
+scope(compile)
+    .include(local("libs/some-tool.jar"))
+    .include(local("libs"));
+```
+
+A path to a jar file includes that jar, a path to a directory includes every
+jar in it. Paths are relative to your project directory, and absolute paths
+work too, which is convenient for jars that are shared between projects or
+that live outside your source tree.
+
+Local jars are used as they are. They're not resolved, so `bld` doesn't know
+anything about their own dependencies, and nothing transitive is pulled in
+for them.
+
+The same works for modules with `localModule`:
+
+```java
+scope(compile)
+    .include(localModule("mods/some-module.jar"));
+```
+
+> **NOTE:** you don't have to declare local jars at all. As described at the
+> top of this section, the jars in your `lib` directories are used directly,
+> so dropping one into `lib/compile` is enough to compile against it and
+> `lib/test` is enough to test with it. If you manage your libraries yourself
+> and stay within one project, you can skip dependencies altogether.
 
 ## Java modules
 
@@ -551,7 +584,7 @@ Test run finished after 137 ms
 Many projects publish a bill of materials (BOM), a POM whose dependency
 management section contains the versions of a collection of artifacts that are
 tested and released together. Vert.x, Spring, Jackson and JUnit are well-known
-examples. Since v2.4, `bld` can import BOMs with the `bom(…)` method.
+examples. Since v3.0, `bld` can import BOMs with the `bom(…)` method.
 
 Dependencies that are declared without a version take the version that the BOM
 manages, and transitive dependencies that match a BOM entry are pinned to the
