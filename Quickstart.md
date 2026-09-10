@@ -136,20 +136,22 @@ Once you've run the commands above, a folder should be generated which is struct
 │   └── test
 │       ├── apiguardian-api-1.1.2-sources.jar
 │       ├── apiguardian-api-1.1.2.jar
-│       ├── junit-jupiter-5.11.4-sources.jar
-│       ├── junit-jupiter-5.11.4.jar
-│       ├── junit-jupiter-api-5.11.4-sources.jar
-│       ├── junit-jupiter-api-5.11.4.jar
-│       ├── junit-jupiter-engine-5.11.4-sources.jar
-│       ├── junit-jupiter-engine-5.11.4.jar
-│       ├── junit-jupiter-params-5.11.4-sources.jar
-│       ├── junit-jupiter-params-5.11.4.jar
-│       ├── junit-platform-commons-1.11.4-sources.jar
-│       ├── junit-platform-commons-1.11.4.jar
-│       ├── junit-platform-console-standalone-1.11.4-sources.jar
-│       ├── junit-platform-console-standalone-1.11.4.jar
-│       ├── junit-platform-engine-1.11.4-sources.jar
-│       ├── junit-platform-engine-1.11.4.jar
+│       ├── jspecify-1.0.0-sources.jar
+│       ├── jspecify-1.0.0.jar
+│       ├── junit-jupiter-6.1.3-sources.jar
+│       ├── junit-jupiter-6.1.3.jar
+│       ├── junit-jupiter-api-6.1.3-sources.jar
+│       ├── junit-jupiter-api-6.1.3.jar
+│       ├── junit-jupiter-engine-6.1.3-sources.jar
+│       ├── junit-jupiter-engine-6.1.3.jar
+│       ├── junit-jupiter-params-6.1.3-sources.jar
+│       ├── junit-jupiter-params-6.1.3.jar
+│       ├── junit-platform-commons-6.1.3-sources.jar
+│       ├── junit-platform-commons-6.1.3.jar
+│       ├── junit-platform-console-standalone-6.1.3-sources.jar
+│       ├── junit-platform-console-standalone-6.1.3.jar
+│       ├── junit-platform-engine-6.1.3-sources.jar
+│       ├── junit-platform-engine-6.1.3.jar
 │       ├── modules
 │       ├── opentest4j-1.3.0-sources.jar
 │       └── opentest4j-1.3.0.jar
@@ -217,8 +219,8 @@ public class MyAppBuild extends Project {
         downloadSources = true;
         repositories = List.of(MAVEN_CENTRAL, RIFE2_RELEASES);
         scope(test)
-            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,11,4)))
-            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,11,4)));
+            .include(dependency("org.junit.jupiter", "junit-jupiter", version(6,1,3)))
+            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(6,1,3)));
     }
 
     public static void main(String[] args) {
@@ -227,7 +229,7 @@ public class MyAppBuild extends Project {
 }
 ```
 
-> **NOTE:** `bld` supports different ways to describe dependencies, dependency("org.junit.jupiter", "junit-jupiter", version(5,11,4)) can for instance also be written as dependency("org.junit.jupiter:junit-jupiter:5.11.4"). Which format you use, is a matter of personal taste.
+> **NOTE:** `bld` supports different ways to describe dependencies, dependency("org.junit.jupiter", "junit-jupiter", version(6,1,3)) can for instance also be written as dependency("org.junit.jupiter:junit-jupiter:6.1.3"). Which format you use, is a matter of personal taste.
 
 You can now open the project in your editor of choice. Out of the box, the needed configuration
 for `IntelliJ` and `VSCode` will be present.
@@ -336,8 +338,8 @@ public class MyAppBuild extends Project {
         scope(compile)
             .include(dependency("com.fasterxml.jackson.core", "jackson-databind", version(2,18,2)));
         scope(test)
-            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,11,4)))
-            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,11,4)));
+            .include(dependency("org.junit.jupiter", "junit-jupiter", version(6,1,3)))
+            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(6,1,3)));
     }
 
     public static void main(String[] args) {
@@ -439,8 +441,8 @@ public class MyAppBuild extends Project {
         scope(compile)
             .include(dependency("com.fasterxml.jackson.core", "jackson-databind", version(2,18,2)));
         scope(test)
-            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,11,4)))
-            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,11,4)));
+            .include(dependency("org.junit.jupiter", "junit-jupiter", version(6,1,3)))
+            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(6,1,3)));
     }
 
     public static void main(String[] args) {

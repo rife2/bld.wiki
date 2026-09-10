@@ -368,11 +368,11 @@ available, for example:
 ```
 The following dependency updates were found.
 compile:
-    com.uwyn.rife2:rife2:1.9.1
+    com.uwyn.rife2:rife2:1.10.0
 standalone:
-    org.eclipse.jetty.ee10:jetty-ee10:12.0.16
-    org.eclipse.jetty.ee10:jetty-ee10-servlet:12.0.16
-    org.slf4j:slf4j-simple:2.0.16
+    org.eclipse.jetty.ee10:jetty-ee10:12.1.13
+    org.eclipse.jetty.ee10:jetty-ee10-servlet:12.1.13
+    org.slf4j:slf4j-simple:2.0.19
 ```
 
 If you want to change your dependencies to newer versions, manually update
