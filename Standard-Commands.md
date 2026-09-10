@@ -42,9 +42,11 @@ The following commands are supported:
 The following bld arguments are supported:
 
   --offline         Works without Internet (only as first argument)
+  --use-stderr      Sends the build output to standard error
   -?, -h, --help    Shows the help
   -D<name>=<value>  Sets a JVM system property
   -s, --stacktrace  Prints out the stacktrace for exceptions
+  -v, --verbose     Prints out detailed information about the operations
 ```
 
 > **NOTE:** As your project's build logic evolves, it's entirely possible that
