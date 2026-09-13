@@ -4,7 +4,7 @@ It's not required to install `bld` because it can be launched by executing the
 bld jar as such:
 
 ```console
-java -jar bld-3.0.0.jar
+java -jar bld-3.0.1.jar
 ```
 
 > **NOTE:** if you want to manually obtain `bld` without using any manager tool,
@@ -29,7 +29,7 @@ If you're using [JBang](https://www.jbang.dev), this can even be done without
 manually downloading the jar, for instance:
 
 ```console
-jbang com.uwyn.rife2:bld:3.0.0
+jbang com.uwyn.rife2:bld:3.0.1
 ```
 
 ### SDKMAN!
@@ -51,13 +51,13 @@ brew install rife2/tools/bld
 
 ### Zip Archive
 
-You can also download the `bld-3.0.0.zip` archive from the
+You can also download the `bld-3.0.1.zip` archive from the
 [latest release](https://github.com/rife2/bld/releases/latest) and
 change your environment so that the `bin` directory is added to your `PATH`.
 
 ### Running `bld`
 
-Typing `java -jar bld-3.0.0.jar` or `bld` is interchangeable, they
+Typing `java -jar bld-3.0.1.jar` or `bld` is interchangeable, they
 take the same arguments.
 
 These instructions will focus on `bld` for convenience.
@@ -81,11 +81,14 @@ You'll see the welcome message with a list of commands that are supported, for
 instance:
 
 ```
-Welcome to bld 3.0.0.
+Welcome to bld 3.0.1.
 Java version 25.0.3 (Oracle Corporation).
 
 The bld CLI provides its features through a series of commands that
-perform specific tasks.
+perform specific tasks. The help command provides more information about
+the other commands.
+
+Usage: help [command] [--json]
 
 The following commands are supported:
 
@@ -97,6 +100,10 @@ The following commands are supported:
   help          Provides help about any of the other commands
   upgrade       Upgrades the bld wrapper to the latest version
   version       Outputs the version of the build system
+
+The following help arguments are supported:
+
+  --json            Outputs help in JSON format
 
 The following bld arguments are supported:
 

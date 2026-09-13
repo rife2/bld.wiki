@@ -41,7 +41,7 @@ public class MyAppBuild extends WebProject {
         // ...
         repositories = List.of(MAVEN_CENTRAL, RIFE2_RELEASES);
         scope(compile)
-            .include(dependency("com.uwyn.rife2", "rife2", version(1,10,0)));
+            .include(dependency("com.uwyn.rife2", "rife2", version(1,10,1)));
         scope(test)
             .include(dependency("org.jsoup", "jsoup", version(1,23,2)))
             .include(dependency("org.junit.jupiter", "junit-jupiter", version(6,1,3)))
@@ -66,7 +66,7 @@ if you're copy-pasting dependencies from Maven central by using the Gradle (shor
 ```java
         // ...
         scope(compile)
-            .include(dependency("com.uwyn.rife2:rife2:1.10.0"));
+            .include(dependency("com.uwyn.rife2:rife2:1.10.1"));
         scope(test)
             .include(dependency("org.jsoup:jsoup:1.23.2"))
             .include(dependency("org.junit.jupiter:junit-jupiter:6.1.3"))
@@ -115,7 +115,7 @@ Downloading: …/maven2/org/eclipse/jetty/jetty-util/12.1.11/jetty-util-12.1.11.
 Downloading: …/maven2/org/junit/jupiter/junit-jupiter-api/6.1.3/junit-jupiter-api-6.1.3.jar ... done
 Downloading: …/maven2/org/junit/jupiter/junit-jupiter-params/6.1.3/junit-jupiter-params-6.1.3.jar ... done
 Downloading: …/maven2/org/jsoup/jsoup/1.23.2/jsoup-1.23.2.jar ... done
-Downloading: …/maven2/com/uwyn/rife2/rife2/1.10.0/rife2-1.10.0.jar ... done
+Downloading: …/maven2/com/uwyn/rife2/rife2/1.10.1/rife2-1.10.1.jar ... done
 Downloading: …/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar ... done
 Downloading: …/maven2/org/junit/jupiter/junit-jupiter-engine/6.1.3/junit-jupiter-engine-6.1.3.jar ... done
 Downloading: …/maven2/org/junit/platform/junit-platform-commons/6.1.3/junit-platform-commons-6.1.3.jar ... done
@@ -135,7 +135,7 @@ lib
 ├── bld
 ├── compile
 │   ├── modules
-│   └── rife2-1.10.0.jar
+│   └── rife2-1.10.1.jar
 ├── provided
 │   └── modules
 ├── runtime
@@ -217,7 +217,7 @@ Now it's time to run the `download` command again:
 ./bld download
 ```
 ```
-Downloading: …/com/uwyn/rife2/rife2/1.10.0/rife2-1.10.0.jar ... exists
+Downloading: …/com/uwyn/rife2/rife2/1.10.1/rife2-1.10.1.jar ... exists
 Downloading: …/org/eclipse/jetty/ee10/jetty-ee10/12.1.13/jetty-ee10-12.1.13.jar ... not found
 Downloading: …/org/eclipse/jetty/ee10/jetty-ee10-servlet/12.1.13/jetty-ee10-servlet-12.1.13.jar ... done
 Downloading: …/jakarta/servlet/jakarta.servlet-api/6.0.0/jakarta.servlet-api-6.0.0.jar ... exists
@@ -379,7 +379,7 @@ For example:
 ```java
     // ...
     scope(compile)
-        .include(module("com.uwyn.rife2", "rife2", version(1,10,0)));
+        .include(module("com.uwyn.rife2", "rife2", version(1,10,1)));
     scope(test)
         .include(dependency("org.jsoup", "jsoup", version(1,23,2)))
         .include(dependency("org.junit.jupiter", "junit-jupiter", version(6,1,3)))
@@ -402,7 +402,7 @@ lib
 │   └── bld.cache
 ├── compile
 │   └── modules
-│       └── rife2-1.10.0.jar
+│       └── rife2-1.10.1.jar
 ├── provided
 │   └── modules
 ├── runtime
@@ -517,7 +517,7 @@ Allows you to quickly check if your project compiles with different dependency v
 and if the tests still pass, without having to make a change to the project file itself.
 
 ```
-Downloading: …/com/uwyn/rife2/rife2/1.10.0/rife2-1.10.0.jar ... exists
+Downloading: …/com/uwyn/rife2/rife2/1.10.1/rife2-1.10.1.jar ... exists
 Downloading: …/org/eclipse/jetty/ee10/jetty-ee10/12.1.13/jetty-ee10-12.1.13.jar ... not found
 Downloading: …/org/eclipse/jetty/ee10/jetty-ee10-servlet/12.1.13/jetty-ee10-servlet-12.1.13.jar ... exists
 Downloading: …/jakarta/servlet/jakarta.servlet-api/6.0.0/jakarta.servlet-api-6.0.0.jar ... exists

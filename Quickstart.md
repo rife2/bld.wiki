@@ -54,10 +54,10 @@ For the purposes of following along, select an `app` project.
 If you downloaded `bld` as a jar from the releases page, then you should instead run
 
 ```console
-java -jar bld-3.0.0.jar create
+java -jar bld-3.0.1.jar create
 ```
 
-> **NOTE:** By the time you read this it is likely that the latest version is not `3.0.0`,
+> **NOTE:** By the time you read this it is likely that the latest version is not `3.0.1`,
 > so just substitute whatever the current name of the jar is.
 
 After this you will be prompted to enter a package name.
@@ -240,11 +240,14 @@ instead any `bld` command that you globally installed.
 Running `./bld` or `bld.bat` that will show you that are available to you.
 
 ```
-Welcome to bld 3.0.0.
+Welcome to bld 3.0.1.
 Java version 25.0.3 (Oracle Corporation).
 
 The bld CLI provides its features through a series of commands that
-perform specific tasks.
+perform specific tasks. The help command provides more information about
+the other commands.
+
+Usage: help [command] [--json]
 
 The following commands are supported:
 
@@ -253,10 +256,12 @@ The following commands are supported:
   dependency-tree  Outputs the dependency tree of the project
   download         Downloads all dependencies of the project
   help             Provides help about any of the other commands
+  instrument       Instruments compiled classes ahead of time, as an alternative to the java agent
   jar              Creates a jar archive for the project
   jar-javadoc      Creates a javadoc jar archive for the project
   jar-sources      Creates a sources jar archive for the project
   javadoc          Generates javadoc for the project
+  mcp              Starts an MCP server that exposes the build commands
   precompile       Pre-compiles RIFE2 templates to class files
   publish          Publishes the artifacts of your project
   publish-local    Publishes to the local maven repository
@@ -266,6 +271,10 @@ The following commands are supported:
   uberjar          Creates an UberJar archive for the project
   updates          Checks for updates of the project dependencies
   version          Outputs the version of the build system
+
+The following help arguments are supported:
+
+  --json            Outputs help in JSON format
 
 The following bld arguments are supported:
 
@@ -464,11 +473,14 @@ Your new command should show up when you run `./bld`.
 ```
 
 ```                                      
-Welcome to bld 3.0.0.
+Welcome to bld 3.0.1.
 Java version 25.0.3 (Oracle Corporation).
 
 The bld CLI provides its features through a series of commands that
-perform specific tasks.
+perform specific tasks. The help command provides more information about
+the other commands.
+
+Usage: help [command] [--json]
 
 The following commands are supported:
 

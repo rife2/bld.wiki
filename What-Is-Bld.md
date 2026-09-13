@@ -29,7 +29,7 @@ public class MyAppBuild extends WebProject {
         downloadSources = true;
         repositories = List.of(MAVEN_CENTRAL, RIFE2_RELEASES);
         scope(compile)
-            .include(dependency("com.uwyn.rife2", "rife2", version(1,10,0)));
+            .include(dependency("com.uwyn.rife2", "rife2", version(1,10,1)));
         scope(test)
             .include(dependency("org.jsoup", "jsoup", version(1,23,2)))
             .include(dependency("org.junit.jupiter", "junit-jupiter", version(6,1,3)))
@@ -50,8 +50,8 @@ public class MyAppBuild extends WebProject {
 ```
 
 > **NOTE:** `bld` supports different ways to describe dependencies,
-> `dependency("com.uwyn.rife2", "rife2", version(1,10,0))` can for instance also
-> be written as `dependency("com.uwyn.rife2:rife2:1.10.0")`. Which format you use,
+> `dependency("com.uwyn.rife2", "rife2", version(1,10,1))` can for instance also
+> be written as `dependency("com.uwyn.rife2:rife2:1.10.1")`. Which format you use,
 > is a matter of personal taste.
 
 ## Where does `bld` fit?

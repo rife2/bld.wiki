@@ -11,11 +11,14 @@ You'll see a similar output as you saw in the
 that your project supports are listed:
 
 ```
-Welcome to bld 3.0.0.
+Welcome to bld 3.0.1.
 Java version 25.0.3 (Oracle Corporation).
 
 The bld CLI provides its features through a series of commands that
-perform specific tasks.
+perform specific tasks. The help command provides more information about
+the other commands.
+
+Usage: help [command] [--json]
 
 The following commands are supported:
 
@@ -24,10 +27,12 @@ The following commands are supported:
   dependency-tree  Outputs the dependency tree of the project
   download         Downloads all dependencies of the project
   help             Provides help about any of the other commands
+  instrument       Instruments compiled classes ahead of time, as an alternative to the java agent
   jar              Creates a jar archive for the project
   jar-javadoc      Creates a javadoc jar archive for the project
   jar-sources      Creates a sources jar archive for the project
   javadoc          Generates javadoc for the project
+  mcp              Starts an MCP server that exposes the build commands
   precompile       Pre-compiles RIFE2 templates to class files
   publish          Publishes the artifacts of your web project
   publish-local    Publishes to the local maven repository
@@ -38,6 +43,10 @@ The following commands are supported:
   updates          Checks for updates of the project dependencies
   version          Outputs the version of the build system
   war              Creates a war archive for the project
+
+The following help arguments are supported:
+
+  --json            Outputs help in JSON format
 
 The following bld arguments are supported:
 
@@ -122,7 +131,7 @@ other commands, for instance:
 
 ```console
 ./bld help test
-Welcome to bld 3.0.0.
+Welcome to bld 3.0.1.
 Java version 25.0.3 (Oracle Corporation).
 
 Tests the project with JUnit.
@@ -321,7 +330,7 @@ javadocs provide information on how to change your build, and typing
 
 ```console
 ./bld help test
-Welcome to bld 3.0.0.
+Welcome to bld 3.0.1.
 Java version 25.0.3 (Oracle Corporation).
 
 Tests the project with JUnit.
@@ -369,7 +378,7 @@ available, for example:
 ```
 The following dependency updates were found.
 compile:
-    com.uwyn.rife2:rife2:1.10.0
+    com.uwyn.rife2:rife2:1.10.1
 standalone:
     org.eclipse.jetty.ee10:jetty-ee10:12.1.13
     org.eclipse.jetty.ee10:jetty-ee10-servlet:12.1.13

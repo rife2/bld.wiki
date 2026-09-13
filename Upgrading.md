@@ -37,11 +37,14 @@ You'll see the welcome message with a list of commands that are supported, for
 instance:
 
 ```
-Welcome to bld 3.0.0.
+Welcome to bld 3.0.1.
 Java version 25.0.3 (Oracle Corporation).
 
 The bld CLI provides its features through a series of commands that
-perform specific tasks.
+perform specific tasks. The help command provides more information about
+the other commands.
+
+Usage: help [command] [--json]
 
 The following commands are supported:
 
@@ -53,6 +56,10 @@ The following commands are supported:
   help          Provides help about any of the other commands
   upgrade       Upgrades the bld wrapper to the latest version
   version       Outputs the version of the build system
+
+The following help arguments are supported:
+
+  --json            Outputs help in JSON format
 
 The following bld arguments are supported:
 
@@ -66,7 +73,7 @@ The following bld arguments are supported:
 
 ```
 
-You'll notice that the version is `3.0.0` and also that `upgrade` is one
+You'll notice that the version is `3.0.1` and also that `upgrade` is one
 of the available commands.
 
 > **NOTE**: you could have used the `bld version` command to directly
@@ -91,7 +98,7 @@ installed version of `bld` to perform the upgrade.
 
 ```console
 bld upgrade
-The wrapper was successfully upgraded to 3.0.0.
+The wrapper was successfully upgraded to 3.0.1.
 ```
 
 > **NOTE**: it can be confusing to spot the difference between `bld` and `./bld`,
@@ -110,7 +117,7 @@ You can now use the version command again with your project's bld:
 
 ```console
 ./bld version
-bld 3.0.0
+bld 3.0.1
 ```
 
 By using `git` you can also verify exactly which files were changed:
