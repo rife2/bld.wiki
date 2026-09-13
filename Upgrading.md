@@ -41,10 +41,7 @@ Welcome to bld 3.0.1.
 Java version 25.0.3 (Oracle Corporation).
 
 The bld CLI provides its features through a series of commands that
-perform specific tasks. The help command provides more information about
-the other commands.
-
-Usage: help [command] [--json]
+perform specific tasks.
 
 The following commands are supported:
 
@@ -56,10 +53,6 @@ The following commands are supported:
   help          Provides help about any of the other commands
   upgrade       Upgrades the bld wrapper to the latest version
   version       Outputs the version of the build system
-
-The following help arguments are supported:
-
-  --json            Outputs help in JSON format
 
 The following bld arguments are supported:
 

@@ -100,30 +100,31 @@ the dependencies for your project:
 ./bld download
 ```
 ```
-Downloading: …/maven2/org/eclipse/jetty/jetty-security/12.1.11/jetty-security-12.1.11.jar ... done
+Analyzing dependencies...
 Downloading: …/maven2/org/eclipse/jetty/ee10/jetty-ee10/12.1.11/jetty-ee10-12.1.11.jar ... not found
+Downloading: …/maven2/jakarta/servlet/jakarta.servlet-api/6.0.0/jakarta.servlet-api-6.0.0.jar ... done
+Downloading: …/maven2/org/eclipse/jetty/jetty-security/12.1.11/jetty-security-12.1.11.jar ... done
+Downloading: …/maven2/org/eclipse/jetty/ee10/jetty-ee10-servlet/12.1.11/jetty-ee10-servlet-12.1.11.jar ... done
 Downloading: …/maven2/org/eclipse/jetty/jetty-server/12.1.11/jetty-server-12.1.11.jar ... done
 Downloading: …/maven2/org/eclipse/jetty/jetty-session/12.1.11/jetty-session-12.1.11.jar ... done
-Downloading: …/maven2/jakarta/servlet/jakarta.servlet-api/6.0.0/jakarta.servlet-api-6.0.0.jar ... done
 Downloading: …/maven2/org/eclipse/jetty/jetty-http/12.1.11/jetty-http-12.1.11.jar ... done
-Downloading: …/maven2/org/eclipse/jetty/ee10/jetty-ee10-servlet/12.1.11/jetty-ee10-servlet-12.1.11.jar ... done
 Downloading: …/maven2/org/eclipse/jetty/jetty-io/12.1.11/jetty-io-12.1.11.jar ... done
-Downloading: https://repo.rife2.com/releases/org/eclipse/jetty/ee10/jetty-ee10/12.1.11/jetty-ee10-12.1.11.jar ... not found
 Downloading: …/maven2/org/slf4j/slf4j-simple/2.0.18/slf4j-simple-2.0.18.jar ... done
-Downloading: …/maven2/org/slf4j/slf4j-api/2.0.18/slf4j-api-2.0.18.jar ... done
 Downloading: …/maven2/org/eclipse/jetty/jetty-util/12.1.11/jetty-util-12.1.11.jar ... done
-Downloading: …/maven2/org/junit/jupiter/junit-jupiter-api/6.1.3/junit-jupiter-api-6.1.3.jar ... done
-Downloading: …/maven2/org/junit/jupiter/junit-jupiter-params/6.1.3/junit-jupiter-params-6.1.3.jar ... done
-Downloading: …/maven2/org/jsoup/jsoup/1.23.2/jsoup-1.23.2.jar ... done
-Downloading: …/maven2/com/uwyn/rife2/rife2/1.10.1/rife2-1.10.1.jar ... done
-Downloading: …/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar ... done
-Downloading: …/maven2/org/junit/jupiter/junit-jupiter-engine/6.1.3/junit-jupiter-engine-6.1.3.jar ... done
-Downloading: …/maven2/org/junit/platform/junit-platform-commons/6.1.3/junit-platform-commons-6.1.3.jar ... done
-Downloading: …/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar ... done
-Downloading: …/maven2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar ... done
-Downloading: …/maven2/org/junit/platform/junit-platform-engine/6.1.3/junit-platform-engine-6.1.3.jar ... done
+Downloading: https://repo.rife2.com/releases/org/eclipse/jetty/ee10/jetty-ee10/12.1.11/jetty-ee10-12.1.11.jar ... not found
+Downloading: …/maven2/org/slf4j/slf4j-api/2.0.18/slf4j-api-2.0.18.jar ... done
 Downloading: …/maven2/org/junit/jupiter/junit-jupiter/6.1.3/junit-jupiter-6.1.3.jar ... done
+Downloading: …/maven2/org/jsoup/jsoup/1.23.2/jsoup-1.23.2.jar ... done
+Downloading: …/maven2/org/junit/jupiter/junit-jupiter-api/6.1.3/junit-jupiter-api-6.1.3.jar ... done
+Downloading: …/maven2/com/uwyn/rife2/rife2/1.10.1/rife2-1.10.1.jar ... done
+Downloading: …/maven2/org/junit/jupiter/junit-jupiter-engine/6.1.3/junit-jupiter-engine-6.1.3.jar ... done
+Downloading: …/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar ... done
+Downloading: …/maven2/org/junit/platform/junit-platform-commons/6.1.3/junit-platform-commons-6.1.3.jar ... done
+Downloading: …/maven2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar ... done
+Downloading: …/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar ... done
+Downloading: …/maven2/org/junit/platform/junit-platform-engine/6.1.3/junit-platform-engine-6.1.3.jar ... done
 Downloading: …/maven2/org/junit/platform/junit-platform-console-standalone/6.1.3/junit-platform-console-standalone-6.1.3.jar ... done
+Downloading: …/maven2/org/junit/jupiter/junit-jupiter-params/6.1.3/junit-jupiter-params-6.1.3.jar ... done
 Downloading finished successfully.
 ```
 
@@ -217,28 +218,31 @@ Now it's time to run the `download` command again:
 ./bld download
 ```
 ```
-Downloading: …/com/uwyn/rife2/rife2/1.10.1/rife2-1.10.1.jar ... exists
+Analyzing dependencies...
 Downloading: …/org/eclipse/jetty/ee10/jetty-ee10/12.1.13/jetty-ee10-12.1.13.jar ... not found
-Downloading: …/org/eclipse/jetty/ee10/jetty-ee10-servlet/12.1.13/jetty-ee10-servlet-12.1.13.jar ... done
-Downloading: …/jakarta/servlet/jakarta.servlet-api/6.0.0/jakarta.servlet-api-6.0.0.jar ... exists
 Downloading: …/org/eclipse/jetty/jetty-security/12.1.13/jetty-security-12.1.13.jar ... done
 Downloading: …/org/eclipse/jetty/jetty-server/12.1.13/jetty-server-12.1.13.jar ... done
+Downloading: …/org/eclipse/jetty/ee10/jetty-ee10-servlet/12.1.13/jetty-ee10-servlet-12.1.13.jar ... done
 Downloading: …/org/eclipse/jetty/jetty-session/12.1.13/jetty-session-12.1.13.jar ... done
-Downloading: …/org/slf4j/slf4j-api/2.0.18/slf4j-api-2.0.18.jar ... exists
+Downloading: …/com/uwyn/rife2/rife2/1.10.1/rife2-1.10.1.jar ... exists
 Downloading: …/org/eclipse/jetty/jetty-http/12.1.13/jetty-http-12.1.13.jar ... done
+Downloading: …/jakarta/servlet/jakarta.servlet-api/6.0.0/jakarta.servlet-api-6.0.0.jar ... exists
 Downloading: …/org/eclipse/jetty/jetty-io/12.1.13/jetty-io-12.1.13.jar ... done
-Downloading: …/org/eclipse/jetty/jetty-util/12.1.13/jetty-util-12.1.13.jar ... done
 Downloading: …/org/slf4j/slf4j-simple/2.0.18/slf4j-simple-2.0.18.jar ... exists
+Downloading: …/org/slf4j/slf4j-api/2.0.18/slf4j-api-2.0.18.jar ... exists
 Downloading: …/org/jsoup/jsoup/1.23.2/jsoup-1.23.2.jar ... exists
 Downloading: …/org/junit/jupiter/junit-jupiter/6.1.3/junit-jupiter-6.1.3.jar ... exists
+Downloading: …/org/eclipse/jetty/jetty-util/12.1.13/jetty-util-12.1.13.jar ... done
 Downloading: …/org/junit/jupiter/junit-jupiter-api/6.1.3/junit-jupiter-api-6.1.3.jar ... exists
 Downloading: …/org/junit/jupiter/junit-jupiter-params/6.1.3/junit-jupiter-params-6.1.3.jar ... exists
 Downloading: …/org/junit/jupiter/junit-jupiter-engine/6.1.3/junit-jupiter-engine-6.1.3.jar ... exists
-Downloading: …/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar ... exists
 Downloading: …/org/junit/platform/junit-platform-commons/6.1.3/junit-platform-commons-6.1.3.jar ... exists
+Downloading: …/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar ... exists
+Downloading: …/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar ... exists
 Downloading: …/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar ... exists
 Downloading: …/org/junit/platform/junit-platform-engine/6.1.3/junit-platform-engine-6.1.3.jar ... exists
 Downloading: …/org/junit/platform/junit-platform-console-standalone/6.1.3/junit-platform-console-standalone-6.1.3.jar ... exists
+Downloading: https://repo.rife2.com/releases/org/eclipse/jetty/ee10/jetty-ee10/12.1.13/jetty-ee10-12.1.13.jar ... not found
 Downloading finished successfully.
 ```
 
@@ -423,6 +427,7 @@ lib
     ├── modules
     ├── apiguardian-api-1.1.2.jar
     ├── jsoup-1.23.2.jar
+    ├── jspecify-1.0.0.jar
     ├── junit-jupiter-6.1.3.jar
     ├── junit-jupiter-api-6.1.3.jar
     ├── junit-jupiter-engine-6.1.3.jar
@@ -517,30 +522,34 @@ Allows you to quickly check if your project compiles with different dependency v
 and if the tests still pass, without having to make a change to the project file itself.
 
 ```
-Downloading: …/com/uwyn/rife2/rife2/1.10.1/rife2-1.10.1.jar ... exists
+Analyzing dependencies...
 Downloading: …/org/eclipse/jetty/ee10/jetty-ee10/12.1.13/jetty-ee10-12.1.13.jar ... not found
-Downloading: …/org/eclipse/jetty/ee10/jetty-ee10-servlet/12.1.13/jetty-ee10-servlet-12.1.13.jar ... exists
-Downloading: …/jakarta/servlet/jakarta.servlet-api/6.0.0/jakarta.servlet-api-6.0.0.jar ... exists
 Downloading: …/org/eclipse/jetty/jetty-security/12.1.13/jetty-security-12.1.13.jar ... exists
 Downloading: …/org/eclipse/jetty/jetty-server/12.1.13/jetty-server-12.1.13.jar ... exists
+Downloading: …/com/uwyn/rife2/rife2/1.10.1/rife2-1.10.1.jar ... exists
+Downloading: …/jakarta/servlet/jakarta.servlet-api/6.0.0/jakarta.servlet-api-6.0.0.jar ... exists
 Downloading: …/org/eclipse/jetty/jetty-session/12.1.13/jetty-session-12.1.13.jar ... exists
-Downloading: …/org/slf4j/slf4j-api/2.0.18/slf4j-api-2.0.18.jar ... exists
 Downloading: …/org/eclipse/jetty/jetty-http/12.1.13/jetty-http-12.1.13.jar ... exists
+Downloading: …/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar ... done
+Downloading: …/org/eclipse/jetty/ee10/jetty-ee10-servlet/12.1.13/jetty-ee10-servlet-12.1.13.jar ... exists
 Downloading: …/org/eclipse/jetty/jetty-io/12.1.13/jetty-io-12.1.13.jar ... exists
 Downloading: …/org/eclipse/jetty/jetty-util/12.1.13/jetty-util-12.1.13.jar ... exists
-Downloading: …/org/slf4j/slf4j-simple/2.0.15/slf4j-simple-2.0.15.jar ... done
-Downloading: …/org/jsoup/jsoup/1.18.2/jsoup-1.18.2.jar ... done
 Downloading: …/org/junit/jupiter/junit-jupiter/6.1.3/junit-jupiter-6.1.3.jar ... exists
-Downloading: …/org/junit/jupiter/junit-jupiter-api/6.1.3/junit-jupiter-api-6.1.3.jar ... exists
+Downloading: https://repo.rife2.com/releases/org/eclipse/jetty/ee10/jetty-ee10/12.1.13/jetty-ee10-12.1.13.jar ... not found
+Downloading: …/org/slf4j/slf4j-simple/2.0.15/slf4j-simple-2.0.15.jar ... done
 Downloading: …/org/junit/jupiter/junit-jupiter-params/6.1.3/junit-jupiter-params-6.1.3.jar ... exists
+Downloading: …/org/junit/jupiter/junit-jupiter-api/6.1.3/junit-jupiter-api-6.1.3.jar ... exists
 Downloading: …/org/junit/jupiter/junit-jupiter-engine/6.1.3/junit-jupiter-engine-6.1.3.jar ... exists
-Downloading: …/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar ... exists
 Downloading: …/org/junit/platform/junit-platform-commons/6.1.3/junit-platform-commons-6.1.3.jar ... exists
+Downloading: …/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar ... exists
 Downloading: …/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar ... exists
+Downloading: …/org/jsoup/jsoup/1.18.2/jsoup-1.18.2.jar ... done
 Downloading: …/org/junit/platform/junit-platform-engine/6.1.3/junit-platform-engine-6.1.3.jar ... exists
 Downloading: …/org/junit/platform/junit-platform-console-standalone/6.1.3/junit-platform-console-standalone-6.1.3.jar ... exists
+Downloading: …/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar ... exists
 Downloading finished successfully.
 Deleting from modules:
+    slf4j-api-2.0.18.jar
     slf4j-simple-2.0.18.jar
 Deleting from test:
     jsoup-1.23.2.jar
@@ -555,20 +564,20 @@ Test plan execution started. Number of static tests: 2
 │  │  │   uniqueId: [engine:junit-jupiter]/[class:com.example.MyAppTest]/[method:verifyHello()]
 │  │  │     parent: [engine:junit-jupiter]/[class:com.example.MyAppTest]
 │  │  │     source: MethodSource [className = 'com.example.MyAppTest', methodName = 'verifyHello', methodParameterTypes = '']
-│  │  │   duration: 99 ms
+│  │  │   duration: 103 ms
 │  │  │     status: ✔ SUCCESSFUL
 │  │  ├─ verifyRoot()
 │  │  │       tags: []
 │  │  │   uniqueId: [engine:junit-jupiter]/[class:com.example.MyAppTest]/[method:verifyRoot()]
 │  │  │     parent: [engine:junit-jupiter]/[class:com.example.MyAppTest]
 │  │  │     source: MethodSource [className = 'com.example.MyAppTest', methodName = 'verifyRoot', methodParameterTypes = '']
-│  │  │   duration: 2 ms
+│  │  │   duration: 4 ms
 │  │  │     status: ✔ SUCCESSFUL
-│  └─ MyAppTest finished after 110 ms.
-└─ JUnit Jupiter finished after 119 ms.
+│  └─ MyAppTest finished after 115 ms.
+└─ JUnit Jupiter finished after 122 ms.
 Test plan execution finished. Number of all tests: 2
 
-Test run finished after 137 ms
+Test run finished after 148 ms
 [         2 containers found      ]
 [         0 containers skipped    ]
 [         2 containers started    ]
