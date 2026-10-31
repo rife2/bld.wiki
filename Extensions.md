@@ -103,6 +103,7 @@ Our current `official` extensions are:
 * [`bld` Archive extension](https://github.com/rife2/bld-archive)
 * [`bld` Checkstyle extension](https://github.com/rife2/bld-checkstyle)
 * [`bld` Command Line Execution extension](https://github.com/rife2/bld-exec)
+* [`bld` Error Prone extension](https://github.com/rife2/bld-errorprone)
 * [`bld` Generated Version extension](https://github.com/rife2/bld-generated-version)
 * [`bld` JaCoCo Report extension](https://github.com/rife2/bld-jacoco-report)
 * [`bld` JBang extension](https://github.com/rife2/bld-jbang)
