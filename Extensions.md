@@ -120,7 +120,7 @@ Our current `official` extensions are:
 * [`bld` Tests Badge extension](https://github.com/rife2/bld-tests-badge)
 
 > **NOTE:** We've also bunded a collection of [tools](https://github.com/rife2/bld-extensions-tools)
-and [testing helpers](https://github.com/rife2/bld-extensions-testing-helpers)
+and [testing helpers](https://github.com/rife2/bld-testing-helpers)
 > which may be useful when developing new extensions.
 ---
 
