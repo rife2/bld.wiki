@@ -52,7 +52,7 @@ bld.repositories=MAVEN_CENTRAL,RIFE2_RELEASES
 to:
 
 ```properties
-bld.extensions=com.uwyn.rife2:bld-kotlin:2.0.0
+bld.extensions=com.uwyn.rife2:bld-kotlin:1.4.0
 bld.repositories=MAVEN_CENTRAL,RIFE2_RELEASES,RIFE2_SNAPSHOTS
 ```
 
@@ -94,7 +94,7 @@ Include the standard repositories and Kotlin standard library dependency within 
 ```java
 repositories = List.of(MAVEN_CENTRAL, RIFE2_RELEASES);
 
-final var kotlin = version(2, 2, 0);
+final var kotlin = version(2, 5, 0);
 scope(compile).include(dependency("org.jetbrains.kotlin", "kotlin-stdlib", kotlin));
 ```
 
@@ -143,11 +143,12 @@ testOperation().mainClass("com.example.MyKotlinExampleTest");
 and add the JUnit test dependencies:
 
 ```java
+final var junit = version(6, 1, 3);
 scope(test)
     .include(dependency("org.jetbrains.kotlin", "kotlin-test-junit5", kotlin))
-    .include(dependency("org.junit.jupiter", "junit-jupiter", version(5, 13, 2)))
-    .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1, 13, 2)))
-    .include(dependency("org.junit.platform", "junit-platform-launcher", version(1, 13, 2)));
+    .include(dependency("org.junit.jupiter", "junit-jupiter", junit))
+    .include(dependency("org.junit.platform", "junit-platform-console-standalone", junit))
+    .include(dependency("org.junit.platform", "junit-platform-launcher", junit));
 ```
 
 ---
