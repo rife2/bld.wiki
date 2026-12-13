@@ -315,13 +315,14 @@ offline, you'll then have to use `bld` with the `--offline` argument.
 ## Parallel resolution and downloads
 
 Since v3.0, `bld` resolves transitive dependencies and transfers artifacts in
-parallel. Artifacts are downloaded with at most six simultaneous connections, and
-while the dependency tree is being walked during resolution, the POMs of
-dependencies that have already been discovered are speculatively retrieved in
-parallel. The result is guaranteed to be identical to a sequential resolution.
+parallel, with at most six simultaneous connections for the artifacts. While
+the dependency tree is walked, the POMs of the dependencies that have already
+been found are retrieved in parallel too. The result is the same as a
+sequential resolution.
 
-Two properties are available anywhere in the property hierarchy to tune this,
-for instance when a repository can't handle multiple simultaneous connections:
+Two properties, anywhere in the property hierarchy, change how much runs in
+parallel, for instance when a repository can't handle multiple simultaneous
+connections:
 
 ```properties
 # the number of parallel artifact transfers, 1 makes them sequential, defaults to 6
@@ -330,8 +331,8 @@ bld.transferParallelism=4
 bld.resolutionParallelism=4
 ```
 
-When `bld` is running in an interactive terminal, the progress of all the
-parallel downloads is displayed live while they are happening.
+In an interactive terminal, the progress of the parallel downloads is shown
+while they happen.
 
 ## Local jars and directories
 
@@ -346,12 +347,9 @@ scope(compile)
 
 A path to a jar file includes that jar, a path to a directory includes every
 jar in it. Paths are relative to your project directory, and absolute paths
-work too, which is convenient for jars that are shared between projects or
-that live outside your source tree.
-
-Local jars are used as they are. They're not resolved, so `bld` doesn't know
-anything about their own dependencies, and nothing transitive is pulled in
-for them.
+work too, for jars that are shared between projects or that sit outside your
+source tree. A local jar is used as it is, `bld` doesn't resolve it, so nothing it
+depends on is pulled in.
 
 The same works for modules with `localModule`:
 
@@ -360,11 +358,9 @@ scope(compile)
     .include(localModule("mods/some-module.jar"));
 ```
 
-> **NOTE:** you don't have to declare local jars at all. As described at the
-> top of this section, the jars in your `lib` directories are used directly,
-> so dropping one into `lib/compile` is enough to compile against it and
-> `lib/test` is enough to test with it. If you manage your libraries yourself
-> and stay within one project, you can skip dependencies altogether.
+> **NOTE:** you don't have to declare local jars at all. The jars in your `lib`
+> directories are used directly, so dropping one into `lib/compile` is enough
+> to compile against it and `lib/test` is enough to test with it.
 
 ## Java modules
 
@@ -463,8 +459,8 @@ keeps the version that sits closest to the top of the tree it is resolving, and 
 that for any deeper instance of the same dependency. What decides is how deep a
 dependency sits, not the order in which a pom lists it.
 
-The dependencies that you declare yourself in a scope are each resolved with a tree
-of their own, and when the same dependency turns up in more than one of those trees,
+The dependencies that you declare yourself in a scope are each resolved with their own
+tree, and when the same dependency turns up in more than one of those trees,
 the highest of its versions is the one that ends up in your `lib` directory. So
 declaring a version yourself doesn't lock it, a dependency of another one of your
 dependencies can still bring a higher version along. The version overriding below
@@ -607,9 +603,8 @@ examples. Since v3.0, `bld` can import BOMs with the `bom(…)` method.
 
 Dependencies that are declared without a version take the version that the BOM
 manages, and transitive dependencies that match a BOM entry are pinned to the
-BOM's version at any depth of the dependency tree. Upgrading to a new release
-of a whole collection of artifacts then becomes a single version change of the
-BOM.
+BOM's version at any depth of the dependency tree. Upgrading a whole collection
+of artifacts is then a single version change of the BOM.
 
 For example:
 
@@ -637,51 +632,46 @@ When resolving versions, the following precedence applies:
 
 1. a version from a `bld.override` property always wins, this also applies to the version of the BOM itself
 2. a version that is explicitly declared in your build file is never rewritten by a BOM
-3. a version from a BOM that applies to the scope, when multiple BOMs manage the same dependency, a BOM declared in the dependency's own scope wins over an inherited one, and within a scope the first declared BOM wins
-4. dependencies without a version that are not covered by any applicable BOM, resolve to their latest version as before
+3. a version from a BOM that applies to the scope
+4. dependencies without a version that are not covered by any applicable BOM, resolve to their latest version
 
-BOMs are declared per scope and only participate in version resolution, no
-artifacts are transferred for them. BOMs that import other BOMs and dependency
-management that is inherited from parent POMs, are all taken into account. BOM
-entries are matched on their group and artifact identifiers.
+A BOM is declared per scope and only decides versions, no artifacts are
+transferred for it. BOM entries are matched on their group and artifact
+identifiers. `bld` also reads the BOMs that a BOM imports, and the dependency
+management that a POM inherits from its parent.
 
 BOMs follow the same scope composition as the classpaths:
 
 * `compile` scope BOMs also apply to the `provided`, `runtime` and `test` scopes
 * `runtime` and `provided` scope BOMs also apply to the `test` scope
 * `test` scope BOMs only apply to the `test` scope
-* `standalone` is a world of its own and only uses `standalone` scope BOMs
+* `standalone` only uses `standalone` scope BOMs
 
-A BOM declared in the `compile` scope therefore also covers version-less
-dependencies in the `test` scope, while a `test` scope BOM never influences
-the published classpaths. When several applicable BOMs manage the same
-dependency, a BOM declared in the scope where the dependency is used takes
-precedence over a BOM that is inherited from a broader scope. For instance
-if the `compile` scope imports a large platform BOM that also manages the
-JUnit version, and the `test` scope declares the JUnit BOM explicitly, the
-`test` scope JUnit BOM wins for the test dependencies. Among the inherited
-BOMs the more fundamental scope wins, so the precedence order for the
-`test` scope is `test`, `compile`, `provided`, `runtime`, and within a
-scope the first declared BOM wins.
+A `compile` scope BOM therefore also covers version-less dependencies in the
+`test` scope, while a `test` scope BOM never influences the published
+classpaths. When several applicable BOMs manage the same dependency, the BOM of
+the scope where the dependency is used wins, and among the inherited scopes the
+order for the `test` scope is `test`, `compile`, `provided`, `runtime`. Within
+one scope the first declared BOM wins. A JUnit BOM in the `test` scope decides
+the JUnit version of your test dependencies, even when a large platform BOM in
+the `compile` scope manages it too.
 
-Because each scope resolves separately, a dependency that is managed by
-BOMs in more than one scope, at different versions, can resolve to a
-different version per scope. The `download` and `purge` commands warn when
-that happens, showing the version that is used and the alternatives, so
-that the conflict is visible.
+Each scope resolves separately, so the same dependency can end up at a
+different version in another scope. The `download` command warns when two BOMs
+that apply to one scope manage a dependency at different versions, showing the
+version that is used and the alternatives.
 
-When BOMs apply to a scope, the `download` and `purge` commands warn about
-version-less dependencies in that scope that no BOM covers, since those
-resolve to their latest version. Dependencies whose version comes from a
-`bld.override` property are not reported. Some BOMs deliberately leave artifacts
-unmanaged, for instance `junit-bom` doesn't manage
+It also warns about a version-less dependency that no BOM covers in a scope
+where BOMs apply, since that one resolves to its latest version. Dependencies
+whose version comes from a `bld.override` property are not reported. Some BOMs
+deliberately leave artifacts unmanaged, `junit-bom` for instance doesn't manage
 `junit-platform-console-standalone`, declare an explicit version for those
 dependencies to pin them.
 
 The `updates` command also checks the declared BOMs for newer versions and
-reports them with an `@bom` suffix. Dependencies without a version that are
-covered by an applicable BOM are not checked individually anymore, the BOM update itself
-carries their update signal.
+reports them with an `@bom` suffix. Dependencies without a version that an
+applicable BOM covers aren't checked individually, the update of the BOM covers
+them.
 
 ---
 

@@ -6,13 +6,11 @@ The `SONATYPE_RELEASES`, `SONATYPE_SNAPSHOTS`, `SONATYPE_RELEASES_LEGACY` and
 `SONATYPE_SNAPSHOTS_LEGACY` repositories were removed. Sonatype retired those
 endpoints, replace them with `CENTRAL_RELEASES` and `CENTRAL_SNAPSHOTS`.
 
-A repository name that doesn't resolve is now reported and skipped instead of
-being used. Before, a name like `repository("myrepo")` that had no matching
-`bld.repo.myrepo` property became a repository at that relative path, which
-silently published into a directory instead of uploading anything. Now it
-warns and is left out. Declare the property, use one of the standard names, or
-write out the location. A `bld.repo.` property that holds something that isn't
-an absolute path or a URL is refused outright.
+A repository name that doesn't resolve is reported and skipped. A name like
+`repository("myrepo")` needs a matching `bld.repo.myrepo` property, so declare
+the property, use one of the standard names, or write out the location. A
+`bld.repo.` property that holds something that isn't an absolute path or a URL
+is refused outright.
 
 > **NOTE:** `bld` now bundles RIFE2's JSON support, so `rife.json` is
 > available to your build logic without declaring anything.

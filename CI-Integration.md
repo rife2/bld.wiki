@@ -29,10 +29,8 @@ test:
         - ./bld test
 ```
 
-To implement dependencies caching, make sure that:
-
-* The cache key is changed to: `"${CI_JOB_IMAGE}-lib"`
-* `autoDownloadPurge=true` is set in the project's build file
+For dependency caching, change the cache key to `"${CI_JOB_IMAGE}-lib"` and
+set `autoDownloadPurge=true` in your build file.
 
 ## GitHub Workflow
 
@@ -73,8 +71,8 @@ jobs:
         run: ./bld compile test
 ```
 
-To implement dependencies caching, make sure that `autoDownloadPurge=true` is set in the project's build file,
-and replace the workflow download step with:
+For dependency caching, set `autoDownloadPurge=true` in your build file and
+replace the download step with:
 
 ```yaml
       - name: Cache bld dependencies
@@ -126,9 +124,8 @@ workflows:
       - bld_jdk17
       - bld_jdk25
 ```
-To implement dependencies caching, make sure that `autoDownloadPurge=true` is set in the project's build file,
-and replace the workflow download and compile steps with:
-
+For dependency caching, set `autoDownloadPurge=true` in your build file and
+replace the download and compile steps with:
 
 ```yaml
     - restore_cache:

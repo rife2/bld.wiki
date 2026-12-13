@@ -86,18 +86,16 @@ Finally, to publish your artifact, use the following command:
 
 ## Dependency management
 
-Since v3.0, the generated POM reflects the BOMs that your project declares in
-the `compile`, `runtime` and `provided` scopes. They are emitted in a
-`dependencyManagement` section as imports, and dependencies whose version is
-managed by a BOM stay version-less in the POM, consumers receive their
-versions through the imported BOM exactly as your project resolved them.
+Since v3.0, the generated POM includes the BOMs that your project declares in
+the `compile`, `runtime` and `provided` scopes, as imports in a
+`dependencyManagement` section. A dependency whose version a BOM manages stays
+version-less in the POM, so whoever uses your project gets the same version
+through that BOM.
 
-Version-less dependencies that no BOM covers are frozen to the version that
-is resolved at publish time, as are version-less BOMs themselves, so the
-published POM always declares reproducible versions. The repositories that
-are used for this resolution can be customized with
-`PublishOperation.dependencyRepositories()`, they default to your project's
-regular dependency repositories.
+A version-less dependency that no BOM covers is frozen to the version that is
+resolved at publish time, and so is a version-less BOM. Add repositories for
+that resolution with `PublishOperation.dependencyRepositories()`. They're added
+after the repositories of your project.
 
 ---
 
