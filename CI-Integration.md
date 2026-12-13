@@ -1,36 +1,33 @@
 `bld` works just as well on the command line as in CI.
 
+In CI you'll want to keep the `lib` directory between runs. Set
+`autoDownloadPurge = true;` in your build file, and `bld` then downloads and
+purges only when the dependencies you declare have changed, so a restored `lib`
+directory is used as it is on every other run.
+
 ## GitLab Pipeline
 
 Here's an example [GitLab](https://gitlab.org) pipeline to compile and test a `bld` project:
 
 ```yaml
-image: openjdk:17
+image: eclipse-temurin:17
 
 stages:
-    - test
+  - test
 
 cache:
-  key: "$CI_COMMIT_SHA"  # unique per commit
+  key: "$CI_JOB_IMAGE-lib"
   paths:
-        - lib/
-  policy: pull-push
+    - lib/
 
 test:
   stage: test
   script:
-        - |
-          if [ -d "lib" ] && [ "$(ls -A lib 2>/dev/null)" ]; then
-            echo "lib restored from cache, skipping download"
-          else
-            ./bld download
-          fi
-        - ./bld clean compile
-        - ./bld test
+    - ./bld clean compile test
 ```
 
-For dependency caching, change the cache key to `"${CI_JOB_IMAGE}-lib"` and
-set `autoDownloadPurge=true` in your build file.
+The cache key names the image rather than the commit, so that the `lib`
+directory is restored on the next commit instead of being downloaded again.
 
 ## GitHub Workflow
 
@@ -64,23 +61,14 @@ jobs:
       - name: Grant execute permission for bld
         run: chmod +x bld
 
-      - name: Download the dependencies
-        run: ./bld download
-
-      - name: Run tests with bld
-        run: ./bld compile test
-```
-
-For dependency caching, set `autoDownloadPurge=true` in your build file and
-replace the download step with:
-
-```yaml
       - name: Cache bld dependencies
-        id: cache-bld
         uses: actions/cache@v5
         with:
           path: lib
-          key: ${{ runner.os }}-bld-java${{ matrix.java-version}}-lib
+          key: ${{ runner.os }}-bld-java${{ matrix.java-version }}-lib
+
+      - name: Run tests with bld
+        run: ./bld compile test
 ```
 
 ## CircleCI Pipeline
@@ -96,12 +84,15 @@ defaults: &defaults
     TERM: dumb
   steps:
     - checkout
-    - run:
-        name: Download the dependencies
-        command: ./bld download
+    - restore_cache:
+        key: bld-lib-{{ arch }}-{{ .Environment.CIRCLE_JOB }}
     - run:
         name: Compile with bld
         command: ./bld clean compile
+    - save_cache:
+        key: bld-lib-{{ arch }}-{{ .Environment.CIRCLE_JOB }}
+        paths:
+          - lib
     - run:
         name: Run tests with bld
         command: ./bld test
@@ -124,27 +115,13 @@ workflows:
       - bld_jdk17
       - bld_jdk25
 ```
-For dependency caching, set `autoDownloadPurge=true` in your build file and
-replace the download and compile steps with:
-
-```yaml
-    - restore_cache:
-        key: bld-lib-{{ arch }}-{{ .Environment.CIRCLE_JOB }}
-    - run:
-        name: Compile with bld
-        command: ./bld clean compile
-    - save_cache:
-        key: bld-lib-{{ arch }}-{{ .Environment.CIRCLE_JOB }}
-        paths:
-          - lib
-```
 
 ## Bitbucket Pipeline
 
 Here's an example [Bitbucket](https://bitbucket.org/) pipeline to compile and test a bld project:
 
 ```yaml
-image: openjdk:17
+image: eclipse-temurin:17
 
 pipelines:
   default:
