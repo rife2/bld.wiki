@@ -47,8 +47,8 @@ public class MyAppBuild extends WebProject {
             .include(dependency("org.junit.jupiter", "junit-jupiter", version(6,1,3)))
             .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(6,1,3)));
         scope(standalone)
-            .include(dependency("org.eclipse.jetty.ee10", "jetty-ee10", version(12,1,11)))
-            .include(dependency("org.eclipse.jetty.ee10", "jetty-ee10-servlet", version(12,1,11)))
+            .include(dependency("org.eclipse.jetty.ee10", "jetty-ee10", version(12,1,12)))
+            .include(dependency("org.eclipse.jetty.ee10", "jetty-ee10-servlet", version(12,1,12)))
             .include(dependency("org.slf4j", "slf4j-simple", version(2,0,18)));
     }
     // public static void main ...
@@ -72,8 +72,8 @@ if you're copy-pasting dependencies from Maven central by using the Gradle (shor
             .include(dependency("org.junit.jupiter:junit-jupiter:6.1.3"))
             .include(dependency("org.junit.platform:junit-platform-console-standalone:6.1.3"));
         scope(standalone)
-            .include(dependency("org.eclipse.jetty.ee10:jetty-ee10:12.1.11"))
-            .include(dependency("org.eclipse.jetty.ee10:jetty-ee10-servlet:12.1.11"))
+            .include(dependency("org.eclipse.jetty.ee10:jetty-ee10:12.1.12"))
+            .include(dependency("org.eclipse.jetty.ee10:jetty-ee10-servlet:12.1.12"))
             .include(dependency("org.slf4j:slf4j-simple:2.0.18"));
         // ...
 ```
@@ -84,7 +84,7 @@ capabilities for your dependencies, like extracting common groups and versions:
 ```java
         // ...
         var jetty_group = "org.eclipse.jetty.ee10";
-        var jetty_version = version(12,1,11);
+        var jetty_version = version(12,1,12);
         scope(standalone)
             .include(dependency(jetty_group, "jetty-ee10", jetty_version))
             .include(dependency(jetty_group, "jetty-ee10-servlet", jetty_version))
@@ -101,17 +101,17 @@ the dependencies for your project:
 ```
 ```
 Analyzing dependencies...
-Downloading: …/maven2/org/eclipse/jetty/ee10/jetty-ee10/12.1.11/jetty-ee10-12.1.11.jar ... not found
+Downloading: …/maven2/org/eclipse/jetty/ee10/jetty-ee10/12.1.12/jetty-ee10-12.1.12.jar ... not found
 Downloading: …/maven2/jakarta/servlet/jakarta.servlet-api/6.0.0/jakarta.servlet-api-6.0.0.jar ... done
-Downloading: …/maven2/org/eclipse/jetty/jetty-security/12.1.11/jetty-security-12.1.11.jar ... done
-Downloading: …/maven2/org/eclipse/jetty/ee10/jetty-ee10-servlet/12.1.11/jetty-ee10-servlet-12.1.11.jar ... done
-Downloading: …/maven2/org/eclipse/jetty/jetty-server/12.1.11/jetty-server-12.1.11.jar ... done
-Downloading: …/maven2/org/eclipse/jetty/jetty-session/12.1.11/jetty-session-12.1.11.jar ... done
-Downloading: …/maven2/org/eclipse/jetty/jetty-http/12.1.11/jetty-http-12.1.11.jar ... done
-Downloading: …/maven2/org/eclipse/jetty/jetty-io/12.1.11/jetty-io-12.1.11.jar ... done
+Downloading: …/maven2/org/eclipse/jetty/jetty-security/12.1.12/jetty-security-12.1.12.jar ... done
+Downloading: …/maven2/org/eclipse/jetty/ee10/jetty-ee10-servlet/12.1.12/jetty-ee10-servlet-12.1.12.jar ... done
+Downloading: …/maven2/org/eclipse/jetty/jetty-server/12.1.12/jetty-server-12.1.12.jar ... done
+Downloading: …/maven2/org/eclipse/jetty/jetty-session/12.1.12/jetty-session-12.1.12.jar ... done
+Downloading: …/maven2/org/eclipse/jetty/jetty-http/12.1.12/jetty-http-12.1.12.jar ... done
+Downloading: …/maven2/org/eclipse/jetty/jetty-io/12.1.12/jetty-io-12.1.12.jar ... done
 Downloading: …/maven2/org/slf4j/slf4j-simple/2.0.18/slf4j-simple-2.0.18.jar ... done
-Downloading: …/maven2/org/eclipse/jetty/jetty-util/12.1.11/jetty-util-12.1.11.jar ... done
-Downloading: https://repo.rife2.com/releases/org/eclipse/jetty/ee10/jetty-ee10/12.1.11/jetty-ee10-12.1.11.jar ... not found
+Downloading: …/maven2/org/eclipse/jetty/jetty-util/12.1.12/jetty-util-12.1.12.jar ... done
+Downloading: https://repo.rife2.com/releases/org/eclipse/jetty/ee10/jetty-ee10/12.1.12/jetty-ee10-12.1.12.jar ... not found
 Downloading: …/maven2/org/slf4j/slf4j-api/2.0.18/slf4j-api-2.0.18.jar ... done
 Downloading: …/maven2/org/junit/jupiter/junit-jupiter/6.1.3/junit-jupiter-6.1.3.jar ... done
 Downloading: …/maven2/org/jsoup/jsoup/1.23.2/jsoup-1.23.2.jar ... done
@@ -144,13 +144,13 @@ lib
 ├── standalone
 │   ├── modules
 │   ├── jakarta.servlet-api-6.0.0.jar
-│   ├── jetty-ee10-servlet-12.1.11.jar
-│   ├── jetty-http-12.1.11.jar
-│   ├── jetty-io-12.1.11.jar
-│   ├── jetty-security-12.1.11.jar
-│   ├── jetty-server-12.1.11.jar
-│   ├── jetty-session-12.1.11.jar
-│   ├── jetty-util-12.1.11.jar
+│   ├── jetty-ee10-servlet-12.1.12.jar
+│   ├── jetty-http-12.1.12.jar
+│   ├── jetty-io-12.1.12.jar
+│   ├── jetty-security-12.1.12.jar
+│   ├── jetty-server-12.1.12.jar
+│   ├── jetty-session-12.1.12.jar
+│   ├── jetty-util-12.1.12.jar
 │   ├── slf4j-api-2.0.18.jar
 │   └── slf4j-simple-2.0.18.jar
 └── test
@@ -192,10 +192,12 @@ checks if there's any updates for your project's dependencies:
 ```
 ```
 The following dependency updates were found.
+test:
+    org.jsoup:jsoup:1.24.1
 standalone:
-    org.eclipse.jetty.ee10:jetty-ee10:12.1.13
-    org.eclipse.jetty.ee10:jetty-ee10-servlet:12.1.13
-    org.slf4j:slf4j-simple:2.0.19
+    org.eclipse.jetty.ee10:jetty-ee10:12.1.16
+    org.eclipse.jetty.ee10:jetty-ee10-servlet:12.1.16
+    org.slf4j:slf4j-simple:2.0.20
 ```
 
 You can then decide if this is a version you want to update to, and change your
@@ -204,7 +206,7 @@ build file accordingly:
 ```java
     // ...
     var jetty_group = "org.eclipse.jetty.ee10";
-    var jetty_version = version(12,1,13);
+    var jetty_version = version(12,1,16);
     scope(standalone)
         .include(dependency(jetty_group, "jetty-ee10", jetty_version))
         .include(dependency(jetty_group, "jetty-ee10-servlet", jetty_version))
@@ -219,20 +221,20 @@ Now it's time to run the `download` command again:
 ```
 ```
 Analyzing dependencies...
-Downloading: …/org/eclipse/jetty/ee10/jetty-ee10/12.1.13/jetty-ee10-12.1.13.jar ... not found
-Downloading: …/org/eclipse/jetty/jetty-security/12.1.13/jetty-security-12.1.13.jar ... done
-Downloading: …/org/eclipse/jetty/jetty-server/12.1.13/jetty-server-12.1.13.jar ... done
-Downloading: …/org/eclipse/jetty/ee10/jetty-ee10-servlet/12.1.13/jetty-ee10-servlet-12.1.13.jar ... done
-Downloading: …/org/eclipse/jetty/jetty-session/12.1.13/jetty-session-12.1.13.jar ... done
+Downloading: …/org/eclipse/jetty/ee10/jetty-ee10/12.1.16/jetty-ee10-12.1.16.jar ... not found
+Downloading: …/org/eclipse/jetty/jetty-security/12.1.16/jetty-security-12.1.16.jar ... done
+Downloading: …/org/eclipse/jetty/jetty-server/12.1.16/jetty-server-12.1.16.jar ... done
+Downloading: …/org/eclipse/jetty/ee10/jetty-ee10-servlet/12.1.16/jetty-ee10-servlet-12.1.16.jar ... done
+Downloading: …/org/eclipse/jetty/jetty-session/12.1.16/jetty-session-12.1.16.jar ... done
 Downloading: …/com/uwyn/rife2/rife2/1.10.1/rife2-1.10.1.jar ... exists
-Downloading: …/org/eclipse/jetty/jetty-http/12.1.13/jetty-http-12.1.13.jar ... done
+Downloading: …/org/eclipse/jetty/jetty-http/12.1.16/jetty-http-12.1.16.jar ... done
 Downloading: …/jakarta/servlet/jakarta.servlet-api/6.0.0/jakarta.servlet-api-6.0.0.jar ... exists
-Downloading: …/org/eclipse/jetty/jetty-io/12.1.13/jetty-io-12.1.13.jar ... done
+Downloading: …/org/eclipse/jetty/jetty-io/12.1.16/jetty-io-12.1.16.jar ... done
 Downloading: …/org/slf4j/slf4j-simple/2.0.18/slf4j-simple-2.0.18.jar ... exists
-Downloading: …/org/slf4j/slf4j-api/2.0.18/slf4j-api-2.0.18.jar ... exists
+Downloading: …/org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.jar ... done
 Downloading: …/org/jsoup/jsoup/1.23.2/jsoup-1.23.2.jar ... exists
 Downloading: …/org/junit/jupiter/junit-jupiter/6.1.3/junit-jupiter-6.1.3.jar ... exists
-Downloading: …/org/eclipse/jetty/jetty-util/12.1.13/jetty-util-12.1.13.jar ... done
+Downloading: …/org/eclipse/jetty/jetty-util/12.1.16/jetty-util-12.1.16.jar ... done
 Downloading: …/org/junit/jupiter/junit-jupiter-api/6.1.3/junit-jupiter-api-6.1.3.jar ... exists
 Downloading: …/org/junit/jupiter/junit-jupiter-params/6.1.3/junit-jupiter-params-6.1.3.jar ... exists
 Downloading: …/org/junit/jupiter/junit-jupiter-engine/6.1.3/junit-jupiter-engine-6.1.3.jar ... exists
@@ -242,7 +244,7 @@ Downloading: …/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar ... exists
 Downloading: …/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar ... exists
 Downloading: …/org/junit/platform/junit-platform-engine/6.1.3/junit-platform-engine-6.1.3.jar ... exists
 Downloading: …/org/junit/platform/junit-platform-console-standalone/6.1.3/junit-platform-console-standalone-6.1.3.jar ... exists
-Downloading: https://repo.rife2.com/releases/org/eclipse/jetty/ee10/jetty-ee10/12.1.13/jetty-ee10-12.1.13.jar ... not found
+Downloading: https://repo.rife2.com/releases/org/eclipse/jetty/ee10/jetty-ee10/12.1.16/jetty-ee10-12.1.16.jar ... not found
 Downloading finished successfully.
 ```
 
@@ -261,13 +263,14 @@ doesn't correspond to the current dependencies of your project:
 ```
 ```
 Deleting from standalone:
-    jetty-server-12.1.11.jar
-    jetty-security-12.1.11.jar
-    jetty-io-12.1.11.jar
-    jetty-http-12.1.11.jar
-    jetty-ee10-servlet-12.1.11.jar
-    jetty-session-12.1.11.jar
-    jetty-util-12.1.11.jar
+    jetty-server-12.1.12.jar
+    jetty-security-12.1.12.jar
+    jetty-io-12.1.12.jar
+    jetty-http-12.1.12.jar
+    slf4j-api-2.0.18.jar
+    jetty-ee10-servlet-12.1.12.jar
+    jetty-session-12.1.12.jar
+    jetty-util-12.1.12.jar
 Purging finished successfully.
 ```
 
@@ -389,8 +392,8 @@ For example:
         .include(dependency("org.junit.jupiter", "junit-jupiter", version(6,1,3)))
         .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(6,1,3)));
     scope(standalone)
-        .include(module("org.eclipse.jetty.ee10", "jetty-ee10", version(12,1,13)))
-        .include(module("org.eclipse.jetty.ee10", "jetty-ee10-servlet", version(12,1,13)))
+        .include(module("org.eclipse.jetty.ee10", "jetty-ee10", version(12,1,16)))
+        .include(module("org.eclipse.jetty.ee10", "jetty-ee10-servlet", version(12,1,16)))
         .include(module("org.slf4j", "slf4j-simple", version(2,0,18)));
     // ...
 ```
@@ -414,14 +417,14 @@ lib
 ├── standalone
 │   └── modules
 │       ├── jakarta.servlet-api-6.0.0.jar
-│       ├── jetty-ee10-servlet-12.1.13.jar
-│       ├── jetty-http-12.1.13.jar
-│       ├── jetty-io-12.1.13.jar
-│       ├── jetty-security-12.1.13.jar
-│       ├── jetty-server-12.1.13.jar
-│       ├── jetty-session-12.1.13.jar
-│       ├── jetty-util-12.1.13.jar
-│       ├── slf4j-api-2.0.18.jar
+│       ├── jetty-ee10-servlet-12.1.16.jar
+│       ├── jetty-http-12.1.16.jar
+│       ├── jetty-io-12.1.16.jar
+│       ├── jetty-security-12.1.16.jar
+│       ├── jetty-server-12.1.16.jar
+│       ├── jetty-session-12.1.16.jar
+│       ├── jetty-util-12.1.16.jar
+│       ├── slf4j-api-2.0.20.jar
 │       └── slf4j-simple-2.0.18.jar
 └── test
     ├── modules
@@ -456,12 +459,16 @@ When dependency trees get bigger, you'll start seeing the same dependencies bein
 in by others. It's also very common that the versions of those common
 dependencies are not the same. To ensure that only one version of a particular
 dependency is used in the classpaths of your project, like Maven and Gradle, `bld`
-remembers the first version number that was encountered for a particular dependency,
-and uses that for any later instances of that dependency in the tree.
+keeps the version that sits closest to the top of the tree it is resolving, and uses
+that for any deeper instance of the same dependency. What decides is how deep a
+dependency sits, not the order in which a pom lists it.
 
-This has the added benefit that if you want to lock a dependency in the tree to a
-particular version, all you need to do is to define that dependency version yourself
-in the relevant scope before other dependencies get to use it.
+The dependencies that you declare yourself in a scope are each resolved with a tree
+of their own, and when the same dependency turns up in more than one of those trees,
+the highest of its versions is the one that ends up in your `lib` directory. So
+declaring a version yourself doesn't lock it, a dependency of another one of your
+dependencies can still bring a higher version along. The version overriding below
+does lock it.
 
 ## Version overriding
 
@@ -523,19 +530,19 @@ and if the tests still pass, without having to make a change to the project file
 
 ```
 Analyzing dependencies...
-Downloading: …/org/eclipse/jetty/ee10/jetty-ee10/12.1.13/jetty-ee10-12.1.13.jar ... not found
-Downloading: …/org/eclipse/jetty/jetty-security/12.1.13/jetty-security-12.1.13.jar ... exists
-Downloading: …/org/eclipse/jetty/jetty-server/12.1.13/jetty-server-12.1.13.jar ... exists
+Downloading: …/org/eclipse/jetty/ee10/jetty-ee10/12.1.16/jetty-ee10-12.1.16.jar ... not found
+Downloading: …/org/eclipse/jetty/jetty-security/12.1.16/jetty-security-12.1.16.jar ... exists
+Downloading: …/org/eclipse/jetty/jetty-server/12.1.16/jetty-server-12.1.16.jar ... exists
 Downloading: …/com/uwyn/rife2/rife2/1.10.1/rife2-1.10.1.jar ... exists
 Downloading: …/jakarta/servlet/jakarta.servlet-api/6.0.0/jakarta.servlet-api-6.0.0.jar ... exists
-Downloading: …/org/eclipse/jetty/jetty-session/12.1.13/jetty-session-12.1.13.jar ... exists
-Downloading: …/org/eclipse/jetty/jetty-http/12.1.13/jetty-http-12.1.13.jar ... exists
-Downloading: …/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar ... done
-Downloading: …/org/eclipse/jetty/ee10/jetty-ee10-servlet/12.1.13/jetty-ee10-servlet-12.1.13.jar ... exists
-Downloading: …/org/eclipse/jetty/jetty-io/12.1.13/jetty-io-12.1.13.jar ... exists
-Downloading: …/org/eclipse/jetty/jetty-util/12.1.13/jetty-util-12.1.13.jar ... exists
+Downloading: …/org/eclipse/jetty/jetty-session/12.1.16/jetty-session-12.1.16.jar ... exists
+Downloading: …/org/eclipse/jetty/jetty-http/12.1.16/jetty-http-12.1.16.jar ... exists
+Downloading: …/org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.jar ... exists
+Downloading: …/org/eclipse/jetty/ee10/jetty-ee10-servlet/12.1.16/jetty-ee10-servlet-12.1.16.jar ... exists
+Downloading: …/org/eclipse/jetty/jetty-io/12.1.16/jetty-io-12.1.16.jar ... exists
+Downloading: …/org/eclipse/jetty/jetty-util/12.1.16/jetty-util-12.1.16.jar ... exists
 Downloading: …/org/junit/jupiter/junit-jupiter/6.1.3/junit-jupiter-6.1.3.jar ... exists
-Downloading: https://repo.rife2.com/releases/org/eclipse/jetty/ee10/jetty-ee10/12.1.13/jetty-ee10-12.1.13.jar ... not found
+Downloading: https://repo.rife2.com/releases/org/eclipse/jetty/ee10/jetty-ee10/12.1.16/jetty-ee10-12.1.16.jar ... not found
 Downloading: …/org/slf4j/slf4j-simple/2.0.15/slf4j-simple-2.0.15.jar ... done
 Downloading: …/org/junit/jupiter/junit-jupiter-params/6.1.3/junit-jupiter-params-6.1.3.jar ... exists
 Downloading: …/org/junit/jupiter/junit-jupiter-api/6.1.3/junit-jupiter-api-6.1.3.jar ... exists
@@ -549,7 +556,6 @@ Downloading: …/org/junit/platform/junit-platform-console-standalone/6.1.3/juni
 Downloading: …/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar ... exists
 Downloading finished successfully.
 Deleting from modules:
-    slf4j-api-2.0.18.jar
     slf4j-simple-2.0.18.jar
 Deleting from test:
     jsoup-1.23.2.jar

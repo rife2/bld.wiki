@@ -82,6 +82,8 @@ have.
 > **TIP:** If you're developing a RIFE2 project, you can freely edit the main
 > resources while the application is running, the IDE projects and bld are
 > set up in such a way that RIFE2's auto-reloading features work out of the box.
+> Since v3.1, the [`dev`](#dev) command also recompiles your sources while the
+> application runs, and restarts it once they compile.
 
 ## clean
 
@@ -96,6 +98,89 @@ for distribution.
 
 This outputs the full dependency tree of all the extension and the dependency
 scopes, making it easy to understand why certain jar files might be pulled in.
+
+## dev
+
+Since v3.1, web projects have a `dev` command that runs the project through the
+reloader of RIFE2 v1.11.0 or later, and recompiles the Java sources in
+`src/main/java` whenever they change:
+
+```console
+./bld dev
+```
+
+The application restarts once the changed sources compile, and the browser
+reloads by itself after that, as well as after a change to any other file on
+the classpath, which covers your templates, resource bundles and the static
+files that your application serves. Press `control+c` to stop.
+
+A page reloads by itself when RIFE2 rendered it, since that is when the reload
+script is added to it. A page that is handed out as a static file stays as it
+is until you reload it yourself. The static files are watched when your main
+class sets a static resource base, which the generated project does. A file
+that your application only reads while it starts, a properties file for
+instance, refreshes the browser without restarting the application, so run the
+command again to pick such a change up.
+
+When the sources don't compile, the errors are printed. The application isn't
+restarted until they compile again, and when it happens at the start the
+command stops instead.
+
+After every compilation that succeeds, the command touches a
+`build/reload-trigger` file, and the reloader restarts the application when
+that file changes rather than when the class files do. A compilation that
+fails has already written some of the class files before it stops, so without
+that file the application would restart on a mixture of old and new ones. Only
+this command's own compilations restart the application, class files that your
+IDE or another terminal writes while it runs don't.
+
+Before every compilation the command removes the precompiled templates from
+your project's templates build directory, `build/main` by default, which the
+dev operation's `templatesDirectory` can point elsewhere. A precompiled
+template is only compiled again when the template it was made from is newer, so
+one that was made in another copy or another location of your project hides
+every edit you make to that template. The `jar`, `uberjar`, `war`, `publish`
+and `precompile` commands make them again, a packaging command of your own has
+to do that itself.
+
+Only the Java sources in `src/main/java` are watched, and they are compiled
+with your project's compile configuration, the extra source directories and
+classpath entries that you set on its compile operation included. Your build
+file can add directories to watch with `sourceDirectories` on the project's
+dev operation, and replace the compilation itself with `compileOperation`, but
+only Java sources are ever watched. A project that compiles its sources
+another way, with the Kotlin extension for instance, isn't recompiled at all
+while it runs. The build file and the jar files in the `lib` directories
+aren't watched either, restart the command after changing those. A source that
+you delete leaves its class file behind until you `clean`. The application
+runs from the classpath, so a project that runs as a module isn't supported.
+
+With `--debug` the application can be debugged on port 5005, or on the port
+that you provide with `--debug=5006`. The port goes after an `=` sign, since a
+port as an argument of its own is read as the next bld command. The debugger
+has to be on the same machine as the application.
+
+When a debugger already listens on that port, the application connects to it at
+every restart, which is the most convenient way to work. IntelliJ IDEA calls
+this "Listen to remote JVM" with automatic restart, Eclipse calls it "Socket
+Listen" with a connection limit of 0. When nothing listens there, the
+application opens the port and runs, and you attach a debugger to it again
+after every restart. When something that isn't a debugger holds the port, the
+application exits with code 2 and only starts again after the next successful
+compilation, so pick another port or stop what listens there.
+
+Arguments for the application go after `--args=` and reach the `main` method of
+your application, quoted when there are several. They are split on single
+spaces, so an argument that contains a space can't be passed this way:
+
+```console
+./bld dev --debug=5006 --args="--demo --locale=fr"
+```
+
+The [Hot Reload](https://github.com/rife2/rife2/wiki/Hot-Reload) page of the
+RIFE2 wiki describes what restarts and what reloads, the reload script and how
+to place it yourself, and how to set up the listening debugger in IntelliJ IDEA
+and Eclipse.
 
 ## download
 
@@ -373,9 +458,9 @@ The following dependency updates were found.
 compile:
     com.uwyn.rife2:rife2:1.10.1
 standalone:
-    org.eclipse.jetty.ee10:jetty-ee10:12.1.13
-    org.eclipse.jetty.ee10:jetty-ee10-servlet:12.1.13
-    org.slf4j:slf4j-simple:2.0.19
+    org.eclipse.jetty.ee10:jetty-ee10:12.1.16
+    org.eclipse.jetty.ee10:jetty-ee10-servlet:12.1.16
+    org.slf4j:slf4j-simple:2.0.20
 ```
 
 If you want to change your dependencies to newer versions, manually update

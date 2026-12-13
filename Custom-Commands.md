@@ -256,10 +256,12 @@ cleanOperation();           // returns the standard instance of CleanOperation
 compileOperation();         // returns the standard instance of CompileOperation
 dependencyTreeOperation();  // returns the standard instance of DependencyTreeOperation
 downloadOperation();        // returns the standard instance of DownloadOperation
+instrumentOperation();      // returns the standard instance of InstrumentOperation
 jarJavadocOperation();      // returns the standard javadoc instance of JarOperation
 jarOperation();             // returns the standard compiled instance of JarOperation
 jarSourcesOperation();      // returns the standard sources instance of JarOperation
 javadocOperation();         // returns the standard instance of JavadocOperation
+mcpOperation();             // returns the standard instance of McpOperation
 precompileOperation();      // returns the standard instance of PrecompileOperation
 publishOperation();         // returns the standard instance of PublishOperation
 purgeOperation();           // returns the standard instance of PurgeOperation
