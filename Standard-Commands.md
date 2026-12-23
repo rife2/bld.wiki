@@ -323,9 +323,16 @@ behaves like a command line invocation and picks up changes to your build
 sources. The custom commands of your project and the commands that extensions
 contribute are tools as well.
 
-While a command runs, its console output is also sent as MCP log messages at
-the `info` level, with the command name as the logger. A client that sets a
-more severe minimum level with `logging/setLevel` doesn't receive them.
+Arguments that aren't a list of texts, or that have another name than
+`arguments`, give a failed result that tells the agent what's wrong, and the
+command doesn't run.
+
+While a command runs, its last line of output is sent as the progress of the
+call to a client that asks for progress, a few times a second. The console
+output is also sent as MCP log messages at the `info` level, with the command
+name as the logger. A client on the 2025 revisions of the protocol can set a
+more severe minimum level with `logging/setLevel` to not receive them, and one
+on the 2026-07-28 revision only receives them when it asks for it.
 
 Besides the console output, a tool result includes the executed command, the
 exit status of the build process, whether the call timed out or its output was
@@ -357,10 +364,12 @@ A tool call collects at most a million characters of console output, which you
 can change with `McpOperation.outputLimit()`. There is no timeout unless you
 set one with `McpOperation.toolCallTimeout()`, which is advisable for commands
 that don't terminate on their own, like `run` for server applications. The
-server handles one request at a time and a running tool call can't be
-cancelled, so without a timeout a call keeps the server busy until the command
-finishes. The build processes of the calls are terminated together with the
-server. Like the first two resources, the tool listing is from server start, so
+server runs one command at a time, since builds in the same directory would get
+in each other's way, and answers other requests meanwhile. When a client
+cancels a call, its build process is terminated. A client that disappears
+without cancelling is only noticed when there's output to send to it, so
+without a timeout a silent command that hangs keeps the server busy. The build
+processes of the calls are terminated together with the server. Like the first two resources, the tool listing is from server start, so
 a command that you add to the build afterwards is callable by name but isn't
 listed until you restart the server.
 
