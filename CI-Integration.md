@@ -65,7 +65,6 @@ jobs:
         uses: actions/cache@v5
         with:
           path: lib
-          key: ${{ runner.os }}-bld-java${{ matrix.java-version }}-lib
           key: ${{ runner.os }}-bld-java${{ matrix.java-version }}-lib-${{ hashFiles('lib/bld/bld-wrapper.properties') }}
 
       - name: Run tests with bld
