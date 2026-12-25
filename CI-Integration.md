@@ -66,6 +66,7 @@ jobs:
         with:
           path: lib
           key: ${{ runner.os }}-bld-java${{ matrix.java-version }}-lib
+          key: ${{ runner.os }}-bld-java${{ matrix.java-version }}-lib-${{ hashFiles('lib/bld/bld-wrapper.properties') }}
 
       - name: Run tests with bld
         run: ./bld compile test
@@ -85,12 +86,12 @@ defaults: &defaults
   steps:
     - checkout
     - restore_cache:
-        key: bld-lib-{{ arch }}-{{ .Environment.CIRCLE_JOB }}
+        key: bld-lib-{{ arch }}-{{ .Environment.CIRCLE_JOB }}-{{ checksum "lib/bld/bld-wrapper.properties" }}
     - run:
         name: Compile with bld
         command: ./bld clean compile
     - save_cache:
-        key: bld-lib-{{ arch }}-{{ .Environment.CIRCLE_JOB }}
+        key: bld-lib-{{ arch }}-{{ .Environment.CIRCLE_JOB }}-{{ checksum "lib/bld/bld-wrapper.properties" }}
         paths:
           - lib
     - run:
